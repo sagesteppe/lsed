@@ -1,6 +1,6 @@
-#' Acquire every external input for the patch ranking (download module)
+#' Acquire every external input for the unit ranking (download module)
 #'
-#' The data-acquisition half of the patch ranking, kept separate from the calculation
+#' The data-acquisition half of the unit ranking, kept separate from the calculation
 #' so the slow, network-bound, API-dependent work runs once and its outputs can be
 #' re-used. It overlaps the two big pulls: GBIF's bulk download is \strong{requested}
 #' first (and prepared server-side while we wait), the OSM road/trail network is
@@ -18,10 +18,10 @@
 #' Needs a GBIF account (see \code{\link{gbif_request}}). Everything is written to disk
 #' (GeoPackages), so a later \code{rank} calculation reads files, not live APIs.
 #'
-#' @param patches \pkg{sf} patches (points/polygons) that scope both pulls.
+#' @param patches \pkg{sf} units (points/polygons) that scope both pulls.
 #' @param origin trip origin for accessibility - \pkg{sf} point or \code{c(lon, lat)}
 #'   (see \code{\link{osm_network_for}}).
-#' @param crs planar working CRS (metres); defaults to the patches' CRS.
+#' @param crs planar working CRS (metres); defaults to the units' CRS.
 #' @param taxon_key,basis,year_from,coord_uncertainty_max GBIF filters
 #'   (\code{\link{gbif_request}}).
 #' @param gbif_path,osm_path output GeoPackages for the records and the network.
@@ -321,17 +321,17 @@ gbif_retrieve <- function(
 # OSM acquisition (merged from fn_osm.R)
 # ===========================================================================
 
-#' Cluster patches into spatial groups
+#' Cluster units into spatial groups
 #'
-#' Groups patch centroids that lie within \code{eps_km} of one another (a
+#' Groups unit centroids that lie within \code{eps_km} of one another (a
 #' within-distance graph, connected components), so OSM can be fetched only where
-#' patches actually are rather than across the empty country between them.
+#' units actually are rather than across the empty country between them.
 #'
 #' @param patches \pkg{sf} points or polygons.
-#' @param eps_km join distance in km: patches within this of each other share a cluster
+#' @param eps_km join distance in km: units within this of each other share a cluster
 #'   (default \code{5}).
-#' @param crs planar CRS (metres) for the distance test; defaults to the patches' CRS.
-#' @return the patch centroids as \pkg{sf} points with a \code{cluster} id column.
+#' @param crs planar CRS (metres) for the distance test; defaults to the units' CRS.
+#' @return the unit centroids as \pkg{sf} points with a \code{cluster} id column.
 #' @export
 cluster_patches <- function(patches, eps_km = 5, crs = NULL) {
   if (!is.null(crs)) {
@@ -650,9 +650,9 @@ osm_access <- function(
   list(box = as.numeric(box[c("xmin", "ymin", "xmax", "ymax")]), crs = src)
 }
 
-#' Fetch an OSM network scoped to patch clusters, connected to an origin
+#' Fetch an OSM network scoped to unit clusters, connected to an origin
 #'
-#' Pulls dense roads+trails only within boxes around each patch cluster
+#' Pulls dense roads+trails only within boxes around each unit cluster
 #' (\code{\link{cluster_patches}}), plus a \strong{roads-only} connective layer over
 #' the envelope of the origin and all clusters. The field office then drives in on one
 #' connected network to every cluster, without fetching the empty country between them
@@ -662,7 +662,7 @@ osm_access <- function(
 #' @param patches \pkg{sf} points/polygons to scope the pull to.
 #' @param origin the trip origin (field office): an \pkg{sf} point, or a numeric
 #'   \code{c(lon, lat)} in EPSG:4326.
-#' @param crs planar CRS (metres) to work in; defaults to the patches' CRS.
+#' @param crs planar CRS (metres) to work in; defaults to the units' CRS.
 #' @param eps_km cluster join distance (km, default \code{5};
 #'   see \code{\link{cluster_patches}}).
 #' @param buffer_m buffer (m) added around each cluster's bounding box (default

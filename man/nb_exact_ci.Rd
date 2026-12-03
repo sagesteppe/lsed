@@ -20,7 +20,7 @@ nb_exact_ci(
 \item{truth}{Outcomes coded 1 (presence) / 0 (absence).}
 
 \item{prob}{Predicted probabilities, same length as \code{truth}. These are
-assumed honest (held-out or cross-validated); the band quantifies precision,
+assumed honest (evaluation set or cross-validated); the band quantifies precision,
 not optimism, and applies no overfit correction.}
 
 \item{pi}{Target landscape prevalence in (0, 1).}

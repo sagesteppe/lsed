@@ -1,7 +1,7 @@
 #' Survey-intensity surface (the \code{S} term) as a continuous Gaussian field
 #'
-#' Builds the manuscript's \strong{survey intensity} term \code{S} - the
-#' \dQuote{bias surface} - from target-group occurrence records (a GBIF pull of
+#' Builds the manuscript's \strong{survey intensity} term \code{S}, a
+#' survey-effort surface, from target-group occurrence records (a GBIF pull of
 #' co-occurring taxa), as a continuous field of the landscape rather than a grid.
 #' The estimator is a weighted sum of isotropic Gaussian kernels, one per record:
 #'

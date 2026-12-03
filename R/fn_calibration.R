@@ -12,7 +12,7 @@ clamp <- function(p, eps = 1e-6) {
   pmin(pmax(p, eps), 1 - eps)
 }
 
-#' Cox calibration intercept and slope on held-out predictions
+#' Cox calibration intercept and slope on evaluation set predictions
 #'
 #' Cox (logistic) calibration of predicted probabilities against observed
 #' outcomes. The slope comes from \code{glm(truth ~ logit(prob))}; the intercept

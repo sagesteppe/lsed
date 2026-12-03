@@ -54,7 +54,7 @@ nb_exact <- function(truth, prob, pi, pt) {
 #'
 #' @param truth Outcomes coded 1 (presence) / 0 (absence).
 #' @param prob Predicted probabilities, same length as \code{truth}. These are
-#'   assumed honest (held-out or cross-validated); the band quantifies precision,
+#'   assumed honest (evaluation set or cross-validated); the band quantifies precision,
 #'   not optimism, and applies no overfit correction.
 #' @param pi Target landscape prevalence in (0, 1).
 #' @param pt Numeric vector of threshold probabilities.
@@ -177,7 +177,7 @@ nb_binormal <- function(mu, pi, pt) {
 #'
 #' The perturbation is anchored on the PR-AUC scale, not on \code{mu} directly: a
 #' fixed shift in \code{mu} has no stable meaning across taxa or prevalences,
-#' whereas a spread in PR-AUC is what replicate train/test partitions actually show.
+#' whereas a spread in PR-AUC is what replicate train/evaluation partitions actually show.
 #' The reported PR-AUC and its \code{spread}-perturbed endpoints are each converted
 #' to a binormal separation by inverting \code{\link{ap_binormal}} at the evaluation
 #' prevalence \code{pi0}, then read off \code{\link{nb_binormal}} at the target
@@ -185,7 +185,7 @@ nb_binormal <- function(mu, pi, pt) {
 #' PR-AUC endpoints map straight to the band edges.
 #'
 #' This is a \emph{plausibility} band (a sensitivity analysis over an assumed
-#' PR-AUC spread), not a confidence interval: with only a reported scalar there is
+#' PR-AUC spread), not a confidence interval: with only a reported PR-AUC there is
 #' no sampling distribution. Calibrate \code{spread} from replicate models when you
 #' have them; see \code{\link{nb_exact_ci}} for the model-free sampling band when
 #' raw predictions are available.
@@ -246,7 +246,7 @@ nb_binormal_band <- function(
   out
 }
 
-#' Net benefit of the treat-all (survey-everything) reference strategy
+#' Net benefit of the treat-all reference strategy
 #'
 #' The decision-curve reference that acts on every unit:
 #' \code{pi - (1 - pi) * (pt / (1 - pt))}. Treat-none is identically 0.

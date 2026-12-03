@@ -6,15 +6,15 @@
 \description{
 A vector-first engine for the operational terms. Travel runs \strong{on the
 linestrings} - roads and trails as a weighted \pkg{igraph}, each edge timed by its
-class speed - and only the \strong{last hop} from the network to a patch centroid
+class speed - and only the \strong{last hop} from the network to a unit centroid
 drops to an off-trail Tobler cost. This sidesteps the resolution trap of a friction
-raster (at 800 m a road is one fat cell) and, because the patches become graph
+raster (at 800 m a road is one fat cell) and, because the units become graph
 nodes, the same network answers \strong{C} (\code{\link{complementarity}}) for free.
 }
 \details{
 \strong{Model.} Roads are the drive-to origins (reachable at zero walking cost);
 from there a crew walks trails (\code{trail_speed}) and finally cuts cross-country
-to the centroid at a slope-dependent Tobler speed. Accessibility of a patch is the
+to the centroid at a slope-dependent Tobler speed. Accessibility of a unit is the
 least-cost path origin -> network -> hop, in hours.
 
 \strong{Noding.} OSM ways share vertex coordinates at junctions, so the graph is

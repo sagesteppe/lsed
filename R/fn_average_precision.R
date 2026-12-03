@@ -33,7 +33,7 @@ ap_pointwise <- function(truth, prob, pi) {
 #' Reported precision-recall AUC (average precision) at the sample prevalence
 #'
 #' Average precision computed at the evaluation sample's own prevalence -- the
-#' ordinary (unweighted) PR-AUC a model reports from its test set, and the
+#' ordinary (unweighted) PR-AUC a model reports from its evaluation set, and the
 #' precision-side sibling of the prevalence-invariant \code{\link{roc_auc}}. It is
 #' exactly \code{\link{ap_pointwise}} evaluated at \code{pi = mean(truth == 1)}
 #' (where the prevalence weights become uniform); use \code{\link{ap_pointwise}}

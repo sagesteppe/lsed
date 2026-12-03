@@ -2,7 +2,7 @@
 % Please edit documentation in R/fn_calculate.R
 \name{rank_calculate}
 \alias{rank_calculate}
-\title{Score patches from the downloaded inputs (calculate module)}
+\title{Score units from the downloaded inputs (calculate module)}
 \usage{
 rank_calculate(
   patches,
@@ -53,10 +53,10 @@ the raster terms and, inverted, the dispersal resistance.}
 (default \code{10}); the ranking is sampled at centroids, so fine resolution is
 wasted here.}
 
-\item{area_col}{patch-area column (acres) used by \strong{C} (default \code{"acres"}).}
+\item{area_col}{unit-area column (acres) used by \strong{C} (default \code{"acres"}).}
 
-\item{prob_col}{patch column holding the model suitability to enter as a term
-\code{P} (default \code{"prob_mean"}); a more-suitable patch is likelier real
+\item{prob_col}{unit column holding the model suitability to enter as a term
+\code{P} (default \code{"prob_mean"}); a more-suitable unit is likelier real
 habitat. \code{NULL} omits it.}
 
 \item{sigma, target_area, k, w_habitat, speeds}{term parameters passed through to
@@ -68,15 +68,15 @@ the global rescale (default \code{0.95}; passed to \code{\link{complementarity}}
 \code{NULL} disables the cap. See \code{\link{complementarity}} for why the tail is
 clamped.}
 
-\item{cores}{fork workers for \strong{C}'s per-patch distance loop (default
+\item{cores}{fork workers for \strong{C}'s per-unit distance loop (default
 \code{1}); passed to \code{\link{complementarity}}.}
 
 \item{cluster_eps_km}{if set, compute \strong{A}/\strong{C} per spatial cluster
-(bbox) rather than on one domain-wide graph: patches within this distance (km)
+(bbox) rather than on one domain-wide graph: units within this distance (km)
 share a cluster (\code{\link{cluster_patches}}), and each cluster is routed on its
 own small graph - all roads (for the drive-in) plus only that cluster's trails.
 \code{NULL} (default) uses a single graph. The per-cluster split is a big win when
-patches are scattered; raw travel times are rescaled once, globally, so clusters
+units are scattered; raw travel times are rescaled once, globally, so clusters
 stay comparable. Cross-cluster co-visitation is negligible at this separation.}
 
 \item{cluster_buffer_m}{buffer (m) around each cluster's bbox when selecting its
@@ -89,9 +89,9 @@ local trails (default \code{1500}).}
   appended (an \pkg{sf}).
 }
 \description{
-The calculation half of the patch ranking: given the data acquired by
+The calculation half of the unit ranking: given the data acquired by
 \code{\link{rank_download}} plus the on-disk surfaces, it computes every
-\code{RankIndex} term, samples the raster terms at the patch centroids, and combines
+\code{RankIndex} term, samples the raster terms at the unit centroids, and combines
 them with \code{\link{rank_index}}. No network calls - it reads the files the
 download module wrote, so it is fast to re-run while tuning weights.
 }

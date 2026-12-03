@@ -2,14 +2,14 @@
 #'
 #' A vector-first engine for the operational terms. Travel runs \strong{on the
 #' linestrings} - roads and trails as a weighted \pkg{igraph}, each edge timed by its
-#' class speed - and only the \strong{last hop} from the network to a patch centroid
+#' class speed - and only the \strong{last hop} from the network to a unit centroid
 #' drops to an off-trail Tobler cost. This sidesteps the resolution trap of a friction
-#' raster (at 800 m a road is one fat cell) and, because the patches become graph
+#' raster (at 800 m a road is one fat cell) and, because the units become graph
 #' nodes, the same network answers \strong{C} (\code{\link{complementarity}}) for free.
 #'
 #' \strong{Model.} Roads are the drive-to origins (reachable at zero walking cost);
 #' from there a crew walks trails (\code{trail_speed}) and finally cuts cross-country
-#' to the centroid at a slope-dependent Tobler speed. Accessibility of a patch is the
+#' to the centroid at a slope-dependent Tobler speed. Accessibility of a unit is the
 #' least-cost path origin -> network -> hop, in hours.
 #'
 #' \strong{Noding.} OSM ways share vertex coordinates at junctions, so the graph is
@@ -227,16 +227,16 @@ build_network <- function(
 # Accessibility (A)
 # ---------------------------------------------------------------------------
 
-#' Accessibility of patches over the network (A)
+#' Accessibility of units over the network (A)
 #'
 #' Finds the travel time from the \strong{origin} (field office / trailhead) to each
-#' patch: drive the roads, walk the trails, then an off-trail Tobler hop to the
-#' centroid. Each patch is joined to its \code{k} nearest \strong{origin-reachable}
-#' nodes and takes the cheapest total route, so a patch beside an isolated trail
+#' unit: drive the roads, walk the trails, then an off-trail Tobler hop to the
+#' centroid. Each unit is joined to its \code{k} nearest \strong{origin-reachable}
+#' nodes and takes the cheapest total route, so a unit beside an isolated trail
 #' fragment bushwhacks to the usable network (a finite cost) instead of coming back
 #' \code{NA}, and can enter via a connected trail it passes rather than a dead-end
-#' stub. Returns the patches with a rescaled score \emph{and} the augmented graph (with
-#' patches as nodes), so \code{\link{complementarity}} runs on the same structure.
+#' stub. Returns the units with a rescaled score \emph{and} the augmented graph (with
+#' units as nodes), so \code{\link{complementarity}} runs on the same structure.
 #'
 #' @param lines road/trail \pkg{sf} lines (see \code{\link{build_network}}).
 #' @param patches \pkg{sf} points or polygons; polygons are reduced to centroids.
@@ -246,7 +246,7 @@ build_network <- function(
 #'   office}, snapped free to the nearest road, after which road driving accrues time
 #'   (often the dominant cost). \code{NULL} (default) treats every road node as a
 #'   zero-cost origin ("distance from the road network", ignoring the drive).
-#' @param k nearest origin-reachable nodes each patch may enter through (default
+#' @param k nearest origin-reachable nodes each unit may enter through (default
 #'   \code{3}); the route uses whichever minimises drive/walk + hop.
 #' @param road_speed,trail_speed,snap,connect,speeds passed to
 #'   \code{\link{build_network}} (\code{speeds} is the per-\code{highway} km/h lookup,
@@ -259,9 +259,9 @@ build_network <- function(
 #' @param invert if \code{TRUE} (default), the returned \code{A} is
 #'   \eqn{1 - \tilde t} (accessible = high), the index form; raw hours are kept in
 #'   \code{access_hr}.
-#' @return a list: \code{patches} (input patches + \code{access_hr} and \code{A}),
+#' @return a list: \code{patches} (input units + \code{access_hr} and \code{A}),
 #'   \code{net} (the augmented \code{build_network} list), and \code{patch_nodes} (the
-#'   patch vertex names) for reuse by \code{\link{complementarity}}.
+#'   unit vertex names) for reuse by \code{\link{complementarity}}.
 #' @export
 accessibility <- function(
   lines,
@@ -418,46 +418,46 @@ accessibility <- function(
 # Complementarity (C)
 # ---------------------------------------------------------------------------
 
-#' Complementarity of patches: can a day's work be assembled nearby? (C)
+#' Complementarity of units: can a day's work be assembled nearby? (C)
 #'
 #' An isolation penalty, scaled by \strong{area} rather than count so a knot of
-#' fragments does not out-rank a real patch. For each patch, walk outward over the
-#' network (cheapest travel first) accumulating neighbouring patch \emph{acreage} until
+#' fragments does not out-rank a real unit. For each unit, walk outward over the
+#' network (cheapest travel first) accumulating neighbouring unit \emph{acreage} until
 #' a \code{target_area} day's worth is gathered; the travel cost that bundle required
 #' is the isolation measure. A dense cluster assembles the target cheaply; a lone
 #' fragment must range far (or cannot gather it at all). The score is flipped so
-#' well-connected patches are high and isolated ones are penalised - no day-length
+#' well-connected units are high and isolated ones are penalised - no day-length
 #' assumption, just the area target.
 #'
-#' Run on the augmented graph returned by \code{\link{accessibility}} (patches are
+#' Run on the augmented graph returned by \code{\link{accessibility}} (units are
 #' already nodes there). Distances are computed one source at a time, so memory stays
-#' O(n) for large patch sets.
+#' O(n) for large unit sets.
 #'
 #' @param net the \code{net} element from \code{\link{accessibility}} (its \code{graph}
-#'   holds the patch nodes).
+#'   holds the unit nodes).
 #' @param patch_nodes the \code{patch_nodes} from \code{\link{accessibility}}, aligned
 #'   to \code{areas}.
-#' @param areas numeric patch areas (acres), one per \code{patch_nodes} in order.
-#' @param target_area a day's worth of patch area to assemble, in acres (default
+#' @param areas numeric unit areas (acres), one per \code{patch_nodes} in order.
+#' @param target_area a day's worth of unit area to assemble, in acres (default
 #'   \code{50}; loose - the saturation scale, not a hard quota).
 #' @param cap_q upper quantile (on \eqn{(0, 1]}) at which the raw assembly cost is
 #'   clamped before rescaling (default \code{0.95}). The isolation cost has a long right
-#'   tail - a lone fragment can range far, and unreachable patches are \code{Inf} - so a
+#'   tail - a lone fragment can range far, and unreachable units are \code{Inf} - so a
 #'   single outlier otherwise stretches the min-max rescale and flattens the gradient
-#'   among the patches that actually differ. Costs above the \code{cap_q} quantile of the
-#'   \emph{finite} costs (and every \code{Inf}) are set to that quantile: all such patches
+#'   among the units that actually differ. Costs above the \code{cap_q} quantile of the
+#'   \emph{finite} costs (and every \code{Inf}) are set to that quantile: all such units
 #'   count as equally, maximally isolated. The cap is applied to \code{assemble_hr}
 #'   itself, so it also carries through when the raw hours are rescaled downstream (e.g.
 #'   by \code{\link{rank_index}} in \code{\link{rank_calculate}}). \code{NULL} disables
 #'   the cap (then \code{Inf} falls back to the worst finite cost, as before).
-#' @param cores fork workers for the per-patch distance loop (default \code{1}); the
+#' @param cores fork workers for the per-unit distance loop (default \code{1}); the
 #'   loop is the cost, so \code{cores} gives a near-linear speed-up (Unix only; falls
 #'   back to serial on Windows).
 #' @param invert if \code{TRUE} (default), return the flipped score \eqn{1 - \tilde c}
 #'   (well-connected = high), the index form; raw assembly cost is kept in
 #'   \code{assemble_hr}.
 #' @return a data.frame with \code{patch_node}, \code{assemble_hr} (travel hours to
-#'   gather \code{target_area}, clamped at the \code{cap_q} quantile; patches that never
+#'   gather \code{target_area}, clamped at the \code{cap_q} quantile; units that never
 #'   total it take that capped worst value) and \code{C} on \eqn{[0, 1]}, in
 #'   \code{patch_nodes} order.
 #' @seealso \code{\link{accessibility}}

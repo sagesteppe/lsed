@@ -2,7 +2,7 @@
 % Please edit documentation in R/fn_network.R
 \name{accessibility}
 \alias{accessibility}
-\title{Accessibility of patches over the network (A)}
+\title{Accessibility of units over the network (A)}
 \usage{
 accessibility(
   lines,
@@ -33,7 +33,7 @@ office}, snapped free to the nearest road, after which road driving accrues time
 (often the dominant cost). \code{NULL} (default) treats every road node as a
 zero-cost origin ("distance from the road network", ignoring the drive).}
 
-\item{k}{nearest origin-reachable nodes each patch may enter through (default
+\item{k}{nearest origin-reachable nodes each unit may enter through (default
 \code{3}); the route uses whichever minimises drive/walk + hop.}
 
 \item{road_speed, trail_speed, snap, connect, speeds}{passed to
@@ -52,17 +52,17 @@ this keeps trails faster than bushwhacking. \code{1} removes the penalty.}
 \code{access_hr}.}
 }
 \value{
-a list: \code{patches} (input patches + \code{access_hr} and \code{A}),
+a list: \code{patches} (input units + \code{access_hr} and \code{A}),
   \code{net} (the augmented \code{build_network} list), and \code{patch_nodes} (the
-  patch vertex names) for reuse by \code{\link{complementarity}}.
+  unit vertex names) for reuse by \code{\link{complementarity}}.
 }
 \description{
 Finds the travel time from the \strong{origin} (field office / trailhead) to each
-patch: drive the roads, walk the trails, then an off-trail Tobler hop to the
-centroid. Each patch is joined to its \code{k} nearest \strong{origin-reachable}
-nodes and takes the cheapest total route, so a patch beside an isolated trail
+unit: drive the roads, walk the trails, then an off-trail Tobler hop to the
+centroid. Each unit is joined to its \code{k} nearest \strong{origin-reachable}
+nodes and takes the cheapest total route, so a unit beside an isolated trail
 fragment bushwhacks to the usable network (a finite cost) instead of coming back
 \code{NA}, and can enter via a connected trail it passes rather than a dead-end
-stub. Returns the patches with a rescaled score \emph{and} the augmented graph (with
-patches as nodes), so \code{\link{complementarity}} runs on the same structure.
+stub. Returns the units with a rescaled score \emph{and} the augmented graph (with
+units as nodes), so \code{\link{complementarity}} runs on the same structure.
 }

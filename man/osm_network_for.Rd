@@ -2,7 +2,7 @@
 % Please edit documentation in R/fn_download.R
 \name{osm_network_for}
 \alias{osm_network_for}
-\title{Fetch an OSM network scoped to patch clusters, connected to an origin}
+\title{Fetch an OSM network scoped to unit clusters, connected to an origin}
 \usage{
 osm_network_for(
   patches,
@@ -28,7 +28,7 @@ osm_network_for(
 \item{origin}{the trip origin (field office): an \pkg{sf} point, or a numeric
 \code{c(lon, lat)} in EPSG:4326.}
 
-\item{crs}{planar CRS (metres) to work in; defaults to the patches' CRS.}
+\item{crs}{planar CRS (metres) to work in; defaults to the units' CRS.}
 
 \item{eps_km}{cluster join distance (km, default \code{5};
 see \code{\link{cluster_patches}}).}
@@ -69,7 +69,7 @@ a list: \code{network} (merged \pkg{sf} lines, deduped), \code{origin}
   \code{network} + \code{origin} to \code{\link{accessibility}}.
 }
 \description{
-Pulls dense roads+trails only within boxes around each patch cluster
+Pulls dense roads+trails only within boxes around each unit cluster
 (\code{\link{cluster_patches}}), plus a \strong{roads-only} connective layer over
 the envelope of the origin and all clusters. The field office then drives in on one
 connected network to every cluster, without fetching the empty country between them

@@ -2,7 +2,7 @@
 % Please edit documentation in R/fn_calibration.R
 \name{cox_calibration}
 \alias{cox_calibration}
-\title{Cox calibration intercept and slope on held-out predictions}
+\title{Cox calibration intercept and slope on evaluation set predictions}
 \usage{
 cox_calibration(truth, prob)
 }

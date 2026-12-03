@@ -209,7 +209,7 @@ logo <- ggplot() +
   geom_line(
     data = curves,
     aes(gx, gy, group = curve, linetype = curve),
-    colour = '#13293D', linewidth = 2.5, show.legend = FALSE
+    colour = '#DC0073', linewidth = 2.5, show.legend = FALSE
   ) +
   scale_linetype_manual(
     values = c(
@@ -241,6 +241,7 @@ logo
 # -----------------------------------------------------------------------------
 # 7. save ----------------------------------------------------------------------
 # -----------------------------------------------------------------------------
+getwd( )
 
 dir.create('man/figures', recursive = TRUE, showWarnings = FALSE)
 ggsave(

@@ -1,7 +1,7 @@
 #' Combine the RankIndex terms into a priority score
 #'
 #' Assembles \eqn{\text{Rank}(x) = D_g + D_r + S + A + C} from whichever terms you
-#' supply. Each term is a per-patch vector (patches in the same order); the result is a
+#' supply. Each term is a per-unit vector (units in the same order); the result is a
 #' data.frame of the rescaled components plus the combined \code{index} and its
 #' \code{rank}.
 #'
@@ -12,16 +12,16 @@
 #'     guarantees it.) Set \code{rescale = FALSE} to trust the inputs as-is.
 #'   \item \strong{Weighted.} \code{weights} gives a per-term multiplier; unnamed terms
 #'     default to \code{1} (all equal). The index is the \strong{weighted mean} over
-#'     the terms present for a patch, so it stays in \eqn{[0,1]} and is comparable
+#'     the terms present for a unit, so it stays in \eqn{[0,1]} and is comparable
 #'     however many terms are included.
 #'   \item \strong{Skippable.} Only the terms you pass are used - drop \code{S} (or any
 #'     other) simply by not supplying it.
-#'   \item \strong{NA-safe.} A patch missing one term is scored on its remaining terms
-#'     (the weighted mean renormalises per row); a patch missing \emph{every} term is
+#'   \item \strong{NA-safe.} A unit missing one term is scored on its remaining terms
+#'     (the weighted mean renormalises per row); a unit missing \emph{every} term is
 #'     \code{NA}.
 #' }
 #'
-#' @param ... named per-patch term vectors, e.g. \code{Dg = dg, Dr = dr, S = s,
+#' @param ... named per-unit term vectors, e.g. \code{Dg = dg, Dr = dr, S = s,
 #'   A = a, C = c}; all equal length. A single named list or data.frame may be passed
 #'   instead.
 #' @param weights optional named numeric of per-term multipliers; names must match the

@@ -2,7 +2,7 @@
 % Please edit documentation in R/fn_download.R
 \name{rank_download}
 \alias{rank_download}
-\title{Acquire every external input for the patch ranking (download module)}
+\title{Acquire every external input for the unit ranking (download module)}
 \usage{
 rank_download(
   patches,
@@ -20,12 +20,12 @@ rank_download(
 )
 }
 \arguments{
-\item{patches}{\pkg{sf} patches (points/polygons) that scope both pulls.}
+\item{patches}{\pkg{sf} units (points/polygons) that scope both pulls.}
 
 \item{origin}{trip origin for accessibility - \pkg{sf} point or \code{c(lon, lat)}
 (see \code{\link{osm_network_for}}).}
 
-\item{crs}{planar working CRS (metres); defaults to the patches' CRS.}
+\item{crs}{planar working CRS (metres); defaults to the units' CRS.}
 
 \item{taxon_key, basis, year_from, coord_uncertainty_max}{GBIF filters
 (\code{\link{gbif_request}}).}
@@ -44,7 +44,7 @@ a list: \code{records} (GBIF \pkg{sf}), \code{network} (OSM \pkg{sf}),
   calculation step needs.
 }
 \description{
-The data-acquisition half of the patch ranking, kept separate from the calculation
+The data-acquisition half of the unit ranking, kept separate from the calculation
 so the slow, network-bound, API-dependent work runs once and its outputs can be
 re-used. It overlaps the two big pulls: GBIF's bulk download is \strong{requested}
 first (and prepared server-side while we wait), the OSM road/trail network is

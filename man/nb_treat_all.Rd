@@ -2,7 +2,7 @@
 % Please edit documentation in R/fn_net_benefit.R
 \name{nb_treat_all}
 \alias{nb_treat_all}
-\title{Net benefit of the treat-all (survey-everything) reference strategy}
+\title{Net benefit of the treat-all reference strategy}
 \usage{
 nb_treat_all(pi, pt)
 }
