@@ -1,11 +1,12 @@
 #' Acquire every external input for the unit ranking (download module)
 #'
-#' The data-acquisition half of the unit ranking, kept separate from the calculation
-#' so the slow, network-bound, API-dependent work runs once and its outputs can be
-#' re-used. It overlaps the two big pulls: GBIF's bulk download is \strong{requested}
-#' first (and prepared server-side while we wait), the OSM road/trail network is
-#' fetched in that window, and only then do we come \strong{back} to collect the
-#' finished GBIF archive - so the GBIF prep time is spent fetching OSM, not idling.
+#' The data-acquisition half of the unit ranking. It is kept separate from the
+#' calculation, so the slow, network-bound, API-dependent work runs once and its outputs
+#' can be re-used. It overlaps the two large downloads. GBIF's bulk download is
+#' \strong{requested} first and prepared server-side while we wait. The OSM road/trail
+#' network is fetched in that window. Only then do we come \strong{back} to collect the
+#' finished GBIF archive. The GBIF prep time is therefore spent fetching OSM, not
+#' idling.
 #'
 #' \preformatted{
 #'   gbif_request()  --->  (GBIF prepares server-side)  ---.
@@ -19,19 +20,19 @@
 #' (GeoPackages), so a later \code{rank} calculation reads files, not live APIs.
 #'
 #' @param patches \pkg{sf} units (points/polygons) that scope both pulls.
-#' @param origin trip origin for accessibility - \pkg{sf} point or \code{c(lon, lat)}
-#'   (see \code{\link{osm_network_for}}).
-#' @param crs planar working CRS (metres); defaults to the units' CRS.
+#' @param origin Trip origin for accessibility, as an \pkg{sf} point or
+#'   \code{c(lon, lat)} (see \code{\link{osm_network_for}}).
+#' @param crs Planar working CRS (metres). Defaults to the units' CRS.
 #' @param taxon_key,basis,year_from,coord_uncertainty_max GBIF filters
 #'   (\code{\link{gbif_request}}).
-#' @param gbif_path,osm_path output GeoPackages for the records and the network.
-#' @param eps_km,buffer_m cluster-scoping for the OSM pull
+#' @param gbif_path,osm_path Output GeoPackages for the records and the network.
+#' @param eps_km,buffer_m Cluster-scoping for the OSM pull
 #'   (\code{\link{osm_network_for}}).
-#' @param ... further arguments to \code{\link{osm_network_for}} (e.g.
+#' @param ... Further arguments to \code{\link{osm_network_for}} (e.g.
 #'   \code{connect_roads}, \code{endpoint}, \code{contact}, \code{pause}).
-#' @return a list: \code{records} (GBIF \pkg{sf}), \code{network} (OSM \pkg{sf}),
-#'   \code{origin} (\pkg{sf} point), \code{clusters}, and \code{doi} - everything the
-#'   calculation step needs.
+#' @return A list with \code{records} (GBIF \pkg{sf}), \code{network} (OSM \pkg{sf}),
+#'   \code{origin} (\pkg{sf} point), \code{clusters}, and \code{doi}. This is everything
+#'   the calculation step needs.
 #' @seealso \code{\link{gbif_request}}, \code{\link{osm_network_for}},
 #'   \code{\link{rank_index}}
 #' @export
@@ -51,7 +52,7 @@ rank_download <- function(
 ) {
   pcrs <- if (!is.null(crs)) sf::st_crs(crs) else sf::st_crs(patches)
 
-  # 1. Kick off the GBIF job - returns at once, GBIF prepares it server-side.
+  # 1. Kick off the GBIF job. It returns at once and GBIF prepares it server-side.
   key <- gbif_request(
     patches,
     taxon_key = taxon_key,
@@ -94,10 +95,10 @@ rank_download <- function(
 #'
 #' Pulls occurrences inside a bounding box from GBIF as \pkg{sf} points, ready to feed
 #' \code{\link{survey_surface}} as the target-group records for \strong{S}. The pull
-#' uses GBIF's server-side \strong{bulk download} (\code{rgbif::occ_download}) - one
-#' prepared job rather than thousands of fragile paged requests, and the route GBIF
-#' asks heavy users to take. \code{count_only = TRUE} first (no account needed) to see
-#' the filtered total before committing.
+#' uses GBIF's server-side \strong{bulk download} (\code{rgbif::occ_download}). This is
+#' one prepared job rather than thousands of fragile paged requests, and it is the route
+#' GBIF asks heavy users to take. Use \code{count_only = TRUE} first (no account needed)
+#' to see the filtered total before committing.
 #'
 #' \strong{Requires a free GBIF account} for the download (not for the count). Register
 #' at \url{https://www.gbif.org/}, then set \code{GBIF_USER}, \code{GBIF_PWD} and
@@ -107,36 +108,36 @@ rank_download <- function(
 #' \strong{Filtering is the point.} A raw vascular-plant pull is swamped by imprecise
 #' iNaturalist observations. \code{year_from} and \code{coord_uncertainty_max} trim to
 #' records fit to mark \emph{where a careful collection happened}. The uncertainty
-#' filter also drops records with \emph{no} uncertainty recorded, which is most of them
-#' - so it defaults to \code{NA} (off); set e.g. \code{100} only if you want to keep
-#' solely well-located records.
+#' filter also drops records with \emph{no} uncertainty recorded, which is most of them.
+#' It therefore defaults to \code{NA} (off). Set e.g. \code{100} only if you want to
+#' keep solely well-located records.
 #'
-#' @param bbox the area: an \pkg{sf}/\pkg{terra} object (extent used), or numeric
+#' @param bbox The area, as an \pkg{sf}/\pkg{terra} object (extent used) or numeric
 #'   \code{c(xmin, ymin, xmax, ymax)} in lon/lat.
 #' @param taxon_key GBIF backbone key to restrict to (default \code{7707728},
 #'   Tracheophyta / vascular plants).
 #' @param basis \code{basisOfRecord} values to keep (default preserved specimens +
 #'   human observations).
-#' @param year_from earliest year to keep (default \code{1990}); \code{NA} disables.
-#' @param coord_uncertainty_max max coordinate uncertainty in metres (default
-#'   \code{NA} = off, since the field is rarely populated); a number also drops records
+#' @param year_from Earliest year to keep (default \code{1990}). \code{NA} disables.
+#' @param coord_uncertainty_max Max coordinate uncertainty in metres (default \code{NA},
+#'   which is off, since the field is rarely populated). A number also drops records
 #'   lacking the field.
-#' @param crs output CRS (default lon/lat).
-#' @param count_only if \code{TRUE}, return just the filtered record count - a cheap
-#'   request, no account, no download.
+#' @param crs Output CRS (default lon/lat).
+#' @param count_only If \code{TRUE}, return just the filtered record count. This is a
+#'   cheap request with no account and no download.
 #' @param path GeoPackage to write the records to (\code{NULL} ->
 #'   \code{gbif_records.gpkg} in the working directory).
-#' @param download_dir where to save the GBIF download zip (\code{NULL} -> beside
-#'   \code{path}); kept so the costly job need not be re-run.
+#' @param download_dir Where to save the GBIF download zip (\code{NULL} -> beside
+#'   \code{path}). It is kept so the costly job need not be re-run.
 #' @param user,pwd,email GBIF credentials (default the \code{GBIF_USER}/\code{GBIF_PWD}/
 #'   \code{GBIF_EMAIL} environment variables).
-#' @param poll seconds between status checks while the download is prepared (default
+#' @param poll Seconds between status checks while the download is prepared (default
 #'   \code{30}).
-#' @return with \code{count_only}, an integer. Otherwise an \pkg{sf} of \code{POINT}s
+#' @return With \code{count_only}, an integer. Otherwise an \pkg{sf} of \code{POINT}s
 #'   with \code{speciesKey}, \code{species}, \code{basisOfRecord},
-#'   \code{coordinateUncertaintyInMeters} and \code{year}; attributes \code{path} (file
-#'   written) and \code{doi} (citable download). Pass its coords + \code{speciesKey} to
-#'   \code{\link{survey_surface}}.
+#'   \code{coordinateUncertaintyInMeters} and \code{year}. The attributes are
+#'   \code{path} (file written) and \code{doi} (citable download). Pass its coords and
+#'   \code{speciesKey} to \code{\link{survey_surface}}.
 #' @seealso \code{\link{survey_surface}}
 #' @export
 gbif_records <- function(
@@ -208,7 +209,7 @@ gbif_records <- function(
   )
 }
 
-#' Request a GBIF download (non-blocking) - stage 1 of 2
+#' Request a GBIF download (non-blocking), stage 1 of 2
 #'
 #' Submits the download predicate to GBIF and returns immediately with the job key,
 #' \strong{without} waiting for the server to prepare the archive. Do other work (e.g.
@@ -216,7 +217,7 @@ gbif_records <- function(
 #' Arguments mirror \code{\link{gbif_records}}.
 #'
 #' @inheritParams gbif_records
-#' @return the \code{occ_download} job key (pass to \code{\link{gbif_retrieve}}).
+#' @return The \code{occ_download} job key (pass to \code{\link{gbif_retrieve}}).
 #' @seealso \code{\link{gbif_retrieve}}, \code{\link{gbif_records}}
 #' @export
 gbif_request <- function(
@@ -270,15 +271,15 @@ gbif_request <- function(
   key
 }
 
-#' Retrieve a requested GBIF download - stage 2 of 2
+#' Retrieve a requested GBIF download, stage 2 of 2
 #'
 #' Waits for the \code{\link{gbif_request}} job to finish preparing (usually already
 #' done if you did other work in between), downloads the archive, imports it, and
 #' writes \pkg{sf} points.
 #'
-#' @param key the job key from \code{\link{gbif_request}}.
-#' @param path,download_dir,crs,poll as in \code{\link{gbif_records}}.
-#' @return an \pkg{sf} of points; attributes \code{path} and \code{doi}.
+#' @param key The job key from \code{\link{gbif_request}}.
+#' @param path,download_dir,crs,poll As in \code{\link{gbif_records}}.
+#' @return An \pkg{sf} of points. The attributes are \code{path} and \code{doi}.
 #' @seealso \code{\link{gbif_request}}
 #' @export
 gbif_retrieve <- function(
@@ -323,15 +324,15 @@ gbif_retrieve <- function(
 
 #' Cluster units into spatial groups
 #'
-#' Groups unit centroids that lie within \code{eps_km} of one another (a
-#' within-distance graph, connected components), so OSM can be fetched only where
-#' units actually are rather than across the empty country between them.
+#' Groups unit centroids that lie within \code{eps_km} of one another (a within-distance
+#' graph, connected components). This way OSM can be fetched only where units actually
+#' are, rather than across the empty country between them.
 #'
 #' @param patches \pkg{sf} points or polygons.
-#' @param eps_km join distance in km: units within this of each other share a cluster
+#' @param eps_km Join distance in km. Units within this of each other share a cluster
 #'   (default \code{5}).
-#' @param crs planar CRS (metres) for the distance test; defaults to the units' CRS.
-#' @return the unit centroids as \pkg{sf} points with a \code{cluster} id column.
+#' @param crs Planar CRS (metres) for the distance test. Defaults to the units' CRS.
+#' @return The unit centroids as \pkg{sf} points with a \code{cluster} id column.
 #' @export
 cluster_patches <- function(patches, eps_km = 5, crs = NULL) {
   if (!is.null(crs)) {
@@ -347,10 +348,10 @@ cluster_patches <- function(patches, eps_km = 5, crs = NULL) {
 #' Fetch the OSM access network (roads + trails) for a domain
 #'
 #' A convenience fetcher for the \strong{A} (accessibility) and \strong{C}
-#' (complementarity) terms: pulls the OpenStreetMap highway network inside a bounding
-#' box from an Overpass endpoint and returns it as \pkg{sf} lines, ready to pass as
-#' \code{sources} to \code{\link{cost_distance}}. OpenTrailMap and similar viewers are
-#' just renderers of this same OSM data.
+#' (complementarity) terms. It pulls the OpenStreetMap highway network inside a bounding
+#' box from an Overpass endpoint. It returns the network as \pkg{sf} lines, ready to
+#' pass as \code{sources} to \code{\link{cost_distance}}. OpenTrailMap and similar
+#' viewers are just renderers of this same OSM data.
 #'
 #' \strong{Be a good citizen.} Public Overpass instances are a shared, volunteer-run
 #' resource with a tight usage policy. This helper makes only modest promises and
@@ -358,54 +359,54 @@ cluster_patches <- function(patches, eps_km = 5, crs = NULL) {
 #' \itemize{
 #'   \item \strong{Batches} a large domain into \code{tiles}^2 smaller queries rather
 #'     than one giant one.
-#'   \item \strong{Checkpoints} every tile to \code{cache_dir} the moment it returns,
-#'     and on a re-run \strong{skips} any tile already cached - so an interrupted or
-#'     retried pull resumes instead of re-hammering the API.
+#'   \item \strong{Checkpoints} every tile to \code{cache_dir} the moment it returns. On
+#'     a re-run it \strong{skips} any tile already cached, so an interrupted or retried
+#'     pull resumes instead of re-hammering the API.
 #'   \item \strong{Breathes} between calls (\code{req_throttle}) and \strong{backs off}
 #'     exponentially on transient failures / rate limits (429/502/503/504, honouring
 #'     any \code{Retry-After}).
 #'   \item Sends a plain \strong{User-Agent} and never your identity. If you have a
 #'     contact address you are willing to share per OSM etiquette, pass it in
-#'     \code{contact} - it is \emph{opt-in}, never read from your session.
+#'     \code{contact}. It is \emph{opt-in} and never read from your session.
 #' }
-#' For anything heavy, run your \strong{own Overpass instance} (or a provider you have
-#' an account with) and point \code{endpoint} at it - do not hammer the public API.
+#' For large requests, run your \strong{own Overpass instance} (or a provider you have
+#' an account with) and point \code{endpoint} at it. Do not hammer the public API.
 #'
-#' Data is \eqn{\copyright} OpenStreetMap contributors, \strong{ODbL}: attribute it,
-#' and snapshot the result (the \code{timestamp} attribute records the OSM base time)
-#' so analyses stay reproducible as OSM changes.
+#' Data is \eqn{\copyright} OpenStreetMap contributors, under the \strong{ODbL}.
+#' Attribute it. Snapshot the result (the \code{timestamp} attribute records the OSM
+#' base time) so analyses stay reproducible as OSM changes.
 #'
-#' @param bbox the domain: an \pkg{sf}/\pkg{terra} object (its extent is used), or a
+#' @param bbox The domain, as an \pkg{sf}/\pkg{terra} object (its extent is used) or a
 #'   numeric \code{c(xmin, ymin, xmax, ymax)} in lon/lat (EPSG:4326).
-#' @param crs output CRS (anything \code{sf::st_crs} accepts). Defaults to the input
+#' @param crs Output CRS (anything \code{sf::st_crs} accepts). Defaults to the input
 #'   object's CRS, else lon/lat.
-#' @param roads,trails OSM \code{highway} values to treat as each class; the returned
+#' @param roads,trails OSM \code{highway} values to treat as each class. The returned
 #'   lines carry a \code{class} column ("road"/"trail"). Set either to
 #'   \code{character(0)} to skip it.
-#' @param path file to write the merged network to (GeoPackage). \code{NULL} (default)
+#' @param path File to write the merged network to (GeoPackage). \code{NULL} (default)
 #'   writes \code{osm_access.gpkg} in the working directory.
-#' @param cache_dir directory for per-tile checkpoints (one \code{.rds} per tile).
+#' @param cache_dir Directory for per-tile checkpoints (one \code{.rds} per tile).
 #'   \code{NULL} (default) uses a folder named after \code{path} beside it. Existing
-#'   tiles here are reused unless \code{overwrite = TRUE}; delete it to force a fresh
+#'   tiles here are reused unless \code{overwrite = TRUE}. Delete it to force a fresh
 #'   pull.
-#' @param overwrite refetch and overwrite cached tiles (default \code{FALSE}).
-#' @param endpoint Overpass API URL (default the public instance - override for your
-#'   own).
-#' @param contact optional contact string appended to the User-Agent (opt-in; e.g. a
+#' @param overwrite Refetch and overwrite cached tiles (default \code{FALSE}).
+#' @param endpoint Overpass API URL (default the public instance). Override it for your
+#'   own.
+#' @param contact Optional contact string appended to the User-Agent (opt-in, e.g. a
 #'   project URL or email you choose to share). \code{NULL} sends none.
-#' @param tiles split the bbox into a \code{tiles} x \code{tiles} grid of requests
+#' @param tiles Split the bbox into a \code{tiles} x \code{tiles} grid of requests
 #'   (default \code{1}).
-#' @param exclude optional geometry (\pkg{sf}/\pkg{sfc}, any CRS) of ground already
-#'   covered elsewhere; any tile falling \emph{entirely} within it is skipped - never
-#'   fetched - so overlapping pulls don't re-query the API. Its benefit grows as tiles
+#' @param exclude Optional geometry (\pkg{sf}/\pkg{sfc}, any CRS) of ground already
+#'   covered elsewhere. Any tile falling \emph{entirely} within it is skipped and never
+#'   fetched, so overlapping pulls don't re-query the API. Its benefit grows as tiles
 #'   shrink toward the excluded regions' size.
-#' @param pause minimum seconds between requests (default \code{1}); also the base of
-#'   the retry backoff.
-#' @param max_tries attempts per tile before giving up (default \code{4}).
+#' @param pause Minimum seconds between requests (default \code{1}). It is also the base
+#'   of the retry backoff.
+#' @param max_tries Attempts per tile before giving up (default \code{4}).
 #' @param timeout Overpass server-side \code{[timeout:]} seconds (default \code{50}).
-#' @return an \pkg{sf} object of \code{LINESTRING}s with \code{osm_id}, \code{highway}
-#'   and \code{class} columns, in \code{crs}; attributes \code{timestamp} (OSM base
-#'   time) and \code{path} (where it was written). Pass straight to
+#' @return An \pkg{sf} object of \code{LINESTRING}s with \code{osm_id}, \code{highway}
+#'   and \code{class} columns, in \code{crs}. The attributes are \code{timestamp} (OSM
+#'   base time) and \code{path} (where it was written). Pass it straight to
 #'   \code{\link{cost_distance}} as \code{sources}.
 #' @export
 osm_access <- function(
@@ -494,7 +495,7 @@ osm_access <- function(
     jsonlite::fromJSON(httr2::resp_body_string(resp), simplifyVector = FALSE)
   }
 
-  # Any ground already covered elsewhere - tiles fully inside it are never fetched.
+  # Any ground already covered elsewhere. Tiles fully inside it are never fetched.
   excl <- if (!is.null(exclude)) {
     sf::st_union(sf::st_transform(sf::st_geometry(sf::st_as_sf(exclude)), 4326))
   }
@@ -508,7 +509,7 @@ osm_access <- function(
     i <- grid$i[g]
     j <- grid$j[g]
     tb <- c(xs[i], ys[j], xs[i + 1L], ys[j + 1L])
-    # Skip a tile fully within already-covered ground - don't hit the API for it.
+    # Skip a tile fully within already-covered ground, so the API is not hit for it.
     if (!is.null(excl)) {
       tpoly <- sf::st_as_sfc(sf::st_bbox(
         c(xmin = tb[1], ymin = tb[2], xmax = tb[3], ymax = tb[4]),
@@ -653,42 +654,43 @@ osm_access <- function(
 #' Fetch an OSM network scoped to unit clusters, connected to an origin
 #'
 #' Pulls dense roads+trails only within boxes around each unit cluster
-#' (\code{\link{cluster_patches}}), plus a \strong{roads-only} connective layer over
+#' (\code{\link{cluster_patches}}). It adds a \strong{roads-only} connective layer over
 #' the envelope of the origin and all clusters. The field office then drives in on one
 #' connected network to every cluster, without fetching the empty country between them
-#' (the hard part of a scattered domain). Reuses \code{\link{osm_access}} for every
+#' (the hard part of a scattered domain). It reuses \code{\link{osm_access}} for every
 #' sub-pull, so caching, throttling and back-off all apply.
 #'
 #' @param patches \pkg{sf} points/polygons to scope the pull to.
-#' @param origin the trip origin (field office): an \pkg{sf} point, or a numeric
+#' @param origin The trip origin (field office), as an \pkg{sf} point or a numeric
 #'   \code{c(lon, lat)} in EPSG:4326.
-#' @param crs planar CRS (metres) to work in; defaults to the units' CRS.
-#' @param eps_km cluster join distance (km, default \code{5};
-#'   see \code{\link{cluster_patches}}).
-#' @param buffer_m buffer (m) added around each cluster's bounding box (default
+#' @param crs Planar CRS (metres) to work in. Defaults to the units' CRS.
+#' @param eps_km Cluster join distance (km, default \code{5}, see
+#'   \code{\link{cluster_patches}}).
+#' @param buffer_m Buffer (m) added around each cluster's bounding box (default
 #'   \code{1500}).
 #' @param roads,trails OSM \code{highway} classes pulled densely \emph{within} cluster
 #'   boxes (\code{trails} only there).
-#' @param connect_roads the (major) road classes for the \emph{connective} envelope
-#'   layer that links the origin to the clusters - default the through-routes
+#' @param connect_roads The (major) road classes for the \emph{connective} envelope
+#'   layer that links the origin to the clusters. The default is the through-routes
 #'   \code{motorway/trunk/primary/secondary/tertiary}. Residential/service/track are
-#'   left out here: they are local bloat and already come from the cluster pulls.
+#'   left out here, because they are local bloat and already come from the cluster
+#'   pulls.
 #' @param path GeoPackage for the merged network (\code{NULL} -> cwd).
-#' @param cache_dir folder for the per-pull checkpoints (\code{NULL} -> beside
-#'   \code{path}); existing pulls are reused, so the whole fetch is resumable.
-#' @param tiles_connect tiles for the connective roads pull (\code{NULL} -> ~1 per
+#' @param cache_dir Folder for the per-pull checkpoints (\code{NULL} -> beside
+#'   \code{path}). Existing pulls are reused, so the whole fetch is resumable.
+#' @param tiles_connect Tiles for the connective roads pull (\code{NULL} -> ~1 per
 #'   30 km of envelope width).
-#' @param local_tile_km target tile width (km) for each cluster's dense pull, so a big
+#' @param local_tile_km Target tile width (km) for each cluster's dense pull, so a big
 #'   habitat block is not one enormous Overpass query (default \code{20}).
-#' @param contract simplify the merged network to junction-to-junction edges before
-#'   writing (default \code{TRUE}; \code{\link{contract_network}}) - the on-disk file is
-#'   then the contracted version, ~30x fewer graph nodes.
-#' @param ... passed to \code{\link{osm_access}} (e.g. \code{endpoint}, \code{contact},
+#' @param contract Simplify the merged network to junction-to-junction edges before
+#'   writing (default \code{TRUE}, see \code{\link{contract_network}}). The on-disk file
+#'   is then the contracted version, with ~30x fewer graph nodes.
+#' @param ... Passed to \code{\link{osm_access}} (e.g. \code{endpoint}, \code{contact},
 #'   \code{pause}).
-#' @return a list: \code{network} (merged \pkg{sf} lines, deduped), \code{origin}
+#' @return A list with \code{network} (merged \pkg{sf} lines, deduped), \code{origin}
 #'   (\pkg{sf} point in \code{crs}) and \code{clusters} (centroids with \code{cluster}
-#'   ids); attribute \code{path} is where the network was written. Feed
-#'   \code{network} + \code{origin} to \code{\link{accessibility}}.
+#'   ids). The attribute \code{path} is where the network was written. Feed
+#'   \code{network} and \code{origin} to \code{\link{accessibility}}.
 #' @export
 osm_network_for <- function(
   patches,
@@ -748,7 +750,7 @@ osm_network_for <- function(
   }
   dir.create(cache_dir, showWarnings = FALSE, recursive = TRUE)
 
-  # local dense pulls (roads + trails) per cluster box; tile big boxes (~1 per
+  # local dense downloads (roads + trails) per cluster box; tile large boxes (~1 per
   # local_tile_km) so no single Overpass query is enormous.
   locals <- lapply(seq_along(boxes), function(i) {
     bw <- as.numeric(diff(sf::st_bbox(boxes[[i]])[c("xmin", "xmax")])) / 1000

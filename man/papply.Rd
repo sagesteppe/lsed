@@ -19,8 +19,8 @@ A list the same length/order as \code{groups}.
 \description{
 Runs \code{fn} over the elements of \code{groups} (one per patch) with
 \code{\link[parallel]{mclapply}} when \code{cores > 1}, else \code{lapply}.
-mclapply forks (copy-on-write), so the big shared vectors are not serialised;
-on Windows \code{cores > 1} degrades to serial automatically. Output order
-always matches input order, so results stay deterministic regardless of cores.
+\code{mclapply} forks (copy-on-write), so the large shared vectors are not serialised.
+On Windows, \code{cores > 1} degrades to serial automatically. Output order always
+matches input order, so results stay deterministic regardless of \code{cores}.
 }
 \keyword{internal}

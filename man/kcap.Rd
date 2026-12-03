@@ -9,7 +9,7 @@ kcap(gc, capn, nc)
 \arguments{
 \item{gc}{Integer vector of global (1-based) cell indices.}
 
-\item{capn}{Maximum pieces size in cells.}
+\item{capn}{Maximum piece size in cells.}
 
 \item{nc}{Number of columns in the parent raster (to recover col/row from \code{gc}).}
 }
@@ -18,8 +18,8 @@ Integer cluster label per cell (all \code{1L} when \code{n <= capn}).
 }
 \description{
 Split a set of cells into \code{ceil(n / capn)} compact pieces, each at or below
-\code{capn} cells, by k-means on cell (col, row) positions; \code{k} is bumped up
-until no cluster exceeds the cap (k-means targets equal sizes but does not bound
-them). Sets under the cap pass through as a single piece.
+\code{capn} cells, by k-means on cell (col, row) positions. \code{k} is increased
+until no cluster exceeds the cap, because k-means targets equal sizes but does not
+bound them. Sets under the cap pass through as a single piece.
 }
 \keyword{internal}

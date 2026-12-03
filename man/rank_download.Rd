@@ -22,34 +22,35 @@ rank_download(
 \arguments{
 \item{patches}{\pkg{sf} units (points/polygons) that scope both pulls.}
 
-\item{origin}{trip origin for accessibility - \pkg{sf} point or \code{c(lon, lat)}
-(see \code{\link{osm_network_for}}).}
+\item{origin}{Trip origin for accessibility, as an \pkg{sf} point or
+\code{c(lon, lat)} (see \code{\link{osm_network_for}}).}
 
-\item{crs}{planar working CRS (metres); defaults to the units' CRS.}
+\item{crs}{Planar working CRS (metres). Defaults to the units' CRS.}
 
 \item{taxon_key, basis, year_from, coord_uncertainty_max}{GBIF filters
 (\code{\link{gbif_request}}).}
 
-\item{gbif_path, osm_path}{output GeoPackages for the records and the network.}
+\item{gbif_path, osm_path}{Output GeoPackages for the records and the network.}
 
-\item{eps_km, buffer_m}{cluster-scoping for the OSM pull
+\item{eps_km, buffer_m}{Cluster-scoping for the OSM pull
 (\code{\link{osm_network_for}}).}
 
-\item{...}{further arguments to \code{\link{osm_network_for}} (e.g.
+\item{...}{Further arguments to \code{\link{osm_network_for}} (e.g.
 \code{connect_roads}, \code{endpoint}, \code{contact}, \code{pause}).}
 }
 \value{
-a list: \code{records} (GBIF \pkg{sf}), \code{network} (OSM \pkg{sf}),
-  \code{origin} (\pkg{sf} point), \code{clusters}, and \code{doi} - everything the
-  calculation step needs.
+A list with \code{records} (GBIF \pkg{sf}), \code{network} (OSM \pkg{sf}),
+  \code{origin} (\pkg{sf} point), \code{clusters}, and \code{doi}. This is everything
+  the calculation step needs.
 }
 \description{
-The data-acquisition half of the unit ranking, kept separate from the calculation
-so the slow, network-bound, API-dependent work runs once and its outputs can be
-re-used. It overlaps the two big pulls: GBIF's bulk download is \strong{requested}
-first (and prepared server-side while we wait), the OSM road/trail network is
-fetched in that window, and only then do we come \strong{back} to collect the
-finished GBIF archive - so the GBIF prep time is spent fetching OSM, not idling.
+The data-acquisition half of the unit ranking. It is kept separate from the
+calculation, so the slow, network-bound, API-dependent work runs once and its outputs
+can be re-used. It overlaps the two large downloads. GBIF's bulk download is
+\strong{requested} first and prepared server-side while we wait. The OSM road/trail
+network is fetched in that window. Only then do we come \strong{back} to collect the
+finished GBIF archive. The GBIF prep time is therefore spent fetching OSM, not
+idling.
 }
 \details{
 \preformatted{

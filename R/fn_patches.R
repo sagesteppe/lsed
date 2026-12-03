@@ -2,25 +2,26 @@
 #'
 #' \enumerate{
 #'   \item \code{\link{delineate_patches}} binarises the probability surface at a
-#'     suitability threshold and runs a marker-controlled watershed (via
-#'     WhiteboxTools) to break the suitable network at low necks, with a rook's-case
-#'     component fallback for cells that drain off-mask, then drops sub-\code{min_area}
-#'     slivers. This is the shared front end for both subdivision levers.
-#'   \item \code{\link{band_subpatches}} subdivides each oversized patch: it
-#'     \emph{contours} the raw surface into fixed suitability bands, finds same-band
-#'     connected pieces (\pkg{igraph} components), \emph{snaps} sub-threshold pieces
-#'     into their highest-band contiguous neighbour (\code{\link{snap_pieces}}), then
-#'     geometrically caps any surviving unit still above the maximum size
+#'     suitability threshold. It then runs a marker-controlled watershed (via
+#'     WhiteboxTools) to break the suitable network at low necks. A rook's-case
+#'     component fallback covers cells that drain off-mask. Slivers below
+#'     \code{min_area} are then dropped. This is the shared front end for both
+#'     subdivision levers.
+#'   \item \code{\link{band_subpatches}} subdivides each oversized patch. It
+#'     \emph{contours} the raw surface into fixed suitability bands and finds same-band
+#'     connected pieces (\pkg{igraph} components). It then \emph{snaps} sub-threshold
+#'     pieces into their highest-band contiguous neighbour (\code{\link{snap_pieces}}).
+#'     Finally it geometrically caps any surviving unit still above the maximum size
 #'     (\code{\link{kcap}}).
 #' }
 #'
-#' \pkg{terra} + \pkg{whitebox} for the raster/watershed work, \pkg{igraph} for the
-#' connected-component and region-adjacency graphs (\code{\link{rook_edges}} supplies
-#' the raster edge list; the greedy band-priority merge in \code{\link{snap_pieces}}
-#' is the one graph step with no library primitive.
+#' \pkg{terra} and \pkg{whitebox} do the raster and watershed work. \pkg{igraph} handles
+#' the connected-component and region-adjacency graphs, and \code{\link{rook_edges}}
+#' supplies the raster edge list. The greedy band-priority merge in
+#' \code{\link{snap_pieces}} is the one graph step with no library primitive.
 #'
 
-# Square metres per US survey acre -- the one area constant the pipeline uses, so
+# Square metres per US survey acre. It is the one area constant the pipeline uses, so
 # acre<->m^2<->cell conversions all read from here rather than a scattered literal.
 #' @keywords internal
 M2_PER_ACRE <- 4046.856
@@ -32,16 +33,17 @@ M2_PER_ACRE <- 4046.856
 #' Delineate patches by marker-controlled watershed
 #'
 #' Binarise \code{pr} at \code{sens_spec}, then split the suitable network with a
-#' marker-controlled watershed on the \emph{inverted} surface (high-probability cores
-#' become pits; necks shallower than \code{delta} are merged by depression filling,
-#' surviving pits seed the watershed). Suitable cells that drain off-mask (small
+#' marker-controlled watershed on the \emph{inverted} surface. High-probability cores
+#' become pits. Necks shallower than \code{delta} are merged by depression filling, and
+#' the surviving pits seed the watershed. Suitable cells that drain off-mask (small
 #' patches with no interior pit) keep an identity through a rook's-case (4-connected)
-#' component fallback, so none are dropped. Patches at or below \code{min_area} m^2
-#' are removed as un-surveyable slivers. Watershed intermediates are written to
-#' \code{rdir} so a partial re-run can reuse finished steps.
+#' component fallback, so none are dropped at this stage. Patches at or below
+#' \code{min_area} m^2 are then removed as un-surveyable slivers. Watershed
+#' intermediates are written to \code{rdir} so a partial re-run can reuse finished
+#' steps.
 #'
 #' @param pr A \pkg{terra} \code{SpatRaster} of predicted probability (one layer).
-#' @param sens_spec Suitable-habitat threshold in probability units; cells
+#' @param sens_spec Suitable-habitat threshold in probability units. Cells
 #'   \code{>= sens_spec} are suitable.
 #' @param delta Prominence (minimum neck depth, probability units) below which two
 #'   cores are merged rather than split. Passed to \code{wbt_fill_depressions(max_depth=)}.
@@ -54,7 +56,7 @@ M2_PER_ACRE <- 4046.856
 delineate_patches <- function(pr, sens_spec, delta, min_area, rdir) {
   mask <- pr >= sens_spec
 
-  # Hydrological inversion trick: cores -> pits, fill necks shallower than delta,
+  # Hydrological inversion approach: cores -> pits, fill necks shallower than delta,
   # label surviving pits as seeds, route every suitable cell to the core it drains to.
   dem <- terra::ifel(mask, 1 - pr, NA)
   terra::writeRaster(dem, file.path(rdir, "patch-dem.tif"), overwrite = TRUE)
@@ -86,17 +88,18 @@ delineate_patches <- function(pr, sens_spec, delta, min_area, rdir) {
 
 #' Reconcile watershed labels with off-mask suitable cells
 #'
-#' Post-watershed assembly: take the raw watershed segmentation \code{seg} and the
-#' suitability \code{mask}, drop the watershed's zero/negative background, and give an
-#' identity to suitable cells the watershed left unlabelled (those that drained
-#' off-mask, i.e. small patches with no interior pit) via a rook's-case (4-connected)
-#' component pass. Those fallback component ids are shifted above the maximum watershed
-#' label so the two id spaces never collide, then layered under the watershed labels
-#' with \code{terra::cover} and clipped back to the mask.
+#' This is the post-watershed assembly. It takes the raw watershed segmentation
+#' \code{seg} and the suitability \code{mask}, and drops the watershed's zero/negative
+#' background. It gives an identity to suitable cells the watershed left unlabelled
+#' (those that drained off-mask, i.e. small patches with no interior pit) via a
+#' rook's-case (4-connected) component pass. Those fallback component ids are shifted
+#' above the maximum watershed label so the two id spaces never collide. They are then
+#' layered under the watershed labels with \code{terra::cover} and clipped back to the
+#' mask.
 #'
 #' @param seg A \code{SpatRaster} of raw watershed segment labels (0/negative =
 #'   background).
-#' @param mask A logical \code{SpatRaster}: \code{TRUE} on suitable cells.
+#' @param mask A logical \code{SpatRaster}, \code{TRUE} on suitable cells.
 #' @return A \code{SpatRaster} of integer patch ids (\code{NA} off-mask), before the
 #'   sliver filter.
 #' @seealso \code{\link{delineate_patches}}, \code{\link{drop_slivers}}
@@ -156,7 +159,8 @@ drop_slivers <- function(patch_id, min_area) {
 #'
 #' @param gc Integer vector of global (1-based) cell indices.
 #' @param nc,nr Number of columns and rows in the parent raster.
-#' @return A list with integer vectors \code{i} and \code{j}: local index pairs of adjacent cells.
+#' @return A list with integer vectors \code{i} and \code{j}, the local index pairs of
+#'   adjacent cells.
 #' @keywords internal
 rook_edges <- function(gc, nc, nr) {
   r <- (gc - 1L) %/% nc
@@ -172,15 +176,17 @@ rook_edges <- function(gc, nc, nr) {
 
 #' Connected components of a cell set from an edge subset
 #'
-#' Thin wrapper over \code{\link[igraph]{components}}: label \code{n} nodes
-#' \code{1..m} by connected component given an undirected edge subset. Isolated nodes
-#' (no edge) each get their own label. Labels are re-mapped to \strong{first-appearance
-#' order} (node 1's component is 1, the next new component is 2, ...) so the output is
-#' deterministic and independent of igraph's internal traversal order -- this keeps the
-#' downstream unit numbering (and k-means-cap seed draws) stable across igraph versions.
+#' Thin wrapper over \code{\link[igraph]{components}}. It labels \code{n} nodes
+#' \code{1..m} by connected component, given an undirected edge subset. Isolated nodes
+#' (no edge) each get their own label. Labels are re-mapped to
+#' \strong{first-appearance order}, so node 1's component is 1 and the next new
+#' component is 2. The output is therefore deterministic and independent of igraph's
+#' internal traversal order. This keeps the downstream unit numbering (and k-means-cap
+#' seed draws) stable across igraph versions.
 #'
 #' @param n Number of nodes.
-#' @param ei,ej Integer vectors of equal length: the endpoints (node indices) of each edge.
+#' @param ei,ej Integer vectors of equal length. They hold the endpoints (node indices)
+#'   of each edge.
 #' @return Integer vector of length \code{n} with component labels \code{1..m}.
 #' @keywords internal
 comp_labels <- function(n, ei, ej) {
@@ -191,24 +197,24 @@ comp_labels <- function(n, ei, ej) {
 
 #' Snap sub-threshold band-pieces into their best contiguous neighbour
 #'
-#' Sequential snap/merge over a region-adjacency graph: repeatedly absorb each piece
-#' whose (accumulated) area is below its band's floor into its contiguous neighbour,
-#' preferring the highest band and then the largest area. The floor
-#' \code{minac[band]} \strong{tightens as suitability rises}, so small high-value
-#' ridge units survive while broad low aprons are cleaned of slivers. Passes repeat
-#' until a pass makes no merges (or \code{npass} is reached), letting chains collapse.
+#' This is a sequential snap/merge over a region-adjacency graph. It repeatedly absorbs
+#' each piece whose (accumulated) area is below its band's floor into its contiguous
+#' neighbour, preferring the highest band and then the largest area. The floor
+#' \code{minac[band]} \strong{tightens as suitability rises}, so small high-value ridge
+#' units survive while broad low aprons are cleaned of slivers. Passes repeat until a
+#' pass makes no merges (or \code{npass} is reached), which lets chains collapse.
 #'
 #' @param piece Integer vector (length = n cells) of band-piece labels \code{1..np}
 #'   (e.g. from \code{\link{comp_labels}} on same-band edges).
-#' @param ei,ej Integer vectors: \emph{all} rook edges as local cell-index pairs
-#'   (from \code{\link{rook_edges}}); cross-piece edges define adjacency.
+#' @param ei,ej Integer vectors of \emph{all} rook edges as local cell-index pairs (from
+#'   \code{\link{rook_edges}}). Cross-piece edges define adjacency.
 #' @param area Numeric vector (length \code{np}) of per-piece area (acres).
 #' @param band Integer vector (length \code{np}) of per-piece band (1 low .. high).
-#' @param minac Numeric vector of per-band minimum size (acres); a piece whose area
-#'   is below \code{minac[band]} is a merge candidate.
+#' @param minac Numeric vector of per-band minimum size (acres). A piece whose area is
+#'   below \code{minac[band]} is a merge candidate.
 #' @param npass Maximum number of snap passes.
-#' @return Integer vector of length \code{np}: the resolved root piece for each piece.
-#'   Map per-cell with \code{root[piece]}.
+#' @return Integer vector of length \code{np}, giving the resolved root piece for each
+#'   piece. Map per-cell with \code{root[piece]}.
 #' @keywords internal
 snap_pieces <- function(piece, ei, ej, area, band, minac, npass = 3L) {
   np <- length(area)
@@ -269,12 +275,12 @@ snap_pieces <- function(piece, ei, ej, area, band, minac, npass = 3L) {
 #' Geometric k-means cap on a cell set
 #'
 #' Split a set of cells into \code{ceil(n / capn)} compact pieces, each at or below
-#' \code{capn} cells, by k-means on cell (col, row) positions; \code{k} is bumped up
-#' until no cluster exceeds the cap (k-means targets equal sizes but does not bound
-#' them). Sets under the cap pass through as a single piece.
+#' \code{capn} cells, by k-means on cell (col, row) positions. \code{k} is increased
+#' until no cluster exceeds the cap, because k-means targets equal sizes but does not
+#' bound them. Sets under the cap pass through as a single piece.
 #'
 #' @param gc Integer vector of global (1-based) cell indices.
-#' @param capn Maximum pieces size in cells.
+#' @param capn Maximum piece size in cells.
 #' @param nc Number of columns in the parent raster (to recover col/row from \code{gc}).
 #' @return Integer cluster label per cell (all \code{1L} when \code{n <= capn}).
 #' @keywords internal
@@ -303,9 +309,9 @@ kcap <- function(gc, capn, nc) {
 #'
 #' Runs \code{fn} over the elements of \code{groups} (one per patch) with
 #' \code{\link[parallel]{mclapply}} when \code{cores > 1}, else \code{lapply}.
-#' mclapply forks (copy-on-write), so the big shared vectors are not serialised;
-#' on Windows \code{cores > 1} degrades to serial automatically. Output order
-#' always matches input order, so results stay deterministic regardless of cores.
+#' \code{mclapply} forks (copy-on-write), so the large shared vectors are not serialised.
+#' On Windows, \code{cores > 1} degrades to serial automatically. Output order always
+#' matches input order, so results stay deterministic regardless of \code{cores}.
 #'
 #' @param groups A list (e.g. from \code{split}) of per-patch cell positions.
 #' @param fn A function of one group element returning that patch's local labels.
@@ -332,9 +338,9 @@ papply <- function(groups, fn, cores = 1) {
 
 #' Stitch per-patch local unit labels into one globally-numbered vector
 #'
-#' Each patch's worker returns labels \code{1..k_i} local to that patch; this
-#' offsets them by the running total so the final ids are \code{1..N} in patch
-#' order -- identical whatever order the workers finished in.
+#' Each patch's worker returns labels \code{1..k_i} local to that patch. This function
+#' offsets them by the running total, so the final ids are \code{1..N} in patch order.
+#' The result is identical whatever order the workers finished in.
 #'
 #' @param groups List of per-patch cell positions (as passed to \code{\link{papply}}).
 #' @param labs List of per-patch local label vectors (from \code{\link{papply}}).
@@ -353,12 +359,12 @@ stitch_units <- function(groups, labs, n) {
 
 #' Subdivide oversized patches by suitability banding
 #'
-#' For each patch larger than \code{trig_ac} acres: cut cells into fixed suitability
-#' \emph{bands} on the raw surface, find same-band connected pieces, snap
-#' sub-threshold pieces into their highest-band contiguous neighbour
-#' (\code{\link{snap_pieces}}), then geometrically cap any surviving unit above
-#' \code{cap_cells} (\code{\link{kcap}}). Patches at or below \code{trig_ac} pass
-#' through as a single unit. Units are numbered sequentially across all patches.
+#' Each patch larger than \code{trig_ac} acres is processed in four steps. Its cells are
+#' cut into fixed suitability \emph{bands} on the raw surface. Same-band connected
+#' pieces are found. Sub-threshold pieces are snapped into their highest-band contiguous
+#' neighbour (\code{\link{snap_pieces}}). Any surviving unit above \code{cap_cells} is
+#' then geometrically capped (\code{\link{kcap}}). Patches at or below \code{trig_ac}
+#' pass through as a single unit. Units are numbered sequentially across all patches.
 #'
 #' @param cells Integer vector of the global cell indices of all suitable cells
 #'   (i.e. \code{which(!is.na(values(patch_id)))}).
@@ -443,19 +449,19 @@ band_subpatches <- function(
 
 #' Subdivide oversized patches by a compact geometric cap (k-means lever)
 #'
-#' The simpler alternative to \code{\link{band_subpatches}}: ignore suitability and
-#' split each patch purely on geometry. A patch at or below the cap passes through as
-#' one unit; a larger one is cut into \code{ceil(area / cap)} compact k-means pieces,
-#' each at or below \code{max_area_ac} acres (\code{\link{kcap}}). Units are numbered
-#' sequentially across patches. Compact partitions, not watersheds -- a concave patch
-#' can yield a unit in disjoint pieces.
+#' This is the simpler alternative to \code{\link{band_subpatches}}. It ignores
+#' suitability and splits each patch purely on geometry. A patch at or below the cap
+#' passes through as one unit. A larger one is cut into \code{ceil(area / cap)} compact
+#' k-means pieces, each at or below \code{max_area_ac} acres (\code{\link{kcap}}). Units
+#' are numbered sequentially across patches. The partitions are compact, not watersheds,
+#' so a concave patch can yield a unit in disjoint pieces.
 #'
 #' @param cells Integer vector of the global cell indices of all suitable cells.
 #' @param memb Integer vector (same length as \code{cells}) of parent patch id per cell.
 #' @param nc Number of columns in the parent raster (for col/row recovery in \code{\link{kcap}}).
 #' @param cell_area Area of one cell (m^2).
 #' @param max_area_ac Maximum unit size (acres).
-#' @param seed Base random seed; each patch is seeded \code{seed + patch id} so its
+#' @param seed Base random seed. Each patch is seeded \code{seed + patch id}, so its
 #'   split is reproducible and independent of patch order / core count.
 #' @param cores Integer worker count for \code{\link{papply}} (\code{1} = serial).
 #' @return Integer vector (same length as \code{cells}) of subpatch unit ids.
@@ -480,17 +486,17 @@ cap_subpatches <- function(
 }
 
 # ---------------------------------------------------------------------------
-# Attribute helpers (DRY: used for patches and for both subpatch levers)
+# Attribute helpers (shared by patches and both subpatch levers)
 # ---------------------------------------------------------------------------
 
 #' Per-group probability summary (min / max / mean / n) from cell values
 #'
 #' Grouped reduction over the per-cell probability values, returning the minimum,
 #' maximum, \strong{mean}, and cell count per group in one pass. The mean is the plain
-#' unweighted cell mean -- identical to \code{terra::zonal(pr, id, "mean")} (terra's
-#' zonal mean is unweighted, and the grid is equal-area, so this is also the
-#' area-weighted mean) -- but it is computed here directly from the values we already
-#' hold alongside min and max, with no extra raster pass.
+#' unweighted cell mean. It is identical to \code{terra::zonal(pr, id, "mean")}, because
+#' terra's zonal mean is unweighted and the grid is equal-area, so it is also the
+#' area-weighted mean. It is computed here directly from the values we already hold
+#' alongside min and max, with no extra raster pass.
 #'
 #' @param val Numeric vector of per-cell probabilities.
 #' @param grp Integer vector (same length) of group ids (unit or patch).
@@ -511,11 +517,11 @@ unit_prob <- function(val, grp) {
 
 #' Roll per-unit stats up to their parent patch
 #'
-#' Aggregate the per-unit attribute table to one row per parent patch. Patch stats
-#' are exact aggregates of their units' --- min of the mins, max of the maxes,
-#' n-weighted mean of the means, summed cell count --- so an un-split patch (a single
-#' unit) is a straight copy and no patch is re-reduced from the cell values a second
-#' time. Acreage is recomputed from the summed cell count.
+#' Aggregate the per-unit attribute table to one row per parent patch. Patch stats are
+#' exact aggregates of their units' stats. They are the min of the mins, the max of the
+#' maxes, the n-weighted mean of the means, and the summed cell count. An un-split patch
+#' (a single unit) is therefore a straight copy, and no patch is re-reduced from the
+#' cell values a second time. Acreage is recomputed from the summed cell count.
 #'
 #' @param ap A per-unit data.frame with (at least) columns \code{patch}, \code{n},
 #'   \code{prob_min}, \code{prob_max}, \code{prob_mean} (e.g. the units table built
@@ -563,7 +569,7 @@ labels_to_raster <- function(template, cells, vals, name = "unit") {
 #' Majority-rule area-of-applicability fraction per region
 #'
 #' Fraction of each region's cells that are in-domain (dissimilarity index
-#' \code{<= aoa_thresh}); used with a 0.5 cut for a majority IN/OUT tag.
+#' \code{<= aoa_thresh}). It is used with a 0.5 cut for a majority IN/OUT tag.
 #'
 #' @param di A \code{SpatRaster} of the AOA dissimilarity index.
 #' @param id_rast A \code{SpatRaster} of integer region ids.
@@ -579,10 +585,10 @@ aoa_fraction <- function(di, id_rast, aoa_thresh = 1) {
 #'
 #' \code{terra::as.polygons} scans the whole grid, so its cost tracks the raster
 #' \emph{extent}, not the number of data cells. When the data is spatially localised,
-#' cropping to its bounding box first is a large speed-up; when it spans the whole
-#' extent, cropping only adds overhead. The bounding box is computed arithmetically
-#' from \code{cells} (no raster scan), and the crop is skipped unless the box is
-#' smaller than \code{frac} of the full extent, so it never hurts.
+#' cropping to its bounding box first is a large speed-up. When it spans the whole
+#' extent, cropping only adds overhead. The bounding box is computed arithmetically from
+#' \code{cells} (no raster scan). The crop is skipped unless the box is smaller than
+#' \code{frac} of the full extent, so it never hurts.
 #'
 #' @param x A \code{SpatRaster}.
 #' @param cells Integer global cell indices of the data cells.
@@ -637,40 +643,43 @@ polygonize_units <- function(id_rast, attrs) {
 
 #' Delineate survey units end to end
 #'
-#' One call runs the whole pipeline: \strong{watershed -> patches -> subdivide ->
-#' attributes -> polygons}. It binarises and delineates patches
-#' (\code{\link{delineate_patches}}), subdivides each oversized patch by the chosen
-#' lever (\code{method = "band"} -> \code{\link{band_subpatches}};
-#' \code{method = "kmeans"} -> \code{\link{cap_subpatches}}), scores per-unit and
-#' per-patch probability (\code{\link{unit_prob}}), occupancy (a single point overlay),
-#' acreage, priority band, and optional AOA tag, and returns both the patch- and
-#' unit-level results plus a one-row summary. Only the \strong{suitable} cells are
-#' ever read into memory (via \code{terra::cells} + indexed reads), so peak memory
-#' scales with the suitable set, not the landscape.
+#' One call runs the whole pipeline,
+#' \strong{watershed -> patches -> subdivide -> attributes -> polygons}. It binarises
+#' and delineates patches (\code{\link{delineate_patches}}). It then subdivides each
+#' oversized patch by the chosen lever (\code{method = "band"} ->
+#' \code{\link{band_subpatches}}, \code{method = "kmeans"} ->
+#' \code{\link{cap_subpatches}}). It scores per-unit and per-patch probability
+#' (\code{\link{unit_prob}}), occupancy (a single point overlay), acreage, priority
+#' band, and an optional AOA tag. It returns both the patch- and unit-level results plus
+#' a one-row summary. Only the \strong{suitable} cells are ever read into memory (via
+#' \code{terra::cells} + indexed reads), so peak memory scales with the suitable set,
+#' not the landscape.
 #'
-#' Heavy steps are memoised when \code{cache_dir} is set: the patch raster, the unit
+#' Heavy steps are memoised when \code{cache_dir} is set. The patch raster, the unit
 #' raster, and (when \code{out_gpkg} is given) the polygons are reused unless a
 #' signature of the inputs changes.
 #'
-#' @param pr Probability surface: a \code{SpatRaster} or a path to one.
-#' @param occ_pts Occurrence points: a \code{SpatVector} or a path to one (same CRS as \code{pr}).
-#' @param method Subdivision lever: \code{"band"} (suitability banding) or \code{"kmeans"} (geometric cap).
+#' @param pr Probability surface, as a \code{SpatRaster} or a path to one.
+#' @param occ_pts Occurrence points, as a \code{SpatVector} or a path to one (same CRS
+#'   as \code{pr}).
+#' @param method Subdivision lever. Use \code{"band"} (suitability banding) or
+#'   \code{"kmeans"} (geometric cap).
 #' @param sens_spec,delta,min_area Patch delineation thresholds (see \code{\link{delineate_patches}}).
 #' @param band_brks,band_minac,trig_ac,maxcap_ac Banding-lever parameters (see \code{\link{band_subpatches}}).
-#' @param max_area_ac k-means-lever cap in acres (see \code{\link{cap_subpatches}}).
-#' @param aoa_di Optional DI surface (\code{SpatRaster} or path) for the AOA tag; \code{NULL} to skip.
+#' @param max_area_ac K-means-lever cap in acres (see \code{\link{cap_subpatches}}).
+#' @param aoa_di Optional DI surface (\code{SpatRaster} or path) for the AOA tag. \code{NULL} skips it.
 #' @param aoa_thresh In-domain DI threshold.
 #' @param work_dir Directory for the watershed intermediate rasters (defaults to a temp dir).
-#' @param cache_dir Optional directory to memoise the patch/unit rasters; \code{NULL} disables.
+#' @param cache_dir Optional directory to memoise the patch/unit rasters. \code{NULL} disables it.
 #' @param out_gpkg Optional path to write (and cache) the unit polygons.
-#' @param seed Base random seed for the k-means steps (applied per patch; see
+#' @param seed Base random seed for the k-means steps (applied per patch, see
 #'   \code{\link{band_subpatches}}).
 #' @param cores Integer worker count for the per-patch subdivision (\code{1} = serial).
 #'   Output is identical for any core count, so \code{cores} only affects speed, not
-#'   the result or the cache. Forks via \pkg{parallel}; serial on Windows.
-#' @return A list: \code{patch_raster}, \code{unit_raster} (\code{SpatRaster}s);
-#'   \code{patches}, \code{units} (per-patch and per-unit attribute tables);
-#'   \code{polygons} (unit \code{SpatVector}); and \code{summary} (one-row data.frame).
+#'   the result or the cache. Forks via \pkg{parallel}, and runs serially on Windows.
+#' @return A list with \code{patch_raster} and \code{unit_raster} (\code{SpatRaster}s),
+#'   \code{patches} and \code{units} (per-patch and per-unit attribute tables),
+#'   \code{polygons} (unit \code{SpatVector}), and \code{summary} (one-row data.frame).
 #' @seealso \code{\link{delineate_patches}}, \code{\link{band_subpatches}}, \code{\link{cap_subpatches}}
 #' @export
 survey_units <- function(
@@ -870,10 +879,10 @@ survey_units <- function(
 
 #' Read a cached raster when its signature matches, else compute and cache it
 #'
-#' Internal memoiser: returns \code{terra::rast(tif)} when \code{tif}/\code{sigp} exist
-#' and \code{sigp} holds \code{sig}; otherwise runs \code{fun()}, writes the result and
-#' the signature (when \code{tif} is non-\code{NULL}), and returns it. A \code{NULL}
-#' \code{tif} disables caching (always computes).
+#' Internal memoiser. It returns \code{terra::rast(tif)} when \code{tif}/\code{sigp}
+#' exist and \code{sigp} holds \code{sig}. Otherwise it runs \code{fun()}, writes the
+#' result and the signature (when \code{tif} is non-\code{NULL}), and returns it. A
+#' \code{NULL} \code{tif} disables caching (always computes).
 #'
 #' @param tif,sigp Raster and signature sidecar paths, or \code{NULL} to skip caching.
 #' @param sig Signature string recording the inputs.

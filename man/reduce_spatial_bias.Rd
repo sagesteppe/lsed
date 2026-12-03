@@ -26,16 +26,16 @@ reduce_spatial_bias(
 \item{points}{An \code{sf} point layer carrying a residual column (see
 \code{\link{point_residuals}}).}
 
-\item{newdata}{Where to krige the correction: an \code{sf} point layer or, more
-usually, a coarse \code{terra} \code{SpatRaster} template. Kriging every cell of
-a fine grid is expensive, so keep this coarser than \code{pred}.}
+\item{newdata}{Where to krige the correction, as an \code{sf} point layer or, more
+usually, a coarse \code{terra} \code{SpatRaster} template. Kriging every cell of a
+fine grid is expensive, so keep this coarser than \code{pred}.}
 
 \item{pred}{A \code{SpatRaster} of predicted suitability to correct. Defaults to
 \code{newdata} when that is itself a raster.}
 
 \item{resid}{Name of the residual column (default \code{"resid"}).}
 
-\item{aoa}{Area-of-applicability restricting where the correction is produced: a
+\item{aoa}{Area of applicability restricting where the correction is produced. Use a
 \code{SpatRaster} dissimilarity-index (DI) surface (in-AOA where
 \code{di <= aoa_thresh}, the package convention) or an \code{sf}/\code{SpatVector}
 polygon. \code{NULL} predicts everywhere in \code{newdata}.}
@@ -48,19 +48,19 @@ correction and its standard deviation is returned for uncertainty.}
 
 \item{n}{Number of bootstrap resamples when \code{bootstrap = TRUE}.}
 
-\item{cores}{Worker processes for the bootstrap (see \code{bootstrap_correction});
-ignored unless \code{bootstrap = TRUE}.}
+\item{cores}{Worker processes for the bootstrap (see \code{bootstrap_correction}).
+Ignored unless \code{bootstrap = TRUE}.}
 
 \item{vgm_model}{Variogram model form to fit, e.g. \code{"Exp"}, \code{"Sph"}.}
 
 \item{nugget_cut}{Nugget-to-sill ratio at or above which the field is treated as
 pure nugget (no spatial structure) and left uncorrected.}
 
-\item{clamp}{Range to clamp the corrected values to (default \code{c(0, 1)};
-\code{NULL} to skip).}
+\item{clamp}{Range to clamp the corrected values to. The default is \code{c(0, 1)},
+and \code{NULL} skips clamping.}
 
-\item{outside}{What to do where the correction is \code{NA} (outside the AOA):
-\code{"keep"} the original prediction (default) or \code{"na"} to blank it.}
+\item{outside}{What to do where the correction is \code{NA} (outside the AOA). Use
+\code{"keep"} for the original prediction (default) or \code{"na"} to blank it.}
 
 \item{seed}{Optional RNG seed for the bootstrap.}
 
@@ -73,11 +73,11 @@ A list with \code{corrected} (the corrected \code{SpatRaster}),
 }
 \description{
 The single entry point for the correction pipeline. Given points carrying signed
-residuals (from \code{point_residuals}), it fits a variogram, krige the residuals
-onto \code{newdata} (optionally as a bootstrap ensemble for uncertainty), and adds
+residuals (from \code{point_residuals}), it fits a variogram and kriges the residuals
+onto \code{newdata}, optionally as a bootstrap ensemble for uncertainty. It then adds
 the resulting correction surface back onto \code{pred}. When the residuals show no
-spatial structure (a pure-nugget variogram) there is nothing to interpolate: the
-function warns and returns \code{pred} unchanged.
+spatial structure (a pure-nugget variogram), there is nothing to interpolate. The
+function then warns and returns \code{pred} unchanged.
 }
 \seealso{
 \code{\link{point_residuals}}

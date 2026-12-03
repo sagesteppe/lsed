@@ -2,7 +2,7 @@
 % Please edit documentation in R/fn_download.R
 \name{gbif_request}
 \alias{gbif_request}
-\title{Request a GBIF download (non-blocking) - stage 1 of 2}
+\title{Request a GBIF download (non-blocking), stage 1 of 2}
 \usage{
 gbif_request(
   bbox,
@@ -16,7 +16,7 @@ gbif_request(
 )
 }
 \arguments{
-\item{bbox}{the area: an \pkg{sf}/\pkg{terra} object (extent used), or numeric
+\item{bbox}{The area, as an \pkg{sf}/\pkg{terra} object (extent used) or numeric
 \code{c(xmin, ymin, xmax, ymax)} in lon/lat.}
 
 \item{taxon_key}{GBIF backbone key to restrict to (default \code{7707728},
@@ -25,17 +25,17 @@ Tracheophyta / vascular plants).}
 \item{basis}{\code{basisOfRecord} values to keep (default preserved specimens +
 human observations).}
 
-\item{year_from}{earliest year to keep (default \code{1990}); \code{NA} disables.}
+\item{year_from}{Earliest year to keep (default \code{1990}). \code{NA} disables.}
 
-\item{coord_uncertainty_max}{max coordinate uncertainty in metres (default
-\code{NA} = off, since the field is rarely populated); a number also drops records
+\item{coord_uncertainty_max}{Max coordinate uncertainty in metres (default \code{NA},
+which is off, since the field is rarely populated). A number also drops records
 lacking the field.}
 
 \item{user, pwd, email}{GBIF credentials (default the \code{GBIF_USER}/\code{GBIF_PWD}/
 \code{GBIF_EMAIL} environment variables).}
 }
 \value{
-the \code{occ_download} job key (pass to \code{\link{gbif_retrieve}}).
+The \code{occ_download} job key (pass to \code{\link{gbif_retrieve}}).
 }
 \description{
 Submits the download predicate to GBIF and returns immediately with the job key,

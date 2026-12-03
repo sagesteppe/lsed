@@ -7,14 +7,15 @@
 tobler_friction(dem)
 }
 \arguments{
-\item{dem}{elevation \code{SpatRaster} (projected, metres).}
+\item{dem}{Elevation \code{SpatRaster} (projected, metres).}
 }
 \value{
-a \code{SpatRaster} of relative travel cost (higher = slower going).
+A \code{SpatRaster} of relative travel cost (higher = slower going).
 }
 \description{
-An isotropic friction from Tobler's hiking function: walking speed
-\eqn{W = 6\,e^{-3.5\,|S + 0.05|}} km/h on slope \eqn{S} (rise/run), so cost per
-unit distance is \eqn{1/W}. Symmetric (uses \eqn{|S|}) - appropriate for access,
-which is a round trip. Feed to \code{\link{cost_distance}} from roads/trails.
+An isotropic friction from Tobler's hiking function. Walking speed is
+\eqn{W = 6\,e^{-3.5\,|S + 0.05|}} km/h on slope \eqn{S} (rise/run), so cost per unit
+distance is \eqn{1/W}. The function is symmetric (it uses \eqn{|S|}), which suits
+access because a visit is a round trip. Feed it to \code{\link{cost_distance}} from
+roads/trails.
 }

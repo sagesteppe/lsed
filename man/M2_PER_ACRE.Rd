@@ -9,22 +9,23 @@ M2_PER_ACRE
 \description{
 \enumerate{
   \item \code{\link{delineate_patches}} binarises the probability surface at a
-    suitability threshold and runs a marker-controlled watershed (via
-    WhiteboxTools) to break the suitable network at low necks, with a rook's-case
-    component fallback for cells that drain off-mask, then drops sub-\code{min_area}
-    slivers. This is the shared front end for both subdivision levers.
-  \item \code{\link{band_subpatches}} subdivides each oversized patch: it
-    \emph{contours} the raw surface into fixed suitability bands, finds same-band
-    connected pieces (\pkg{igraph} components), \emph{snaps} sub-threshold pieces
-    into their highest-band contiguous neighbour (\code{\link{snap_pieces}}), then
-    geometrically caps any surviving unit still above the maximum size
+    suitability threshold. It then runs a marker-controlled watershed (via
+    WhiteboxTools) to break the suitable network at low necks. A rook's-case
+    component fallback covers cells that drain off-mask. Slivers below
+    \code{min_area} are then dropped. This is the shared front end for both
+    subdivision levers.
+  \item \code{\link{band_subpatches}} subdivides each oversized patch. It
+    \emph{contours} the raw surface into fixed suitability bands and finds same-band
+    connected pieces (\pkg{igraph} components). It then \emph{snaps} sub-threshold
+    pieces into their highest-band contiguous neighbour (\code{\link{snap_pieces}}).
+    Finally it geometrically caps any surviving unit still above the maximum size
     (\code{\link{kcap}}).
 }
 }
 \details{
-\pkg{terra} + \pkg{whitebox} for the raster/watershed work, \pkg{igraph} for the
-connected-component and region-adjacency graphs (\code{\link{rook_edges}} supplies
-the raster edge list; the greedy band-priority merge in \code{\link{snap_pieces}}
-is the one graph step with no library primitive.
+\pkg{terra} and \pkg{whitebox} do the raster and watershed work. \pkg{igraph} handles
+the connected-component and region-adjacency graphs, and \code{\link{rook_edges}}
+supplies the raster edge list. The greedy band-priority merge in
+\code{\link{snap_pieces}} is the one graph step with no library primitive.
 }
 \keyword{internal}

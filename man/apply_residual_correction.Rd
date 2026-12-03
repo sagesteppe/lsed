@@ -17,19 +17,19 @@ apply_residual_correction(
 \item{correction}{A \code{SpatRaster} correction (resampled to \code{pred} if their
 grids differ), \code{NA} outside the AOA.}
 
-\item{clamp}{Range to clamp the corrected values to (default \code{c(0, 1)};
-\code{NULL} to skip).}
+\item{clamp}{Range to clamp the corrected values to. The default is \code{c(0, 1)},
+and \code{NULL} skips clamping.}
 
-\item{outside}{What to do where \code{correction} is \code{NA}: \code{"keep"} the
-original prediction uncorrected (default), or \code{"na"} to blank those cells.}
+\item{outside}{What to do where \code{correction} is \code{NA}. Use \code{"keep"} to
+leave the original prediction uncorrected (the default), or \code{"na"} to blank
+those cells.}
 }
 \value{
 A \code{SpatRaster} of corrected suitability.
 }
 \description{
-Adds a correction surface to predicted suitability and clamps to a valid range.
-The correction is typically defined only inside the AOA (see
-\code{residual_krige}); \code{outside} controls what happens to cells with no
-correction.
+Adds a correction surface to predicted suitability and clamps to a valid range. The
+correction is typically defined only inside the AOA (see \code{residual_krige}).
+\code{outside} controls what happens to cells with no correction.
 }
 \keyword{internal}

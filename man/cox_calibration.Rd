@@ -12,12 +12,12 @@ cox_calibration(truth, prob)
 \item{prob}{Predicted probabilities.}
 }
 \value{
-Named numeric vector \code{c(cox_intercept, cox_slope)}; either entry
+Named numeric vector \code{c(cox_intercept, cox_slope)}. Either entry
   may be \code{NA_real_}.
 }
 \description{
-Cox (logistic) calibration of predicted probabilities against observed
-outcomes. The slope comes from \code{glm(truth ~ logit(prob))}; the intercept
-("calibration-in-the-large") from \code{glm(truth ~ 1, offset = logit(prob))}.
+Cox (logistic) calibration of predicted probabilities against observed outcomes. The
+slope comes from \code{glm(truth ~ logit(prob))}. The intercept
+("calibration-in-the-large") comes from \code{glm(truth ~ 1, offset = logit(prob))}.
 Separated or non-converging fits (|coef| >= 15) are dropped to \code{NA}.
 }

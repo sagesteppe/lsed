@@ -14,27 +14,26 @@ guess_record_type(
 )
 }
 \arguments{
-\item{origin}{character (or factor) vector of dataset/origin labels, one per record.}
+\item{origin}{Character (or factor) vector of dataset/origin labels, one per record.}
 
-\item{plot_patterns}{case-insensitive regular expressions marking plot programmes.
+\item{plot_patterns}{Case-insensitive regular expressions marking plot programmes.
 The defaults cover FIA, AIM, VegBank, NEON, the Carolina Vegetation Survey, NPS
-I&M, and generic plot/releve/quadrat/inventory wording; override or extend as
+I&M, and generic plot/releve/quadrat/inventory wording. Override or extend as
 needed.}
 
-\item{plot_label, other_label}{labels returned for matches and non-matches
-(defaults \code{"Plot"} / \code{"Opportunistic"}); \code{NA} origins return
-\code{NA}.}
+\item{plot_label, other_label}{Labels returned for matches and non-matches (defaults
+\code{"Plot"} / \code{"Opportunistic"}). \code{NA} origins return \code{NA}.}
 }
 \value{
-a character vector the length of \code{origin}, suitable to pass as
+A character vector the length of \code{origin}, suitable to pass as
   \code{record_type}.
 }
 \description{
-Flags records that come from structured \strong{vegetation-plot} programmes -
-where every species present is catalogued, so the record stands for a complete
-local survey - by pattern-matching a free-text dataset, institution or origin
-field. A convenience for when the user has not labelled \code{record_type} by hand;
-always eyeball the result, since origin strings are inconsistent.
+Flags records that come from structured \strong{vegetation-plot} programmes. In these
+every species present is catalogued, so the record stands for a complete local
+survey. Flagging works by pattern-matching a free-text dataset, institution or origin
+field. It is a convenience for when the user has not labelled \code{record_type} by
+hand. Always eyeball the result, since origin strings are inconsistent.
 }
 \seealso{
 \code{\link{survey_surface}}, \code{\link{survey_field}}

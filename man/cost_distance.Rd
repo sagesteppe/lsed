@@ -17,30 +17,30 @@ cost_distance(
 )
 }
 \arguments{
-\item{friction}{movement-cost \code{SpatRaster} (e.g. \code{\link{build_resistance}}
-or \code{\link{tobler_friction}}); values must be positive.}
+\item{friction}{Movement-cost \code{SpatRaster} (e.g. \code{\link{build_resistance}}
+or \code{\link{tobler_friction}}). Values must be positive.}
 
-\item{sources}{source features (\pkg{sf}/\code{SpatVector}): occupied populations
-for \strong{Dr}, the road/trail network for \strong{A}.}
+\item{sources}{Source features (\pkg{sf} or \code{SpatVector}). Use occupied
+populations for \strong{Dr} and the road/trail network for \strong{A}.}
 
-\item{template}{output grid (defaults to \code{friction}).}
+\item{template}{Output grid (defaults to \code{friction}).}
 
-\item{tile}{split into buffered regions around source clusters (default
+\item{tile}{Split into buffered regions around source clusters (default
 \code{FALSE}).}
 
-\item{k, buffer_m, max_cells, seed}{tiling controls, passed to
+\item{k, buffer_m, max_cells, seed}{Tiling controls, passed to
 \code{\link{cluster_region_extents}} (\code{res_m} is taken from \code{friction}).}
 
-\item{invert}{if \code{TRUE}, return \eqn{1 - \tilde d} (near/accessible = high).}
+\item{invert}{If \code{TRUE}, return \eqn{1 - \tilde d} (near/accessible = high).}
 }
 \value{
-a single-layer \code{SpatRaster} on \eqn{[0, 1]}.
+A single-layer \code{SpatRaster} on \eqn{[0, 1]}.
 }
 \description{
 Accumulated least-cost distance from \code{sources} over a \code{friction} surface
 (\code{\link[terra]{costDist}}), rescaled to \eqn{[0, 1]}. Sources are burned into
 the friction as zero-cost targets. With \code{tile = TRUE} the work is split into
 buffered regions around source clusters (\code{\link{cluster_region_extents}}) and
-mosaicked by minimum cost, keeping large domains in memory; the buffer and the
+mosaicked by minimum cost, keeping large domains in memory. The buffer and the
 min-mosaic absorb tile-edge effects.
 }

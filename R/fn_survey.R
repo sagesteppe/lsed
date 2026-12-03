@@ -1,9 +1,10 @@
 #' Survey-intensity surface (the \code{S} term) as a continuous Gaussian field
 #'
-#' Builds the manuscript's \strong{survey intensity} term \code{S}, a
-#' survey-effort surface, from target-group occurrence records (a GBIF pull of
-#' co-occurring taxa), as a continuous field of the landscape rather than a grid.
-#' The estimator is a weighted sum of isotropic Gaussian kernels, one per record:
+#' Builds the manuscript's \strong{survey intensity} term \code{S}, a survey-effort
+#' surface. It is built from target-group occurrence records (a GBIF pull of
+#' co-occurring taxa), as a continuous field of the landscape rather than a grid. The
+#' estimator is a weighted sum of isotropic Gaussian kernels, one per record, as
+#' follows.
 #'
 #' \deqn{S(x) \;=\; \sum_{j}\, w_j \sum_{i \in j}
 #'       \exp\!\Big(-\frac{\lVert x - p_{ij} \rVert^2}{2\sigma^2}\Big),}
@@ -13,38 +14,37 @@
 #'
 #' \strong{Why it is built this way}
 #' \itemize{
-#'   \item \emph{Gridless / resolution-free.} \eqn{S(x)} is a closed-form function
-#'     of position, defined everywhere. Points are \strong{never} binned to a grid
-#'     before modelling; the model \emph{is} the kernel sum. A raster is only ever a
-#'     downstream \emph{view} of the field, rendered at whatever resolution the user
-#'     asks for (\code{\link{survey_raster}}), and two resolutions are two views of
-#'     one model.
-#'   \item \emph{Additive across species.} The outer sum is over species, so each
-#'     taxon contributes an independent layer \eqn{w_j K_j(x)}. A species can be added
-#'     or dropped by adding/subtracting its term; \code{\link{eval_survey}} can be
+#'   \item \emph{Gridless / resolution-free.} \eqn{S(x)} is a closed-form function of
+#'     position, defined everywhere. Points are \strong{never} binned to a grid before
+#'     modelling. The model \emph{is} the kernel sum. A raster is only ever a downstream
+#'     \emph{view} of the field, rendered at whatever resolution the user asks for
+#'     (\code{\link{survey_raster}}). Two resolutions are two views of one model.
+#'   \item \emph{Additive across species.} The outer sum is over species, so each taxon
+#'     contributes an independent layer \eqn{w_j K_j(x)}. A species can be added or
+#'     dropped by adding or subtracting its term. \code{\link{eval_survey}} can be
 #'     restricted to a subset of species to recover any single layer.
 #'   \item \emph{Inverse-frequency weighting, domain-corrected} (see
-#'     \code{\link{survey_weights}}). Common taxa are uninformative about \emph{effort}
-#'     (they are everywhere); a record of a seldom-collected taxon marks a careful
+#'     \code{\link{survey_weights}}). Common taxa are uninformative about \emph{effort},
+#'     because they are everywhere. A record of a seldom-collected taxon marks a careful
 #'     search. Let \eqn{n_j} be the record count and \eqn{\varphi_j} the proportion of
 #'     the species' \strong{p95 bounding box} that falls inside the domain. The
-#'     effective in-domain frequency is \eqn{f_j = n_j / \varphi_j} and
-#'     \eqn{w_j = (\varphi_j / n_j)^{\mathrm{damp}}}. The \eqn{\varphi_j} correction
-#'     stops a species whose range merely clips the domain edge from looking
-#'     spuriously rare (and so over-weighted). Because \eqn{\varphi_j \le 1 \le n_j},
-#'     the raw weight \eqn{w_j \in (0, 1]} needs no cap: a fully-in-domain singleton
-#'     earns the maximum weight 1, a common or edge-clipping taxon decays toward 0.
+#'     effective in-domain frequency is \eqn{f_j = n_j / \varphi_j}, and \eqn{w_j =
+#'     (\varphi_j / n_j)^{\mathrm{damp}}}. The \eqn{\varphi_j} correction stops a
+#'     species whose range merely clips the domain edge from looking spuriously rare
+#'     (and so over-weighted). Because \eqn{\varphi_j \le 1 \le n_j}, the raw weight
+#'     \eqn{w_j \in (0, 1]} needs no cap. A fully-in-domain singleton earns the maximum
+#'     weight 1. A common or edge-clipping taxon decays toward 0.
 #' }
 #'
-#' \strong{Direction into the index.} Well-surveyed ground is \emph{less} likely to
-#' hide an undocumented population, so the \code{RankIndex} wants survey
-#' \emph{sparsity}: render with \code{invert = TRUE} to get \eqn{1 - \tilde S}, high
-#' where nobody has looked.
+#' \strong{Direction into the index.} Well-surveyed ground is \emph{less} likely to hide
+#' an undocumented population, so the \code{RankIndex} wants survey \emph{sparsity}.
+#' Render with \code{invert = TRUE} to get \eqn{1 - \tilde S}, which is high where
+#' nobody has looked.
 #'
-#' \pkg{terra} for the raster view and \pkg{sf} for the p95-box/domain overlap. The
-#' kernel is truncated at \code{trunc}\eqn{\,\sigma} (tails below \eqn{e^{-8}} at
-#' \code{trunc = 4}) and evaluated with a tiled bounding-box prefilter, so no
-#' kd-tree dependency and no \eqn{k}-neighbour cap - the sum is exact to the tail.
+#' \pkg{terra} is used for the raster view and \pkg{sf} for the p95-box/domain overlap.
+#' The kernel is truncated at \code{trunc}\eqn{\,\sigma} (tails below \eqn{e^{-8}} at
+#' \code{trunc = 4}) and evaluated with a tiled bounding-box prefilter. This needs no
+#' kd-tree dependency and no \eqn{k}-neighbour cap, and the sum is exact to the tail.
 #'
 #' @name survey
 NULL
@@ -55,44 +55,43 @@ NULL
 
 #' Build the survey-intensity surface in one call
 #'
-#' The package's front door for the \code{S} term: weights the records
+#' The package's front door for the \code{S} term. It weights the records
 #' (\code{\link{survey_weights}}), assembles the continuous field
 #' (\code{\link{survey_field}}) and renders it to a raster view
-#' (\code{\link{survey_raster}}). The field is built once and never pre-binned; the
+#' (\code{\link{survey_raster}}). The field is built once and never pre-binned. The
 #' raster is only a view at the resolution of \code{template}/\code{res}.
 #'
-#' @param coords two-column matrix/data.frame of record coordinates (metres, in the
+#' @param coords Two-column matrix/data.frame of record coordinates (metres, in the
 #'   domain's planar CRS).
-#' @param species vector of species labels, one per record.
-#' @param template a \pkg{terra} \code{SpatRaster} (geometry/CRS matched) or a
-#'   \code{SpatExtent}; with an extent, give \code{res}.
-#' @param res cell size in map units when \code{template} is an extent.
-#' @param sigma kernel bandwidth \eqn{\sigma} in metres (default \code{100}).
-#' @param domain study-domain polygon for the p95-box correction (\pkg{sf} /
-#'   \code{SpatVector} / \code{SpatExtent}); defaults to \code{template}'s extent when
-#'   \code{NULL} and a raster/extent is given.
-#' @param min_records,p,damp,trunc passed to \code{\link{survey_weights}} /
+#' @param species Vector of species labels, one per record.
+#' @param template A \pkg{terra} \code{SpatRaster} (geometry/CRS matched) or a
+#'   \code{SpatExtent}. With an extent, give \code{res}.
+#' @param res Cell size in map units when \code{template} is an extent.
+#' @param sigma Kernel bandwidth \eqn{\sigma} in metres (default \code{100}).
+#' @param domain Study-domain polygon for the p95-box correction (\pkg{sf} /
+#'   \code{SpatVector} / \code{SpatExtent}). It defaults to \code{template}'s extent
+#'   when \code{NULL} and a raster/extent is given.
+#' @param min_records,p,damp,trunc Passed to \code{\link{survey_weights}} /
 #'   \code{\link{survey_field}}.
-#' @param rescale,q bring the view onto \eqn{[0, 1]} (defaults \code{"quantile"},
-#'   \code{0.95}); see \code{\link{survey_raster}}.
-#' @param invert if \code{TRUE}, return survey \emph{sparsity} \eqn{1 - \tilde S} - the
-#'   form the \code{RankIndex} consumes (well-surveyed ground scores low). Default
+#' @param rescale,q Bring the view onto \eqn{[0, 1]} (defaults \code{"quantile"},
+#'   \code{0.95}). See \code{\link{survey_raster}}.
+#' @param invert If \code{TRUE}, return survey \emph{sparsity} \eqn{1 - \tilde S}, the
+#'   form the \code{RankIndex} consumes (well-surveyed ground scores low). The default
 #'   \code{FALSE} returns the intensity surface \eqn{S} itself.
-#' @param record_type,plot_types,plot_weight plot-vs-opportunistic handling, passed
+#' @param record_type,plot_types,plot_weight Plot-vs-opportunistic handling, passed
 #'   to \code{\link{survey_field}}. If \code{record_type} is \code{NULL} but
 #'   \code{origin} is given, it is derived with \code{\link{guess_record_type}}.
-#' @param basis,basis_weights per-record \code{basisOfRecord} and its weight
-#'   multipliers, passed to \code{\link{survey_field}} (default up-weights herbarium
+#' @param basis,basis_weights Per-record \code{basisOfRecord} and its weight
+#'   multipliers, passed to \code{\link{survey_field}} (the default weights herbarium
 #'   specimens 1.5x over observations).
-#' @param origin optional dataset/origin labels (one per record); used only to infer
+#' @param origin Optional dataset/origin labels (one per record). Used only to infer
 #'   \code{record_type} when that is not supplied.
-#' @param weights optional precomputed per-species weights (skips
-#'   \code{\link{survey_weights}}); see \code{\link{survey_field}}.
-#' @param filename optional output path; \code{...} passes to
-#'   \code{terra::writeRaster}.
-#' @param ... further arguments passed to \code{terra::writeRaster} (via
+#' @param weights Optional precomputed per-species weights (skips
+#'   \code{\link{survey_weights}}). See \code{\link{survey_field}}.
+#' @param filename Optional output path. \code{...} passes to \code{terra::writeRaster}.
+#' @param ... Further arguments passed to \code{terra::writeRaster} (via
 #'   \code{\link{survey_raster}}), e.g. \code{overwrite} or \code{gdal}.
-#' @return a single-layer \code{SpatRaster} of \eqn{S} (or \eqn{1 - \tilde S} when
+#' @return A single-layer \code{SpatRaster} of \eqn{S} (or \eqn{1 - \tilde S} when
 #'   \code{invert = TRUE}).
 #' @seealso \code{\link{survey_weights}} for the per-species weights/floor,
 #'   \code{\link{guess_record_type}} for flagging plot datasets.
@@ -161,21 +160,20 @@ survey_surface <- function(
 
 #' Guess record type from a dataset / origin column
 #'
-#' Flags records that come from structured \strong{vegetation-plot} programmes -
-#' where every species present is catalogued, so the record stands for a complete
-#' local survey - by pattern-matching a free-text dataset, institution or origin
-#' field. A convenience for when the user has not labelled \code{record_type} by hand;
-#' always eyeball the result, since origin strings are inconsistent.
+#' Flags records that come from structured \strong{vegetation-plot} programmes. In these
+#' every species present is catalogued, so the record stands for a complete local
+#' survey. Flagging works by pattern-matching a free-text dataset, institution or origin
+#' field. It is a convenience for when the user has not labelled \code{record_type} by
+#' hand. Always eyeball the result, since origin strings are inconsistent.
 #'
-#' @param origin character (or factor) vector of dataset/origin labels, one per record.
-#' @param plot_patterns case-insensitive regular expressions marking plot programmes.
+#' @param origin Character (or factor) vector of dataset/origin labels, one per record.
+#' @param plot_patterns Case-insensitive regular expressions marking plot programmes.
 #'   The defaults cover FIA, AIM, VegBank, NEON, the Carolina Vegetation Survey, NPS
-#'   I&M, and generic plot/releve/quadrat/inventory wording; override or extend as
+#'   I&M, and generic plot/releve/quadrat/inventory wording. Override or extend as
 #'   needed.
-#' @param plot_label,other_label labels returned for matches and non-matches
-#'   (defaults \code{"Plot"} / \code{"Opportunistic"}); \code{NA} origins return
-#'   \code{NA}.
-#' @return a character vector the length of \code{origin}, suitable to pass as
+#' @param plot_label,other_label Labels returned for matches and non-matches (defaults
+#'   \code{"Plot"} / \code{"Opportunistic"}). \code{NA} origins return \code{NA}.
+#' @return A character vector the length of \code{origin}, suitable to pass as
 #'   \code{record_type}.
 #' @seealso \code{\link{survey_surface}}, \code{\link{survey_field}}
 #' @export
@@ -211,25 +209,25 @@ guess_record_type <- function(
 
 #' Inverse-frequency species weights, corrected for domain clipping
 #'
-#' @param coords two-column matrix/data.frame of record coordinates (x, y) in the
+#' @param coords Two-column matrix/data.frame of record coordinates (x, y) in the
 #'   domain's planar CRS (metres).
-#' @param species vector of species labels, one per record (length \code{nrow(coords)}).
-#' @param domain the study domain as an \pkg{sf} polygon or a \pkg{terra}
-#'   \code{SpatVector}/\code{SpatExtent}; \code{NULL} skips the correction
+#' @param species Vector of species labels, one per record (length \code{nrow(coords)}).
+#' @param domain The study domain as an \pkg{sf} polygon or a \pkg{terra}
+#'   \code{SpatVector}/\code{SpatExtent}. \code{NULL} skips the correction
 #'   (\eqn{\varphi_j \equiv 1}).
-#' @param min_records minimum records a species needs to be included (default
-#'   \code{5}). Taxa below the floor are dropped entirely - too few collections to
-#'   carry a reliable range box or effort signal - not merely down-weighted.
-#' @param p inner mass kept by the robust bounding box, as a central probability
-#'   (default \code{0.95}); the box spans the \code{(1-p)/2} and \code{1-(1-p)/2}
-#'   quantiles of x and y, trimming outlier records.
-#' @param damp power applied to the raw weight \eqn{\varphi_j/n_j} (default \code{1};
-#'   \code{0.5} softens the down-weighting of common taxa, \code{0} makes every
-#'   species equal).
-#' @return a \code{data.frame} with one row per species: \code{species}, \code{n}
-#'   (records), \code{phi} (\eqn{\varphi_j}), \code{freq} (\eqn{f_j = n_j/\varphi_j})
-#'   and \code{w} (the weight), for species clearing \code{min_records}. Row order
-#'   follows \code{sort(unique(species))}.
+#' @param min_records Minimum records a species needs to be included (default \code{5}).
+#'   Taxa below the floor are dropped entirely, not merely down-weighted. They have too
+#'   few collections to carry a reliable range box or effort signal.
+#' @param p Inner mass kept by the robust bounding box, as a central probability
+#'   (default \code{0.95}). The box spans the \code{(1-p)/2} and \code{1-(1-p)/2}
+#'   quantiles of x and y, which trims outlier records.
+#' @param damp Power applied to the raw weight \eqn{\varphi_j/n_j} (default \code{1}). A
+#'   value of \code{0.5} softens the down-weighting of common taxa, and \code{0} makes
+#'   every species equal.
+#' @return A \code{data.frame} with one row per species, for species clearing
+#'   \code{min_records}. Its columns are \code{species}, \code{n} (records), \code{phi}
+#'   (\eqn{\varphi_j}), \code{freq} (\eqn{f_j = n_j/\varphi_j}) and \code{w} (the
+#'   weight). Row order follows \code{sort(unique(species))}.
 #' @seealso \code{\link{survey_field}}
 #' @export
 survey_weights <- function(
@@ -297,43 +295,42 @@ survey_weights <- function(
 #' lightweight \code{survey_field} object that \code{\link{eval_survey}} and
 #' \code{\link{survey_raster}} evaluate. Nothing is discretised here.
 #'
-#' @param coords two-column matrix/data.frame of record coordinates (metres).
-#' @param species vector of species labels (one per record).
-#' @param sigma kernel bandwidth \eqn{\sigma} in map units (metres), the radius over
+#' @param coords Two-column matrix/data.frame of record coordinates (metres).
+#' @param species Vector of species labels (one per record).
+#' @param sigma Kernel bandwidth \eqn{\sigma} in map units (metres), the radius over
 #'   which one record counts ground as surveyed (default \code{100}).
-#' @param weights optional per-species weights: a \code{data.frame} as returned by
-#'   \code{\link{survey_weights}} (matched on \code{species}), a named numeric vector,
-#'   or \code{NULL} to compute them from \code{domain}/\code{min_records}/\code{p}/\code{damp}.
-#' @param record_type optional per-record label splitting the two detection
-#'   processes. Records whose label is in \code{plot_types} are treated as
-#'   \strong{vegetation plots} - a complete floristic inventory at one spot (FIA, AIM,
-#'   VegBank, ...), so absence there is strong evidence. Plot records are
-#'   \emph{deduplicated by coordinate} (the many species-rows of one plot are a single
-#'   survey event, not many) and each surviving plot point carries \code{plot_weight};
-#'   they are also held out of the opportunistic frequency counts. \code{NULL} treats
-#'   every record as opportunistic. See \code{\link{guess_record_type}} to derive this
-#'   from a dataset/origin column.
-#' @param plot_types labels in \code{record_type} that mark a plot (default
+#' @param record_type Optional per-record label splitting the two detection processes.
+#'   Records whose label is in \code{plot_types} are treated as
+#'   \strong{vegetation plots}. A vegetation plot is a complete floristic inventory at
+#'   one spot (FIA, AIM, VegBank, ...), so absence there is strong evidence. Plot
+#'   records are \emph{deduplicated by coordinate}, because the many species-rows of one
+#'   plot are a single survey event, not many. Each surviving plot point carries
+#'   \code{plot_weight}. Plot records are also held out of the opportunistic frequency
+#'   counts. \code{NULL} treats every record as opportunistic. See
+#'   \code{\link{guess_record_type}} to derive this from a dataset/origin column.
+#' @param plot_types Labels in \code{record_type} that mark a plot (default
 #'   \code{"Plot"}, matched case-insensitively).
-#' @param plot_weight per-record weight for a deduplicated plot point (default
-#'   \code{1} - the ceiling of the opportunistic weights, which sit in \eqn{(0, 1]};
-#'   raise it to let plots dominate further).
-#' @param basis optional per-record \code{basisOfRecord} labels (as from
-#'   \code{\link{gbif_records}}); used to up-weight deliberate collections.
-#' @param basis_weights named multipliers applied per opportunistic record by its
-#'   \code{basis} (default \code{c(PRESERVED_SPECIMEN = 1.5)} - a herbarium specimen
-#'   marks survey effort ~50\% more strongly than an iNaturalist photo). Any basis not
-#'   named here is neutral (1); the \eqn{n_j \ge 5} floor keeps even a boosted
+#' @param plot_weight Per-record weight for a deduplicated plot point (default \code{1},
+#'   the ceiling of the opportunistic weights, which sit in \eqn{(0, 1]}). Raise it to
+#'   let plots dominate further.
+#' @param basis Optional per-record \code{basisOfRecord} labels (as from
+#'   \code{\link{gbif_records}}). Used to give more weight to deliberate collections.
+#' @param basis_weights Named multipliers applied per opportunistic record by its
+#'   \code{basis} (default \code{c(PRESERVED_SPECIMEN = 1.5)}, because a herbarium
+#'   specimen marks survey effort ~50\% more strongly than an iNaturalist photo). Any
+#'   basis not named here is neutral (1). The \eqn{n_j \ge 5} floor keeps even a boosted
 #'   opportunistic weight below the plot ceiling.
-#' @param weights optional per-species weights: a \code{data.frame} as returned by
+#' @param weights Optional per-species weights. Give a \code{data.frame} as returned by
 #'   \code{\link{survey_weights}} (matched on \code{species}), a named numeric vector,
-#'   or \code{NULL} to compute them from \code{domain}/\code{min_records}/\code{p}/\code{damp}.
-#'   Applied to the opportunistic records only.
-#' @param domain,min_records,p,damp passed to \code{\link{survey_weights}} when
+#'   or \code{NULL} to compute them from
+#'   \code{domain}/\code{min_records}/\code{p}/\code{damp}. Applied to the opportunistic
+#'   records only.
+#' @param domain,min_records,p,damp Passed to \code{\link{survey_weights}} when
 #'   \code{weights} is \code{NULL}. Records of any species absent from the weight set
-#'   - below the floor, or omitted by the caller - are dropped from the field.
-#' @param trunc kernel support in units of \eqn{\sigma} (default \code{4}).
-#' @return an object of class \code{survey_field}: a list with \code{coords},
+#'   are dropped from the field. This covers species below the floor and species omitted
+#'   by the caller.
+#' @param trunc Kernel support in units of \eqn{\sigma} (default \code{4}).
+#' @return An object of class \code{survey_field}. It is a list with \code{coords},
 #'   \code{species} (plot points labelled \code{"__plot__"}), per-record \code{w},
 #'   \code{sigma}, \code{trunc}, the opportunistic per-species \code{weights} table and
 #'   \code{plot_weight}.
@@ -441,19 +438,20 @@ survey_field <- function(
 
 #' Evaluate the field at arbitrary locations
 #'
-#' Computes \eqn{S(x)} at any set of query points - the whole point of keeping the
-#' model gridless. Records are indexed into a \code{trunc}\eqn{\sigma} bucket grid, and
-#' each query is summed only against records in its own and the eight neighbouring
-#' buckets, so cost is local (\eqn{\propto} records within support) regardless of how
-#' widely the queries are scattered - not the query count times the record count.
+#' Computes \eqn{S(x)} at any set of query points, which is the whole point of keeping
+#' the model gridless. Records are indexed into a \code{trunc}\eqn{\sigma} bucket grid.
+#' Each query is summed only against records in its own and the eight neighbouring
+#' buckets. Cost is therefore local (\eqn{\propto} records within support) regardless of
+#' how widely the queries are scattered. It is not the query count times the record
+#' count.
 #'
-#' @param field a \code{survey_field}.
-#' @param xy two-column matrix/data.frame of query coordinates (same CRS as the
+#' @param field A \code{survey_field}.
+#' @param xy Two-column matrix/data.frame of query coordinates (same CRS as the
 #'   records).
-#' @param species optional subset of species labels; restricts the sum to those
+#' @param species Optional subset of species labels. Restricts the sum to those
 #'   taxa (recovers a single additive layer, or any partial sum).
-#' @param chunk unused; kept for back-compatibility.
-#' @return numeric vector of \eqn{S} values, length \code{nrow(xy)}.
+#' @param chunk Unused, kept for backward compatibility.
+#' @return Numeric vector of \eqn{S} values, length \code{nrow(xy)}.
 #' @keywords internal
 eval_survey <- function(field, xy, species = NULL, chunk = 2048L) {
   stopifnot(inherits(field, "survey_field"))
@@ -515,27 +513,29 @@ eval_survey <- function(field, xy, species = NULL, chunk = 2048L) {
 #' Render the field to a raster view
 #'
 #' Evaluates \eqn{S(x)} at the cell centres of a template, tile by tile. This is a
-#' \emph{view} of the continuous model at a chosen resolution, not the model itself -
-#' call it again at a different resolution for a different view.
+#' \emph{view} of the continuous model at a chosen resolution, not the model itself.
+#' Call it again at a different resolution for a different view.
 #'
-#' @param field a \code{survey_field}.
-#' @param template a \pkg{terra} \code{SpatRaster} whose geometry/CRS to match, or an
-#'   \code{SpatExtent}; required alongside \code{res} when no template raster is given.
-#' @param res cell size in map units when building from an extent (ignored if
+#' @param field A \code{survey_field}.
+#' @param template A \pkg{terra} \code{SpatRaster} whose geometry/CRS to match, or an
+#'   \code{SpatExtent}. It is required alongside \code{res} when no template raster is
+#'   given.
+#' @param res Cell size in map units when building from an extent (ignored if
 #'   \code{template} is a \code{SpatRaster}).
-#' @param rescale one of \code{"quantile"} (divide by the \code{q} quantile, clamped
-#'   to 1; the default - \code{"max"} is hostage to a single survey hotspot, which
-#'   flattens all other structure), \code{"max"} (divide by the max) or \code{"none"},
-#'   to bring the view onto \eqn{[0, 1]}.
-#' @param q upper quantile for \code{rescale = "quantile"} (default \code{0.95}: about
-#'   the top 5 percent of the surface saturates to 1, giving the sparsity surface its
-#'   fullest dynamic range without one hotspot owning the scale).
-#' @param invert if \code{TRUE}, return survey \emph{sparsity} \eqn{1 - \tilde S}
-#'   (requires a \code{rescale} other than \code{"none"}); this is the form the
+#' @param rescale One of \code{"quantile"}, \code{"max"} or \code{"none"}, used to bring
+#'   the view onto \eqn{[0, 1]}. \code{"quantile"} (the default) divides by the \code{q}
+#'   quantile, clamped to 1. \code{"max"} divides by the max, but it is hostage to a
+#'   single survey hotspot, which flattens all other structure. \code{"none"} applies no
+#'   rescaling.
+#' @param q Upper quantile for \code{rescale = "quantile"} (default \code{0.95}). About
+#'   the top 5 percent of the surface saturates to 1. This gives the sparsity surface
+#'   its fullest dynamic range without one hotspot owning the scale.
+#' @param invert If \code{TRUE}, return survey \emph{sparsity} \eqn{1 - \tilde S}
+#'   (requires a \code{rescale} other than \code{"none"}). This is the form the
 #'   \code{RankIndex} consumes.
-#' @param filename optional output path (written via \code{terra::writeRaster}).
-#' @param ... passed to \code{terra::writeRaster}.
-#' @return a single-layer \code{SpatRaster}.
+#' @param filename Optional output path (written via \code{terra::writeRaster}).
+#' @param ... Passed to \code{terra::writeRaster}.
+#' @return A single-layer \code{SpatRaster}.
 #' @keywords internal
 survey_raster <- function(
   field,

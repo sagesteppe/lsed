@@ -1,32 +1,32 @@
 #' Spatial residual diagnostics and residual-kriging correction for SDM predictions
 #'
-#' A small pipeline for the question a pooled decision curve cannot answer: are a
-#' model's errors spatially structured, and if so can that structure be turned into
-#' a bias-correction surface? Call \code{point_residuals()} to attach the signed
-#' difference \eqn{y - \hat p} between observed occurrence and predicted suitability,
-#' then \code{reduce_spatial_bias()} to run the rest end to end: fit a variogram to
-#' the residuals, krige them (optionally with a bootstrap ensemble) onto a prediction
-#' grid, and add that correction back onto the prediction raster. Depends on sf,
-#' gstat, terra.
+#' This is a small pipeline for a question a pooled decision curve cannot answer. Are a
+#' model's errors spatially structured, and if so, can that structure be turned into a
+#' bias-correction surface? Call \code{point_residuals()} to attach the signed
+#' difference \eqn{y - \hat p} between observed occurrence and predicted suitability.
+#' Then call \code{reduce_spatial_bias()} to run the rest end to end. It fits a
+#' variogram to the residuals and kriges them onto a prediction grid, optionally with a
+#' bootstrap ensemble. It then adds that correction back onto the prediction raster. The
+#' pipeline depends on sf, gstat and terra.
 #'
-#' The individual stages - \code{residual_variogram()}, \code{residual_krige()},
-#' \code{bootstrap_correction()} and \code{apply_residual_correction()} - are
-#' internal and driven by \code{reduce_spatial_bias()}.
+#' The individual stages are internal and driven by \code{reduce_spatial_bias()}. They
+#' are \code{residual_variogram()}, \code{residual_krige()},
+#' \code{bootstrap_correction()} and \code{apply_residual_correction()}.
 #'
-#' Sign convention throughout: a POSITIVE residual is a site the model UNDER-rates
-#' (observed exceeds predicted); a negative residual is one it over-rates.
+#' The sign convention is the same throughout. A POSITIVE residual is a site the model
+#' UNDER-rates, where observed exceeds predicted. A negative residual is one it
+#' over-rates.
 #'
-#' The correction surface is only trustworthy where the model interpolates, so the
-#' kriging stages take an \code{aoa} (a dissimilarity-index surface, in-AOA where
-#' \code{di <= aoa_thresh}, or a polygon) and predict inside it only; outside the
+#' The correction surface is only trustworthy where the model interpolates. The kriging
+#' stages therefore take an \code{aoa}, either a dissimilarity-index surface (in-AOA
+#' where \code{di <= aoa_thresh}) or a polygon, and predict inside it only. Outside the
 #' AOA no correction is produced.
 
 #' Restrict prediction locations to the area of applicability
 #'
-#' The AOA follows the package convention (see \code{aoa_fraction}): a raster
-#' \code{aoa} is a CAST dissimilarity-index (DI) surface, in-AOA where
-#' \code{di <= aoa_thresh}. A polygon \code{aoa} is taken as the in-AOA region
-#' directly.
+#' The AOA follows the package convention (see \code{aoa_fraction}). A raster \code{aoa}
+#' is a CAST dissimilarity-index (DI) surface, in-AOA where \code{di <= aoa_thresh}. A
+#' polygon \code{aoa} is taken as the in-AOA region directly.
 #'
 #' @param newdata An \code{sf} point layer or a \code{terra} \code{SpatRaster}.
 #' @param aoa The AOA as a \code{SpatRaster} dissimilarity-index surface (in-AOA
@@ -70,10 +70,10 @@ restrict_to_aoa <- function(newdata, aoa, aoa_thresh = 1, crs = sf::st_crs(newda
 #' @param points An \code{sf} point layer.
 #' @param observed Column name in \code{points}, or a numeric 0/1 vector, of the
 #'   observed occurrence.
-#' @param predicted The predicted suitability: a \code{terra} \code{SpatRaster}
+#' @param predicted The predicted suitability, as a \code{terra} \code{SpatRaster}
 #'   (sampled at the points), a column name in \code{points}, or a numeric vector.
-#' @param layer For a raster \code{predicted}, the layer to sample (name or index;
-#'   default the first).
+#' @param layer For a raster \code{predicted}, the layer to sample, by name or index
+#'   (default the first).
 #'
 #' @return \code{points} with added columns \code{pred} and \code{resid}.
 #' @export
@@ -101,7 +101,7 @@ point_residuals <- function(points, observed, predicted, layer = 1) {
 #'
 #' @param points An \code{sf} point layer carrying a residual column.
 #' @param resid Name of the residual column (default \code{"resid"}).
-#' @param cutoff,width Passed to \code{\link[gstat]{variogram}}; defaults let gstat
+#' @param cutoff,width Passed to \code{\link[gstat]{variogram}}. The defaults let gstat
 #'   choose.
 #' @param model Variogram model form for the fit, e.g. \code{"Exp"}, \code{"Sph"}.
 #' @param fit Whether to fit \code{model} to the empirical variogram.
@@ -142,13 +142,13 @@ residual_variogram <- function(points, resid = "resid", cutoff = NULL, width = N
 #' Ordinary kriging of residuals onto new locations (the correction surface)
 #'
 #' @param points An \code{sf} point layer carrying a residual column.
-#' @param newdata Where to predict: an \code{sf} point layer, or a \code{terra}
+#' @param newdata Where to predict, as an \code{sf} point layer or a \code{terra}
 #'   \code{SpatRaster} template (non-\code{NA} cell centres are used and a raster is
-#'   returned). Keep raster templates coarse - kriging every cell of a fine grid is
-#'   expensive.
+#'   returned). Keep raster templates coarse, because kriging every cell of a fine grid
+#'   is expensive.
 #' @param resid Name of the residual column (default \code{"resid"}).
 #' @param model A fitted variogram model (e.g. \code{residual_variogram()$model}).
-#' @param aoa Area-of-applicability restricting where the correction is produced: a
+#' @param aoa Area of applicability restricting where the correction is produced. Use a
 #'   \code{SpatRaster} dissimilarity-index surface (in-AOA where
 #'   \code{di <= aoa_thresh}) or an \code{sf}/\code{SpatVector} polygon (see
 #'   \code{restrict_to_aoa}). \code{NULL} predicts everywhere in \code{newdata}.
@@ -156,8 +156,8 @@ residual_variogram <- function(points, resid = "resid", cutoff = NULL, width = N
 #' @param ... Passed to \code{\link[gstat]{krige}} (e.g. \code{nmax}).
 #'
 #' @return \code{newdata} with the kriged correction (\code{var1.pred}) and variance
-#'   (\code{var1.var}); a \code{SpatRaster} of both when \code{newdata} is a raster.
-#'   Locations outside \code{aoa} are dropped (points) or \code{NA} (raster).
+#'   (\code{var1.var}). A \code{SpatRaster} of both is returned when \code{newdata} is a
+#'   raster. Locations outside \code{aoa} are dropped (points) or \code{NA} (raster).
 #' @keywords internal
 residual_krige <- function(points, newdata, resid = "resid", model, aoa = NULL,
                            aoa_thresh = 1, ...) {
@@ -180,8 +180,8 @@ residual_krige <- function(points, newdata, resid = "resid", model, aoa = NULL,
 
 #' Bootstrap ensemble of the residual-kriging correction surface
 #'
-#' Resamples the points with replacement \code{n} times, re-krige each draw onto
-#' \code{newdata}, and summarise the ensemble. Duplicate coordinates from resampling
+#' Resamples the points with replacement \code{n} times, re-kriges each draw onto
+#' \code{newdata}, and summarises the ensemble. Duplicate coordinates from resampling
 #' are jittered slightly so the kriging system stays non-singular.
 #'
 #' @param points An \code{sf} point layer carrying a residual column.
@@ -189,9 +189,9 @@ residual_krige <- function(points, newdata, resid = "resid", model, aoa = NULL,
 #' @param resid Name of the residual column (default \code{"resid"}).
 #' @param model A fitted variogram model.
 #' @param n Number of bootstrap resamples.
-#' @param aoa Area-of-applicability restricting where the correction is produced (a
-#'   DI \code{SpatRaster} or polygon; see \code{residual_krige}). \code{NULL}
-#'   predicts everywhere.
+#' @param aoa Area-of-applicability restricting where the correction is produced (a DI
+#'   \code{SpatRaster} or polygon, see \code{residual_krige}). \code{NULL} predicts
+#'   everywhere.
 #' @param aoa_thresh In-domain DI threshold for a raster \code{aoa} (default 1).
 #' @param jitter Metres of jitter applied to resampled points to break ties.
 #' @param seed Optional RNG seed. For \code{cores > 1} an L'Ecuyer-CMRG stream is
@@ -254,18 +254,18 @@ bootstrap_correction <- function(points, newdata, resid = "resid", model, n = 19
 
 #' Apply a residual correction to a prediction raster
 #'
-#' Adds a correction surface to predicted suitability and clamps to a valid range.
-#' The correction is typically defined only inside the AOA (see
-#' \code{residual_krige}); \code{outside} controls what happens to cells with no
-#' correction.
+#' Adds a correction surface to predicted suitability and clamps to a valid range. The
+#' correction is typically defined only inside the AOA (see \code{residual_krige}).
+#' \code{outside} controls what happens to cells with no correction.
 #'
 #' @param pred A \code{SpatRaster} of predicted suitability.
 #' @param correction A \code{SpatRaster} correction (resampled to \code{pred} if their
 #'   grids differ), \code{NA} outside the AOA.
-#' @param clamp Range to clamp the corrected values to (default \code{c(0, 1)};
-#'   \code{NULL} to skip).
-#' @param outside What to do where \code{correction} is \code{NA}: \code{"keep"} the
-#'   original prediction uncorrected (default), or \code{"na"} to blank those cells.
+#' @param clamp Range to clamp the corrected values to. The default is \code{c(0, 1)},
+#'   and \code{NULL} skips clamping.
+#' @param outside What to do where \code{correction} is \code{NA}. Use \code{"keep"} to
+#'   leave the original prediction uncorrected (the default), or \code{"na"} to blank
+#'   those cells.
 #'
 #' @return A \code{SpatRaster} of corrected suitability.
 #' @keywords internal
@@ -284,21 +284,21 @@ apply_residual_correction <- function(pred, correction, clamp = c(0, 1),
 #' Residual-kriging bias correction of a prediction raster, end to end
 #'
 #' The single entry point for the correction pipeline. Given points carrying signed
-#' residuals (from \code{point_residuals}), it fits a variogram, krige the residuals
-#' onto \code{newdata} (optionally as a bootstrap ensemble for uncertainty), and adds
+#' residuals (from \code{point_residuals}), it fits a variogram and kriges the residuals
+#' onto \code{newdata}, optionally as a bootstrap ensemble for uncertainty. It then adds
 #' the resulting correction surface back onto \code{pred}. When the residuals show no
-#' spatial structure (a pure-nugget variogram) there is nothing to interpolate: the
-#' function warns and returns \code{pred} unchanged.
+#' spatial structure (a pure-nugget variogram), there is nothing to interpolate. The
+#' function then warns and returns \code{pred} unchanged.
 #'
 #' @param points An \code{sf} point layer carrying a residual column (see
 #'   \code{\link{point_residuals}}).
-#' @param newdata Where to krige the correction: an \code{sf} point layer or, more
-#'   usually, a coarse \code{terra} \code{SpatRaster} template. Kriging every cell of
-#'   a fine grid is expensive, so keep this coarser than \code{pred}.
+#' @param newdata Where to krige the correction, as an \code{sf} point layer or, more
+#'   usually, a coarse \code{terra} \code{SpatRaster} template. Kriging every cell of a
+#'   fine grid is expensive, so keep this coarser than \code{pred}.
 #' @param pred A \code{SpatRaster} of predicted suitability to correct. Defaults to
 #'   \code{newdata} when that is itself a raster.
 #' @param resid Name of the residual column (default \code{"resid"}).
-#' @param aoa Area-of-applicability restricting where the correction is produced: a
+#' @param aoa Area of applicability restricting where the correction is produced. Use a
 #'   \code{SpatRaster} dissimilarity-index (DI) surface (in-AOA where
 #'   \code{di <= aoa_thresh}, the package convention) or an \code{sf}/\code{SpatVector}
 #'   polygon. \code{NULL} predicts everywhere in \code{newdata}.
@@ -307,15 +307,15 @@ apply_residual_correction <- function(pred, correction, clamp = c(0, 1),
 #'   (\code{n} draws) rather than a single kriging. The ensemble mean is used as the
 #'   correction and its standard deviation is returned for uncertainty.
 #' @param n Number of bootstrap resamples when \code{bootstrap = TRUE}.
-#' @param cores Worker processes for the bootstrap (see \code{bootstrap_correction});
-#'   ignored unless \code{bootstrap = TRUE}.
+#' @param cores Worker processes for the bootstrap (see \code{bootstrap_correction}).
+#'   Ignored unless \code{bootstrap = TRUE}.
 #' @param vgm_model Variogram model form to fit, e.g. \code{"Exp"}, \code{"Sph"}.
 #' @param nugget_cut Nugget-to-sill ratio at or above which the field is treated as
 #'   pure nugget (no spatial structure) and left uncorrected.
-#' @param clamp Range to clamp the corrected values to (default \code{c(0, 1)};
-#'   \code{NULL} to skip).
-#' @param outside What to do where the correction is \code{NA} (outside the AOA):
-#'   \code{"keep"} the original prediction (default) or \code{"na"} to blank it.
+#' @param clamp Range to clamp the corrected values to. The default is \code{c(0, 1)},
+#'   and \code{NULL} skips clamping.
+#' @param outside What to do where the correction is \code{NA} (outside the AOA). Use
+#'   \code{"keep"} for the original prediction (default) or \code{"na"} to blank it.
 #' @param seed Optional RNG seed for the bootstrap.
 #' @param ... Passed to \code{\link[gstat]{krige}} (e.g. \code{nmax}).
 #'

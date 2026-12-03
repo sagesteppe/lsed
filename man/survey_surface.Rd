@@ -30,61 +30,60 @@ survey_surface(
 )
 }
 \arguments{
-\item{coords}{two-column matrix/data.frame of record coordinates (metres, in the
+\item{coords}{Two-column matrix/data.frame of record coordinates (metres, in the
 domain's planar CRS).}
 
-\item{species}{vector of species labels, one per record.}
+\item{species}{Vector of species labels, one per record.}
 
-\item{template}{a \pkg{terra} \code{SpatRaster} (geometry/CRS matched) or a
-\code{SpatExtent}; with an extent, give \code{res}.}
+\item{template}{A \pkg{terra} \code{SpatRaster} (geometry/CRS matched) or a
+\code{SpatExtent}. With an extent, give \code{res}.}
 
-\item{res}{cell size in map units when \code{template} is an extent.}
+\item{res}{Cell size in map units when \code{template} is an extent.}
 
-\item{sigma}{kernel bandwidth \eqn{\sigma} in metres (default \code{100}).}
+\item{sigma}{Kernel bandwidth \eqn{\sigma} in metres (default \code{100}).}
 
-\item{domain}{study-domain polygon for the p95-box correction (\pkg{sf} /
-\code{SpatVector} / \code{SpatExtent}); defaults to \code{template}'s extent when
-\code{NULL} and a raster/extent is given.}
+\item{domain}{Study-domain polygon for the p95-box correction (\pkg{sf} /
+\code{SpatVector} / \code{SpatExtent}). It defaults to \code{template}'s extent
+when \code{NULL} and a raster/extent is given.}
 
-\item{min_records, p, damp, trunc}{passed to \code{\link{survey_weights}} /
+\item{min_records, p, damp, trunc}{Passed to \code{\link{survey_weights}} /
 \code{\link{survey_field}}.}
 
-\item{record_type, plot_types, plot_weight}{plot-vs-opportunistic handling, passed
+\item{record_type, plot_types, plot_weight}{Plot-vs-opportunistic handling, passed
 to \code{\link{survey_field}}. If \code{record_type} is \code{NULL} but
 \code{origin} is given, it is derived with \code{\link{guess_record_type}}.}
 
-\item{basis, basis_weights}{per-record \code{basisOfRecord} and its weight
-multipliers, passed to \code{\link{survey_field}} (default up-weights herbarium
+\item{basis, basis_weights}{Per-record \code{basisOfRecord} and its weight
+multipliers, passed to \code{\link{survey_field}} (the default weights herbarium
 specimens 1.5x over observations).}
 
-\item{origin}{optional dataset/origin labels (one per record); used only to infer
+\item{origin}{Optional dataset/origin labels (one per record). Used only to infer
 \code{record_type} when that is not supplied.}
 
-\item{rescale, q}{bring the view onto \eqn{[0, 1]} (defaults \code{"quantile"},
-\code{0.95}); see \code{\link{survey_raster}}.}
+\item{rescale, q}{Bring the view onto \eqn{[0, 1]} (defaults \code{"quantile"},
+\code{0.95}). See \code{\link{survey_raster}}.}
 
-\item{invert}{if \code{TRUE}, return survey \emph{sparsity} \eqn{1 - \tilde S} - the
-form the \code{RankIndex} consumes (well-surveyed ground scores low). Default
+\item{invert}{If \code{TRUE}, return survey \emph{sparsity} \eqn{1 - \tilde S}, the
+form the \code{RankIndex} consumes (well-surveyed ground scores low). The default
 \code{FALSE} returns the intensity surface \eqn{S} itself.}
 
-\item{weights}{optional precomputed per-species weights (skips
-\code{\link{survey_weights}}); see \code{\link{survey_field}}.}
+\item{weights}{Optional precomputed per-species weights (skips
+\code{\link{survey_weights}}). See \code{\link{survey_field}}.}
 
-\item{filename}{optional output path; \code{...} passes to
-\code{terra::writeRaster}.}
+\item{filename}{Optional output path. \code{...} passes to \code{terra::writeRaster}.}
 
-\item{...}{further arguments passed to \code{terra::writeRaster} (via
+\item{...}{Further arguments passed to \code{terra::writeRaster} (via
 \code{\link{survey_raster}}), e.g. \code{overwrite} or \code{gdal}.}
 }
 \value{
-a single-layer \code{SpatRaster} of \eqn{S} (or \eqn{1 - \tilde S} when
+A single-layer \code{SpatRaster} of \eqn{S} (or \eqn{1 - \tilde S} when
   \code{invert = TRUE}).
 }
 \description{
-The package's front door for the \code{S} term: weights the records
+The package's front door for the \code{S} term. It weights the records
 (\code{\link{survey_weights}}), assembles the continuous field
 (\code{\link{survey_field}}) and renders it to a raster view
-(\code{\link{survey_raster}}). The field is built once and never pre-binned; the
+(\code{\link{survey_raster}}). The field is built once and never pre-binned. The
 raster is only a view at the resolution of \code{template}/\code{res}.
 }
 \seealso{

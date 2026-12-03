@@ -17,11 +17,11 @@ ap_pointwise(truth, prob, pi)
 Scalar average precision, or \code{NA_real_} if a class is absent.
 }
 \description{
-Average precision computed directly from point-level predictions, case-weighted
-to a target landscape prevalence with \code{\link{reweight}}. Recall is
-prevalence-invariant; precision is not, so re-pricing the weights re-prices the
-PR curve. This is the exact route, used whenever the full \code{(truth, prob)}
-pairs are available.
+Average precision computed directly from point-level predictions, case-weighted to a
+target landscape prevalence with \code{\link{reweight}}. Recall is
+prevalence-invariant. Precision is not, so re-pricing the weights re-prices the PR
+curve. This is the exact route, used whenever the full \code{(truth, prob)} pairs are
+available.
 }
 \seealso{
 \code{\link{ap_binormal}} for the summary-metric counterpart.

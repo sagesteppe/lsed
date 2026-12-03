@@ -1,30 +1,31 @@
 #' Accessibility (A) and complementarity (C) on a road/trail network graph
 #'
-#' A vector-first engine for the operational terms. Travel runs \strong{on the
-#' linestrings} - roads and trails as a weighted \pkg{igraph}, each edge timed by its
-#' class speed - and only the \strong{last hop} from the network to a unit centroid
-#' drops to an off-trail Tobler cost. This sidesteps the resolution trap of a friction
-#' raster (at 800 m a road is one fat cell) and, because the units become graph
-#' nodes, the same network answers \strong{C} (\code{\link{complementarity}}) for free.
+#' A vector-first engine for the operational terms. Travel runs
+#' \strong{on the linestrings}, which are roads and trails as a weighted \pkg{igraph},
+#' with each edge timed by its class speed. Only the \strong{last hop} from the network
+#' to a unit centroid drops to an off-trail Tobler cost. This sidesteps the resolution
+#' trap of a friction raster, where at 800 m a road is one fat cell. Because the units
+#' become graph nodes, the same network answers \strong{C}
+#' (\code{\link{complementarity}}) for free.
 #'
-#' \strong{Model.} Roads are the drive-to origins (reachable at zero walking cost);
-#' from there a crew walks trails (\code{trail_speed}) and finally cuts cross-country
-#' to the centroid at a slope-dependent Tobler speed. Accessibility of a unit is the
-#' least-cost path origin -> network -> hop, in hours.
+#' \strong{Model.} Roads are the drive-to origins, reachable at zero walking cost. From
+#' there a crew walks trails (\code{trail_speed}) and finally cuts cross-country to the
+#' centroid at a slope-dependent Tobler speed. Accessibility of a unit is the least-cost
+#' path origin -> network -> hop, in hours.
 #'
 #' \strong{Noding.} OSM ways share vertex coordinates at junctions, so the graph is
-#' built by snapping segment endpoints to a \code{snap}-metre grid - correct for OSM
-#' topology. For arbitrary linework that crosses without shared vertices, pre-node it
-#' (e.g. \code{sf::st_node}) before calling.
+#' built by snapping segment endpoints to a \code{snap}-metre grid. This is correct for
+#' OSM topology. For arbitrary linework that crosses without shared vertices, pre-node
+#' it (e.g. \code{sf::st_node}) before calling.
 #'
 #' @name network
 NULL
 
 #' Default per-\code{highway} travel speeds (km/h)
 #'
-#' Keyed on the OSM \code{highway} tag; an unlisted value falls back to the
-#' road/trail class speed. Edit or pass your own to \code{\link{build_network}} /
-#' \code{\link{accessibility}}. Drive classes are fast, foot classes ~walking.
+#' Keyed on the OSM \code{highway} tag. An unlisted value falls back to the road/trail
+#' class speed. Edit or pass your own to \code{\link{build_network}} /
+#' \code{\link{accessibility}}. Drive classes are fast, and foot classes are ~walking.
 #' @export
 osm_speeds <- c(
   motorway = 90,
@@ -51,20 +52,21 @@ osm_speeds <- c(
 
 #' Contract an OSM network to junction-to-junction edges
 #'
-#' Collapses the raw OSM lines (every way vertex is a potential node, ~30x more than
-#' needed) into one edge per junction-to-junction run, so the downstream graph is tiny
-#' and every distance query is fast. Uses \pkg{sfnetworks}: subdivide at interior
-#' junctions, then \code{to_spatial_smooth} drops degree-2 nodes - but only within a
-#' single \code{require_equal} class, so motorway/primary/secondary/path boundaries
-#' survive (and can carry different speeds later). Distance-preserving: a smoothed
-#' edge's length is the sum of the run it replaces.
+#' Collapses the raw OSM lines into one edge per junction-to-junction run, so the
+#' downstream graph is small and every distance query is fast. Every way vertex is a
+#' potential node in the raw lines, which is ~30x more than needed. It uses
+#' \pkg{sfnetworks}. The lines are subdivided at interior junctions, and then
+#' \code{to_spatial_smooth} drops degree-2 nodes. This happens only within a single
+#' \code{require_equal} class, so motorway/primary/secondary/path boundaries survive and
+#' can carry different speeds later. The contraction is distance-preserving, because a
+#' smoothed edge's length is the sum of the run it replaces.
 #'
-#' @param lines road/trail \pkg{sf} lines with a \code{highway} (and \code{class})
+#' @param lines Road/trail \pkg{sf} lines with a \code{highway} (and \code{class})
 #'   column, e.g. from \code{\link{osm_access}}.
-#' @param require_equal edge attribute that must match for two edges to be smoothed
-#'   together (default \code{"highway"} - never merge across road classes).
-#' @return the contracted \pkg{sf} lines (one feature per junction-to-junction run),
-#'   \code{highway}/\code{class} preserved - write this to disk and feed it to
+#' @param require_equal Edge attribute that must match for two edges to be smoothed
+#'   together (default \code{"highway"}, so edges are never merged across road classes).
+#' @return The contracted \pkg{sf} lines (one feature per junction-to-junction run),
+#'   with \code{highway}/\code{class} preserved. Write this to disk and feed it to
 #'   \code{\link{accessibility}}.
 #' @export
 contract_network <- function(lines, require_equal = "highway") {
@@ -89,23 +91,25 @@ contract_network <- function(lines, require_equal = "highway") {
 #' Build a travel-time graph from road/trail linestrings
 #'
 #' @param lines \pkg{sf} LINESTRINGs in a projected CRS (metres), with a \code{class}
-#'   column ("road"/"trail"); \code{\link{osm_access}} output fits directly.
-#' @param road_speed,trail_speed fallback class speeds in km/h (defaults 30, 4) for a
+#'   column ("road"/"trail"). \code{\link{osm_access}} output fits directly.
+#' @param road_speed,trail_speed Fallback class speeds in km/h (defaults 30, 4) for a
 #'   \code{highway} tag not listed in \code{speeds}.
-#' @param speeds named per-\code{highway} speed lookup in km/h (default
-#'   \code{\link{osm_speeds}}); each contracted edge is single-\code{highway}, so one
-#'   speed applies. Edge weight is \code{length / speed} - change \code{speeds} and
+#' @param speeds Named per-\code{highway} speed lookup in km/h (default
+#'   \code{\link{osm_speeds}}). Each contracted edge is single-\code{highway}, so one
+#'   speed applies. Edge weight is \code{length / speed}. Change \code{speeds} and
 #'   rebuild (cheap) to re-time without re-pulling or re-contracting.
-#' @param snap tight grid (metres) that segment endpoints snap to when forming nodes
-#'   (default 1) - within-class noding, so parallel switchbacks/lanes are not fused.
-#' @param connect liberal tolerance (metres, default 50) for bridging a \strong{stub
-#'   end} of one class to the nearest node of the \emph{other} class - i.e. closing
-#'   trailhead gaps where a trail dead-ends near a road (or a road near a trail)
-#'   without a shared OSM node. Set \code{0} to disable. Only degree-1 ends are
-#'   bridged, so it never fuses same-class features.
-#' @return a list: \code{graph} (an undirected \pkg{igraph} with edge \code{weight} in
-#'   hours and \code{class} - road/trail/connect, vertex coords \code{x}/\code{y}) and
-#'   \code{nodes} (data.frame of node \code{name}, \code{x}, \code{y}).
+#' @param snap Tight grid (metres) that segment endpoints snap to when forming nodes
+#'   (default 1). This is within-class noding, so parallel switchbacks/lanes are not
+#'   fused.
+#' @param connect Liberal tolerance (metres, default 50) for bridging a
+#'   \strong{stub end} of one class to the nearest node of the \emph{other} class. This
+#'   closes trailhead gaps where a trail dead-ends near a road (or a road near a trail)
+#'   without a shared OSM node. Set \code{0} to disable. Only degree-1 ends are bridged,
+#'   so it never fuses same-class features.
+#' @return A list. \code{graph} is an undirected \pkg{igraph} with edge \code{weight} in
+#'   hours, edge \code{class} (road, trail or connect) and vertex coords
+#'   \code{x}/\code{y}. \code{nodes} is a data.frame of node \code{name}, \code{x} and
+#'   \code{y}.
 #' @keywords internal
 #' @export
 build_network <- function(
@@ -119,7 +123,7 @@ build_network <- function(
   lines <- sf::st_as_sf(lines)
 
   # Node via sfnetworks so junction topology is exact (shared endpoints, no
-  # floating-point splits) - the input is a contracted, junction-to-junction network
+  # floating-point splits). The input is a contracted, junction-to-junction network
   # (\code{\link{contract_network}} / \code{\link{osm_network_for}}).
   net <- sfnetworks::as_sfnetwork(lines, directed = FALSE)
   nsf <- sf::st_as_sf(net, "nodes")
@@ -230,38 +234,39 @@ build_network <- function(
 #' Accessibility of units over the network (A)
 #'
 #' Finds the travel time from the \strong{origin} (field office / trailhead) to each
-#' unit: drive the roads, walk the trails, then an off-trail Tobler hop to the
-#' centroid. Each unit is joined to its \code{k} nearest \strong{origin-reachable}
-#' nodes and takes the cheapest total route, so a unit beside an isolated trail
-#' fragment bushwhacks to the usable network (a finite cost) instead of coming back
-#' \code{NA}, and can enter via a connected trail it passes rather than a dead-end
-#' stub. Returns the units with a rescaled score \emph{and} the augmented graph (with
-#' units as nodes), so \code{\link{complementarity}} runs on the same structure.
+#' unit. The route drives the roads, walks the trails, then makes an off-trail Tobler
+#' hop to the centroid. Each unit is joined to its \code{k} nearest
+#' \strong{origin-reachable} nodes and takes the cheapest total route. A unit beside an
+#' isolated trail fragment therefore bushwhacks to the usable network, at a finite cost,
+#' instead of coming back \code{NA}. It can also enter via a connected trail it passes
+#' rather than a dead-end stub. The function returns the units with a rescaled score
+#' \emph{and} the augmented graph (with units as nodes), so
+#' \code{\link{complementarity}} runs on the same structure.
 #'
-#' @param lines road/trail \pkg{sf} lines (see \code{\link{build_network}}).
-#' @param patches \pkg{sf} points or polygons; polygons are reduced to centroids.
-#' @param dem optional elevation \code{SpatRaster} (same CRS) for the Tobler hop slope;
-#'   without it the hop uses \code{offtrail_speed} on the flat.
-#' @param origins trip start as \pkg{sf} point(s) - typically the \strong{field
-#'   office}, snapped free to the nearest road, after which road driving accrues time
+#' @param lines Road/trail \pkg{sf} lines (see \code{\link{build_network}}).
+#' @param patches \pkg{sf} points or polygons. Polygons are reduced to centroids.
+#' @param dem Optional elevation \code{SpatRaster} (same CRS) for the Tobler hop slope.
+#'   Without it the hop uses \code{offtrail_speed} on the flat.
+#' @param origins Trip start as \pkg{sf} point(s), typically the \strong{field office}.
+#'   It is snapped free to the nearest road, after which road driving accrues time
 #'   (often the dominant cost). \code{NULL} (default) treats every road node as a
-#'   zero-cost origin ("distance from the road network", ignoring the drive).
-#' @param k nearest origin-reachable nodes each unit may enter through (default
-#'   \code{3}); the route uses whichever minimises drive/walk + hop.
-#' @param road_speed,trail_speed,snap,connect,speeds passed to
-#'   \code{\link{build_network}} (\code{speeds} is the per-\code{highway} km/h lookup,
-#'   default \code{\link{osm_speeds}}; \code{connect} bridges trailhead gaps).
-#' @param offtrail_speed unpenalised flat-ground off-trail speed in km/h when
+#'   zero-cost origin, which gives the "distance from the road network" and ignores the
+#'   drive.
+#' @param k Nearest origin-reachable nodes each unit may enter through (default
+#'   \code{3}). The route uses whichever minimises drive/walk + hop.
+#' @param road_speed,trail_speed,snap,connect,speeds Passed to
+#'   \code{\link{build_network}}. \code{speeds} is the per-\code{highway} km/h lookup
+#'   (default \code{\link{osm_speeds}}), and \code{connect} bridges trailhead gaps.
+#' @param offtrail_speed Unpenalised flat-ground off-trail speed in km/h when
 #'   \code{dem} is absent (default \code{5}, ~Tobler on the level).
-#' @param offtrail_penalty multiplier on the off-trail hop speed (default \code{0.5}):
-#'   cross-country through brush/talus is slower than the slope-only Tobler ideal, so
-#'   this keeps trails faster than bushwhacking. \code{1} removes the penalty.
-#' @param invert if \code{TRUE} (default), the returned \code{A} is
-#'   \eqn{1 - \tilde t} (accessible = high), the index form; raw hours are kept in
-#'   \code{access_hr}.
-#' @return a list: \code{patches} (input units + \code{access_hr} and \code{A}),
-#'   \code{net} (the augmented \code{build_network} list), and \code{patch_nodes} (the
-#'   unit vertex names) for reuse by \code{\link{complementarity}}.
+#' @param offtrail_penalty Multiplier on the off-trail hop speed (default \code{0.5}).
+#'   Cross-country travel through brush/talus is slower than the slope-only Tobler
+#'   ideal, so this keeps trails faster than bushwhacking. \code{1} removes the penalty.
+#' @param invert If \code{TRUE} (default), the returned \code{A} is \eqn{1 - \tilde t}
+#'   (accessible = high), the index form. Raw hours are kept in \code{access_hr}.
+#' @return A list. \code{patches} holds the input units plus \code{access_hr} and
+#'   \code{A}. \code{net} is the augmented \code{build_network} list. \code{patch_nodes}
+#'   holds the unit vertex names, for reuse by \code{\link{complementarity}}.
 #' @export
 accessibility <- function(
   lines,
@@ -339,7 +344,7 @@ accessibility <- function(
   }
 
   # Connect each patch to the nearest point on its nearest usable edge, then to that
-  # edge's two endpoints by the along-edge offset - so the entry is the real nearest
+  # edge's two endpoints by the along-edge offset, so the entry is the real nearest
   # point on a trail, not a distant junction (contraction must not cost us accuracy).
   nn <- usable[sf::st_nearest_feature(
     sf::st_as_sf(cen),
@@ -421,45 +426,46 @@ accessibility <- function(
 #' Complementarity of units: can a day's work be assembled nearby? (C)
 #'
 #' An isolation penalty, scaled by \strong{area} rather than count so a knot of
-#' fragments does not out-rank a real unit. For each unit, walk outward over the
-#' network (cheapest travel first) accumulating neighbouring unit \emph{acreage} until
-#' a \code{target_area} day's worth is gathered; the travel cost that bundle required
-#' is the isolation measure. A dense cluster assembles the target cheaply; a lone
-#' fragment must range far (or cannot gather it at all). The score is flipped so
-#' well-connected units are high and isolated ones are penalised - no day-length
-#' assumption, just the area target.
+#' fragments does not out-rank a real unit. For each unit, walk outward over the network
+#' (cheapest travel first), accumulating neighbouring unit \emph{acreage} until a
+#' \code{target_area} day's worth is gathered. The travel cost that bundle required is
+#' the isolation measure. A dense cluster assembles the target cheaply. A lone fragment
+#' must range far, or cannot gather it at all. The score is flipped so well-connected
+#' units are high and isolated ones are penalised. It makes no day-length assumption,
+#' only the area target.
 #'
 #' Run on the augmented graph returned by \code{\link{accessibility}} (units are
 #' already nodes there). Distances are computed one source at a time, so memory stays
 #' O(n) for large unit sets.
 #'
-#' @param net the \code{net} element from \code{\link{accessibility}} (its \code{graph}
+#' @param net The \code{net} element from \code{\link{accessibility}} (its \code{graph}
 #'   holds the unit nodes).
-#' @param patch_nodes the \code{patch_nodes} from \code{\link{accessibility}}, aligned
+#' @param patch_nodes The \code{patch_nodes} from \code{\link{accessibility}}, aligned
 #'   to \code{areas}.
-#' @param areas numeric unit areas (acres), one per \code{patch_nodes} in order.
-#' @param target_area a day's worth of unit area to assemble, in acres (default
-#'   \code{50}; loose - the saturation scale, not a hard quota).
-#' @param cap_q upper quantile (on \eqn{(0, 1]}) at which the raw assembly cost is
+#' @param areas Numeric unit areas (acres), one per \code{patch_nodes} in order.
+#' @param target_area A day's worth of unit area to assemble, in acres (default
+#'   \code{50}). It is loose, being the saturation scale and not a hard quota.
+#' @param cap_q Upper quantile (on \eqn{(0, 1]}) at which the raw assembly cost is
 #'   clamped before rescaling (default \code{0.95}). The isolation cost has a long right
-#'   tail - a lone fragment can range far, and unreachable units are \code{Inf} - so a
-#'   single outlier otherwise stretches the min-max rescale and flattens the gradient
-#'   among the units that actually differ. Costs above the \code{cap_q} quantile of the
-#'   \emph{finite} costs (and every \code{Inf}) are set to that quantile: all such units
-#'   count as equally, maximally isolated. The cap is applied to \code{assemble_hr}
-#'   itself, so it also carries through when the raw hours are rescaled downstream (e.g.
-#'   by \code{\link{rank_index}} in \code{\link{rank_calculate}}). \code{NULL} disables
-#'   the cap (then \code{Inf} falls back to the worst finite cost, as before).
-#' @param cores fork workers for the per-unit distance loop (default \code{1}); the
-#'   loop is the cost, so \code{cores} gives a near-linear speed-up (Unix only; falls
-#'   back to serial on Windows).
-#' @param invert if \code{TRUE} (default), return the flipped score \eqn{1 - \tilde c}
-#'   (well-connected = high), the index form; raw assembly cost is kept in
+#'   tail. A lone fragment can range far, and unreachable units are \code{Inf}. A single
+#'   outlier otherwise stretches the min-max rescale and flattens the gradient among the
+#'   units that actually differ. Costs above the \code{cap_q} quantile of the
+#'   \emph{finite} costs (and every \code{Inf}) are set to that quantile, so all such
+#'   units count as equally, maximally isolated. The cap is applied to
+#'   \code{assemble_hr} itself, so it also carries through when the raw hours are
+#'   rescaled downstream (e.g. by \code{\link{rank_index}} in
+#'   \code{\link{rank_calculate}}). \code{NULL} disables the cap, and then \code{Inf}
+#'   falls back to the worst finite cost, as before.
+#' @param cores Fork workers for the per-unit distance loop (default \code{1}). The loop
+#'   is the cost, so \code{cores} gives a near-linear speed-up. This works on Unix only
+#'   and falls back to serial on Windows.
+#' @param invert If \code{TRUE} (default), return the flipped score \eqn{1 - \tilde c}
+#'   (well-connected = high), the index form. Raw assembly cost is kept in
 #'   \code{assemble_hr}.
-#' @return a data.frame with \code{patch_node}, \code{assemble_hr} (travel hours to
-#'   gather \code{target_area}, clamped at the \code{cap_q} quantile; units that never
-#'   total it take that capped worst value) and \code{C} on \eqn{[0, 1]}, in
-#'   \code{patch_nodes} order.
+#' @return A data.frame with \code{patch_node}, \code{assemble_hr} and \code{C} on
+#'   \eqn{[0, 1]}, in \code{patch_nodes} order. \code{assemble_hr} is the travel hours
+#'   to gather \code{target_area}, clamped at the \code{cap_q} quantile. Units that
+#'   never total it take that capped worst value.
 #' @seealso \code{\link{accessibility}}
 #' @export
 complementarity <- function(

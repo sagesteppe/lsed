@@ -17,9 +17,9 @@ ap_binormal(mu, pi, grid = 4000)
 Scalar average precision.
 }
 \description{
-Average precision implied by an equal-variance binormal ROC with separation
-\code{mu} (so \code{TPR = pnorm(qnorm(FPR) + mu)}), integrated at prevalence
-\code{pi} by the trapezoid rule. This is the summary-metric route: pair it with
+Average precision implied by an equal-variance binormal ROC with separation \code{mu}
+(so \code{TPR = pnorm(qnorm(FPR) + mu)}), integrated at prevalence \code{pi} by the
+trapezoid rule. This is the summary-metric route. Pair it with
 \code{\link{ap_scalar_to_prev}} to turn a single reported PR-AUC into a full,
 prevalence-corrected PR curve shape.
 }

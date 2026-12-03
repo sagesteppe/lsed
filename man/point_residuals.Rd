@@ -12,11 +12,11 @@ point_residuals(points, observed, predicted, layer = 1)
 \item{observed}{Column name in \code{points}, or a numeric 0/1 vector, of the
 observed occurrence.}
 
-\item{predicted}{The predicted suitability: a \code{terra} \code{SpatRaster}
+\item{predicted}{The predicted suitability, as a \code{terra} \code{SpatRaster}
 (sampled at the points), a column name in \code{points}, or a numeric vector.}
 
-\item{layer}{For a raster \code{predicted}, the layer to sample (name or index;
-default the first).}
+\item{layer}{For a raster \code{predicted}, the layer to sample, by name or index
+(default the first).}
 }
 \value{
 \code{points} with added columns \code{pred} and \code{resid}.

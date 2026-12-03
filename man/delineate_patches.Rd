@@ -9,7 +9,7 @@ delineate_patches(pr, sens_spec, delta, min_area, rdir)
 \arguments{
 \item{pr}{A \pkg{terra} \code{SpatRaster} of predicted probability (one layer).}
 
-\item{sens_spec}{Suitable-habitat threshold in probability units; cells
+\item{sens_spec}{Suitable-habitat threshold in probability units. Cells
 \code{>= sens_spec} are suitable.}
 
 \item{delta}{Prominence (minimum neck depth, probability units) below which two
@@ -24,13 +24,14 @@ A \code{SpatRaster} of integer patch ids (\code{NA} off-patch), aligned to \code
 }
 \description{
 Binarise \code{pr} at \code{sens_spec}, then split the suitable network with a
-marker-controlled watershed on the \emph{inverted} surface (high-probability cores
-become pits; necks shallower than \code{delta} are merged by depression filling,
-surviving pits seed the watershed). Suitable cells that drain off-mask (small
+marker-controlled watershed on the \emph{inverted} surface. High-probability cores
+become pits. Necks shallower than \code{delta} are merged by depression filling, and
+the surviving pits seed the watershed. Suitable cells that drain off-mask (small
 patches with no interior pit) keep an identity through a rook's-case (4-connected)
-component fallback, so none are dropped. Patches at or below \code{min_area} m^2
-are removed as un-surveyable slivers. Watershed intermediates are written to
-\code{rdir} so a partial re-run can reuse finished steps.
+component fallback, so none are dropped at this stage. Patches at or below
+\code{min_area} m^2 are then removed as un-surveyable slivers. Watershed
+intermediates are written to \code{rdir} so a partial re-run can reuse finished
+steps.
 }
 \seealso{
 \code{\link{band_subpatches}}

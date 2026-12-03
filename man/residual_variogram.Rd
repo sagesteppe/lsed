@@ -19,7 +19,7 @@ residual_variogram(
 
 \item{resid}{Name of the residual column (default \code{"resid"}).}
 
-\item{cutoff, width}{Passed to \code{\link[gstat]{variogram}}; defaults let gstat
+\item{cutoff, width}{Passed to \code{\link[gstat]{variogram}}. The defaults let gstat
 choose.}
 
 \item{model}{Variogram model form for the fit, e.g. \code{"Exp"}, \code{"Sph"}.}

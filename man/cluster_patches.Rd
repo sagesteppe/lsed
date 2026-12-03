@@ -9,16 +9,16 @@ cluster_patches(patches, eps_km = 5, crs = NULL)
 \arguments{
 \item{patches}{\pkg{sf} points or polygons.}
 
-\item{eps_km}{join distance in km: units within this of each other share a cluster
+\item{eps_km}{Join distance in km. Units within this of each other share a cluster
 (default \code{5}).}
 
-\item{crs}{planar CRS (metres) for the distance test; defaults to the units' CRS.}
+\item{crs}{Planar CRS (metres) for the distance test. Defaults to the units' CRS.}
 }
 \value{
-the unit centroids as \pkg{sf} points with a \code{cluster} id column.
+The unit centroids as \pkg{sf} points with a \code{cluster} id column.
 }
 \description{
-Groups unit centroids that lie within \code{eps_km} of one another (a
-within-distance graph, connected components), so OSM can be fetched only where
-units actually are rather than across the empty country between them.
+Groups unit centroids that lie within \code{eps_km} of one another (a within-distance
+graph, connected components). This way OSM can be fetched only where units actually
+are, rather than across the empty country between them.
 }

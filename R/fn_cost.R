@@ -1,28 +1,30 @@
 #' Dispersal and accessibility terms (Dg, Dr, A) by isotropic cost distance
 #'
-#' The \code{RankIndex} distance terms, all on one terra-native, isotropic engine
-#' (no \pkg{gdistance}/\pkg{raster}): a friction surface plus
-#' \code{\link[terra]{costDist}} from a set of sources, tiled so large domains stay
-#' in memory.
+#' The \code{RankIndex} distance terms all use one terra-native, isotropic engine, with
+#' no \pkg{gdistance} or \pkg{raster} dependency. The engine is a friction surface plus
+#' \code{\link[terra]{costDist}} from a set of sources. It is tiled so large domains
+#' stay in memory.
 #'
 #' \itemize{
-#'   \item \strong{Dg} - geographic distance from a known population:
-#'     \code{\link{geo_distance}} (straight-line \code{\link[terra]{distance}} to the
-#'     nearest source).
-#'   \item \strong{Dr} - resistance distance: \code{\link{build_resistance}} friction
-#'     -> \code{\link{cost_distance}} from occupied populations.
-#'   \item \strong{A} - accessibility: \code{\link{tobler_friction}} (walking cost) ->
-#'     \code{\link{cost_distance}} from the road/trail network.
+#'   \item \strong{Dg}, the geographic distance from a known population.
+#'     \code{\link{geo_distance}} returns the straight-line
+#'     \code{\link[terra]{distance}} to the nearest source.
+#'   \item \strong{Dr}, the resistance distance from occupied populations.
+#'     \code{\link{build_resistance}} makes the friction surface and
+#'     \code{\link{cost_distance}} accumulates cost over it.
+#'   \item \strong{A}, accessibility. \code{\link{tobler_friction}} gives a walking-cost
+#'     friction surface, and \code{\link{cost_distance}} accumulates it from the
+#'     road/trail network.
 #' }
 #'
-#' All three return a surface rescaled to \eqn{[0, 1]}; because the index rewards
-#' \emph{short} distance / \emph{easy} access, pass \code{invert = TRUE} for the
-#' \eqn{1 - \tilde d} form the index consumes.
+#' All three return a surface rescaled to \eqn{[0, 1]}. The index rewards \emph{short}
+#' distance and \emph{easy} access, so pass \code{invert = TRUE} to get the
+#' \eqn{1 - \tilde d} form it consumes.
 #'
 #' \code{build_resistance()} is lifted from \pkg{safeHavens}
-#' (\code{buildResistanceSurface}); the tiling (\code{\link{cluster_region_extents}},
-#' mosaic-by-min) is lifted from the \code{Ecoloradense} cost-distance script. Both
-#' are terra/sf only - the lift adds no dependency beyond \pkg{terra}, \pkg{sf}.
+#' (\code{buildResistanceSurface}). The tiling (\code{\link{cluster_region_extents}},
+#' mosaic-by-min) is lifted from the \code{Ecoloradense} cost-distance script. Both use
+#' only \pkg{terra} and \pkg{sf}, so the lift adds no further dependency.
 #'
 #' @name cost
 NULL
@@ -33,24 +35,25 @@ NULL
 
 #' Build an isotropic resistance (friction) surface
 #'
-#' Lifted from \pkg{safeHavens} \code{buildResistanceSurface()} (terra-only). Sums
-#' weighted, optional layers - water features, terrain ruggedness, habitat and any
-#' extras - into a per-cell cost of movement, clamped to a floor of 1 and stored as
-#' integer. Feed the result to \code{\link{cost_distance}} for \strong{Dr}.
+#' Lifted from \pkg{safeHavens} \code{buildResistanceSurface()} (terra-only). It sums
+#' weighted, optional layers into a per-cell cost of movement. The layers are water
+#' features, terrain ruggedness, habitat and any extras. The cost is clamped to a floor
+#' of 1 and stored as integer. Feed the result to \code{\link{cost_distance}} for
+#' \strong{Dr}.
 #'
 #' @param base_raster \code{SpatRaster} giving template geometry/resolution.
-#' @param resistance_surface optional precomputed resistance; if given, the builder
-#'   arguments are ignored (geometry must match \code{base_raster}).
-#' @param oceans,lakes,rivers binary (0/1) \code{SpatRaster}s of water features.
-#' @param tri continuous terrain-ruggedness \code{SpatRaster} (z-scored internally).
-#' @param habitat continuous \code{SpatRaster} whose \emph{high} values raise cost; for
-#'   a dispersal surface pass inverted suitability (e.g. \code{1 - suitability}) so
+#' @param resistance_surface Optional precomputed resistance. If given, the builder
+#'   arguments are ignored, and its geometry must match \code{base_raster}.
+#' @param oceans,lakes,rivers Binary (0/1) \code{SpatRaster}s of water features.
+#' @param tri Continuous terrain-ruggedness \code{SpatRaster} (z-scored internally).
+#' @param habitat Continuous \code{SpatRaster} whose \emph{high} values raise cost. For
+#'   a dispersal surface, pass inverted suitability (e.g. \code{1 - suitability}) so
 #'   movement through good habitat is cheap.
-#' @param w_ocean,w_lakes,w_rivers,w_tri,w_habitat weights applied to each layer.
-#' @param addtl_r extra \code{SpatRaster} stack; \code{addtl_w} their weights (same
-#'   length as \code{terra::nlyr(addtl_r)}).
-#' @param addtl_w see \code{addtl_r}.
-#' @return an integer \code{SpatRaster} of movement cost (minimum 1).
+#' @param w_ocean,w_lakes,w_rivers,w_tri,w_habitat Weights applied to each layer.
+#' @param addtl_r Extra \code{SpatRaster} stack. \code{addtl_w} holds their weights,
+#'   with the same length as \code{terra::nlyr(addtl_r)}.
+#' @param addtl_w See \code{addtl_r}.
+#' @return An integer \code{SpatRaster} of movement cost (minimum 1).
 #' @export
 build_resistance <- function(
   base_raster,
@@ -110,13 +113,14 @@ build_resistance <- function(
 
 #' Tobler walking-cost friction for accessibility (A)
 #'
-#' An isotropic friction from Tobler's hiking function: walking speed
-#' \eqn{W = 6\,e^{-3.5\,|S + 0.05|}} km/h on slope \eqn{S} (rise/run), so cost per
-#' unit distance is \eqn{1/W}. Symmetric (uses \eqn{|S|}) - appropriate for access,
-#' which is a round trip. Feed to \code{\link{cost_distance}} from roads/trails.
+#' An isotropic friction from Tobler's hiking function. Walking speed is
+#' \eqn{W = 6\,e^{-3.5\,|S + 0.05|}} km/h on slope \eqn{S} (rise/run), so cost per unit
+#' distance is \eqn{1/W}. The function is symmetric (it uses \eqn{|S|}), which suits
+#' access because a visit is a round trip. Feed it to \code{\link{cost_distance}} from
+#' roads/trails.
 #'
-#' @param dem elevation \code{SpatRaster} (projected, metres).
-#' @return a \code{SpatRaster} of relative travel cost (higher = slower going).
+#' @param dem Elevation \code{SpatRaster} (projected, metres).
+#' @return A \code{SpatRaster} of relative travel cost (higher = slower going).
 #' @export
 tobler_friction <- function(dem) {
   slope <- terra::terrain(dem, v = "slope", unit = "radians")
@@ -135,10 +139,11 @@ tobler_friction <- function(dem) {
 #'
 #' Straight-line distance to the nearest source, rescaled to \eqn{[0, 1]}.
 #'
-#' @param sources source features (\pkg{sf}/\code{SpatVector}; points, lines or polys).
+#' @param sources Source features (\pkg{sf} or \code{SpatVector}), as points, lines or
+#'   polygons.
 #' @param template \code{SpatRaster} giving the output grid.
-#' @param invert if \code{TRUE}, return \eqn{1 - \tilde d} (near = high), the index form.
-#' @return a single-layer \code{SpatRaster} on \eqn{[0, 1]}.
+#' @param invert If \code{TRUE}, return \eqn{1 - \tilde d} (near = high), the index form.
+#' @return A single-layer \code{SpatRaster} on \eqn{[0, 1]}.
 #' @export
 geo_distance <- function(sources, template, invert = FALSE) {
   d <- terra::distance(template, .as_vect(sources))
@@ -151,20 +156,20 @@ geo_distance <- function(sources, template, invert = FALSE) {
 #' (\code{\link[terra]{costDist}}), rescaled to \eqn{[0, 1]}. Sources are burned into
 #' the friction as zero-cost targets. With \code{tile = TRUE} the work is split into
 #' buffered regions around source clusters (\code{\link{cluster_region_extents}}) and
-#' mosaicked by minimum cost, keeping large domains in memory; the buffer and the
+#' mosaicked by minimum cost, keeping large domains in memory. The buffer and the
 #' min-mosaic absorb tile-edge effects.
 #'
-#' @param friction movement-cost \code{SpatRaster} (e.g. \code{\link{build_resistance}}
-#'   or \code{\link{tobler_friction}}); values must be positive.
-#' @param sources source features (\pkg{sf}/\code{SpatVector}): occupied populations
-#'   for \strong{Dr}, the road/trail network for \strong{A}.
-#' @param template output grid (defaults to \code{friction}).
-#' @param tile split into buffered regions around source clusters (default
+#' @param friction Movement-cost \code{SpatRaster} (e.g. \code{\link{build_resistance}}
+#'   or \code{\link{tobler_friction}}). Values must be positive.
+#' @param sources Source features (\pkg{sf} or \code{SpatVector}). Use occupied
+#'   populations for \strong{Dr} and the road/trail network for \strong{A}.
+#' @param template Output grid (defaults to \code{friction}).
+#' @param tile Split into buffered regions around source clusters (default
 #'   \code{FALSE}).
-#' @param k,buffer_m,max_cells,seed tiling controls, passed to
+#' @param k,buffer_m,max_cells,seed Tiling controls, passed to
 #'   \code{\link{cluster_region_extents}} (\code{res_m} is taken from \code{friction}).
-#' @param invert if \code{TRUE}, return \eqn{1 - \tilde d} (near/accessible = high).
-#' @return a single-layer \code{SpatRaster} on \eqn{[0, 1]}.
+#' @param invert If \code{TRUE}, return \eqn{1 - \tilde d} (near/accessible = high).
+#' @return A single-layer \code{SpatRaster} on \eqn{[0, 1]}.
 #' @export
 cost_distance <- function(
   friction,
@@ -242,18 +247,18 @@ cost_distance <- function(
 #' Cluster sources into buffered, cell-capped regions for tiled cost distance
 #'
 #' Lifted from the \code{Ecoloradense} cost-distance script. Builds \code{k} kmeans
-#' clusters of the source points, then recursively bisects any cluster whose
-#' bounding-box+buffer exceeds \code{max_cells}; returns one \code{SpatExtent} per
+#' clusters of the source points. It then recursively bisects any cluster whose
+#' bounding-box+buffer exceeds \code{max_cells}, and returns one \code{SpatExtent} per
 #' leaf. \code{seed} fixes the kmeans so splits are reproducible.
 #'
 #' @param pts \pkg{sf} points.
-#' @param k initial kmeans clusters.
-#' @param buffer_m buffer (metres) added around each cluster's bbox.
-#' @param max_cells cap on a leaf's cropped-extent cell count; \code{NULL} disables
-#'   recursion (exactly \code{k} clusters).
-#' @param res_m raster resolution (metres/cell); required when \code{max_cells} is set.
-#' @param seed kmeans seed; \code{NULL} leaves the RNG untouched.
-#' @return a list of \code{SpatExtent}.
+#' @param k Initial kmeans clusters.
+#' @param buffer_m Buffer (metres) added around each cluster's bbox.
+#' @param max_cells Cap on a leaf's cropped-extent cell count. \code{NULL} disables
+#'   recursion, giving exactly \code{k} clusters.
+#' @param res_m Raster resolution (metres/cell). Required when \code{max_cells} is set.
+#' @param seed Kmeans seed. \code{NULL} leaves the RNG untouched.
+#' @return A list of \code{SpatExtent}.
 #' @keywords internal
 #' @export
 cluster_region_extents <- function(

@@ -1,35 +1,37 @@
 #' Combine the RankIndex terms into a priority score
 #'
-#' Assembles \eqn{\text{Rank}(x) = D_g + D_r + S + A + C} from whichever terms you
-#' supply. Each term is a per-unit vector (units in the same order); the result is a
+#' Assembles the ranking \eqn{\text{Rank}(x) = \sum_k w_k T_k(x) / \sum_k w_k} from
+#' whichever terms you supply. The terms \eqn{T_k} can be \code{P}, \code{Dg},
+#' \code{Dr}, \code{S}, \code{A} and \code{C}, and the weights \eqn{w_k} default to 1.
+#' Each term is a per-unit vector, with units in the same order. The result is a
 #' data.frame of the rescaled components plus the combined \code{index} and its
 #' \code{rank}.
 #'
 #' \itemize{
-#'   \item \strong{Rescaled.} Every input is min-max rescaled to \eqn{[0,1]} so terms
-#'     on different native scales are comparable before combining. (The term functions
-#'     already emit \eqn{[0,1]} and are oriented high = higher priority; this only
-#'     guarantees it.) Set \code{rescale = FALSE} to trust the inputs as-is.
-#'   \item \strong{Weighted.} \code{weights} gives a per-term multiplier; unnamed terms
-#'     default to \code{1} (all equal). The index is the \strong{weighted mean} over
-#'     the terms present for a unit, so it stays in \eqn{[0,1]} and is comparable
-#'     however many terms are included.
-#'   \item \strong{Skippable.} Only the terms you pass are used - drop \code{S} (or any
+#'   \item \strong{Rescaled.} Every input is min-max rescaled to \eqn{[0,1]} so terms on
+#'     different native scales are comparable before combining. The term functions
+#'     already emit \eqn{[0,1]} and are oriented high = higher priority, and this step
+#'     only guarantees it. Set \code{rescale = FALSE} to trust the inputs as-is.
+#'   \item \strong{Weighted.} \code{weights} gives a per-term multiplier. Unnamed terms
+#'     default to \code{1} (all equal). The index is the \strong{weighted mean} over the
+#'     terms present for a unit, so it stays in \eqn{[0,1]} and is comparable however
+#'     many terms are included.
+#'   \item \strong{Skippable.} Only the terms you pass are used. Drop \code{S} (or any
 #'     other) simply by not supplying it.
-#'   \item \strong{NA-safe.} A unit missing one term is scored on its remaining terms
-#'     (the weighted mean renormalises per row); a unit missing \emph{every} term is
-#'     \code{NA}.
+#'   \item \strong{NA-safe.} A unit missing one term is scored on its remaining terms,
+#'     because the weighted mean renormalises per row. A unit missing \emph{every} term
+#'     is \code{NA}.
 #' }
 #'
-#' @param ... named per-unit term vectors, e.g. \code{Dg = dg, Dr = dr, S = s,
-#'   A = a, C = c}; all equal length. A single named list or data.frame may be passed
-#'   instead.
-#' @param weights optional named numeric of per-term multipliers; names must match the
-#'   supplied terms, partial is fine (unlisted terms get \code{1}).
-#' @param rescale min-max each term to \eqn{[0,1]} first (default \code{TRUE}).
-#' @return a data.frame with one column per (rescaled) term, an \code{index} column
-#'   (the weighted-mean priority on \eqn{[0,1]}) and an integer \code{rank}
-#'   (1 = highest priority); the weights used are on attribute \code{weights}.
+#' @param ... Named per-unit term vectors, e.g.
+#'   \code{P = p, Dg = dg, Dr = dr, S = s, A = a, C = c}, all of equal length. A single
+#'   named list or data.frame may be passed instead.
+#' @param weights Optional named numeric of per-term multipliers. Names must match the
+#'   supplied terms. Partial is fine, and unlisted terms get \code{1}.
+#' @param rescale Min-max each term to \eqn{[0,1]} first (default \code{TRUE}).
+#' @return A data.frame with one column per (rescaled) term, an \code{index} column (the
+#'   weighted-mean priority on \eqn{[0,1]}) and an integer \code{rank} (1 = highest
+#'   priority). The weights used are on attribute \code{weights}.
 #' @export
 rank_index <- function(..., weights = NULL, rescale = TRUE) {
   terms <- list(...)

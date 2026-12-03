@@ -25,54 +25,55 @@ osm_network_for(
 \arguments{
 \item{patches}{\pkg{sf} points/polygons to scope the pull to.}
 
-\item{origin}{the trip origin (field office): an \pkg{sf} point, or a numeric
+\item{origin}{The trip origin (field office), as an \pkg{sf} point or a numeric
 \code{c(lon, lat)} in EPSG:4326.}
 
-\item{crs}{planar CRS (metres) to work in; defaults to the units' CRS.}
+\item{crs}{Planar CRS (metres) to work in. Defaults to the units' CRS.}
 
-\item{eps_km}{cluster join distance (km, default \code{5};
-see \code{\link{cluster_patches}}).}
+\item{eps_km}{Cluster join distance (km, default \code{5}, see
+\code{\link{cluster_patches}}).}
 
-\item{buffer_m}{buffer (m) added around each cluster's bounding box (default
+\item{buffer_m}{Buffer (m) added around each cluster's bounding box (default
 \code{1500}).}
 
 \item{roads, trails}{OSM \code{highway} classes pulled densely \emph{within} cluster
 boxes (\code{trails} only there).}
 
-\item{connect_roads}{the (major) road classes for the \emph{connective} envelope
-layer that links the origin to the clusters - default the through-routes
+\item{connect_roads}{The (major) road classes for the \emph{connective} envelope
+layer that links the origin to the clusters. The default is the through-routes
 \code{motorway/trunk/primary/secondary/tertiary}. Residential/service/track are
-left out here: they are local bloat and already come from the cluster pulls.}
+left out here, because they are local bloat and already come from the cluster
+pulls.}
 
 \item{path}{GeoPackage for the merged network (\code{NULL} -> cwd).}
 
-\item{cache_dir}{folder for the per-pull checkpoints (\code{NULL} -> beside
-\code{path}); existing pulls are reused, so the whole fetch is resumable.}
+\item{cache_dir}{Folder for the per-pull checkpoints (\code{NULL} -> beside
+\code{path}). Existing pulls are reused, so the whole fetch is resumable.}
 
-\item{tiles_connect}{tiles for the connective roads pull (\code{NULL} -> ~1 per
+\item{tiles_connect}{Tiles for the connective roads pull (\code{NULL} -> ~1 per
 30 km of envelope width).}
 
-\item{local_tile_km}{target tile width (km) for each cluster's dense pull, so a big
+\item{local_tile_km}{Target tile width (km) for each cluster's dense pull, so a big
 habitat block is not one enormous Overpass query (default \code{20}).}
 
-\item{contract}{simplify the merged network to junction-to-junction edges before
-writing (default \code{TRUE}; \code{\link{contract_network}}) - the on-disk file is
-then the contracted version, ~30x fewer graph nodes.}
+\item{contract}{Simplify the merged network to junction-to-junction edges before
+writing (default \code{TRUE}, see \code{\link{contract_network}}). The on-disk file
+is then the contracted version, with ~30x fewer graph nodes.}
 
-\item{...}{passed to \code{\link{osm_access}} (e.g. \code{endpoint}, \code{contact},
+\item{...}{Passed to \code{\link{osm_access}} (e.g. \code{endpoint}, \code{contact},
 \code{pause}).}
 }
 \value{
-a list: \code{network} (merged \pkg{sf} lines, deduped), \code{origin}
+A list with \code{network} (merged \pkg{sf} lines, deduped), \code{origin}
   (\pkg{sf} point in \code{crs}) and \code{clusters} (centroids with \code{cluster}
-  ids); attribute \code{path} is where the network was written. Feed
-  \code{network} + \code{origin} to \code{\link{accessibility}}.
+  ids). The attribute \code{path} is where the network was written. Feed
+  \code{network} and \code{origin} to \code{\link{accessibility}}.
 }
 \description{
 Pulls dense roads+trails only within boxes around each unit cluster
-(\code{\link{cluster_patches}}), plus a \strong{roads-only} connective layer over
+(\code{\link{cluster_patches}}). It adds a \strong{roads-only} connective layer over
 the envelope of the origin and all clusters. The field office then drives in on one
 connected network to every cluster, without fetching the empty country between them
-(the hard part of a scattered domain). Reuses \code{\link{osm_access}} for every
+(the hard part of a scattered domain). It reuses \code{\link{osm_access}} for every
 sub-pull, so caching, throttling and back-off all apply.
 }

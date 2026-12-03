@@ -14,32 +14,32 @@ survey_weights(
 )
 }
 \arguments{
-\item{coords}{two-column matrix/data.frame of record coordinates (x, y) in the
+\item{coords}{Two-column matrix/data.frame of record coordinates (x, y) in the
 domain's planar CRS (metres).}
 
-\item{species}{vector of species labels, one per record (length \code{nrow(coords)}).}
+\item{species}{Vector of species labels, one per record (length \code{nrow(coords)}).}
 
-\item{domain}{the study domain as an \pkg{sf} polygon or a \pkg{terra}
-\code{SpatVector}/\code{SpatExtent}; \code{NULL} skips the correction
+\item{domain}{The study domain as an \pkg{sf} polygon or a \pkg{terra}
+\code{SpatVector}/\code{SpatExtent}. \code{NULL} skips the correction
 (\eqn{\varphi_j \equiv 1}).}
 
-\item{min_records}{minimum records a species needs to be included (default
-\code{5}). Taxa below the floor are dropped entirely - too few collections to
-carry a reliable range box or effort signal - not merely down-weighted.}
+\item{min_records}{Minimum records a species needs to be included (default \code{5}).
+Taxa below the floor are dropped entirely, not merely down-weighted. They have too
+few collections to carry a reliable range box or effort signal.}
 
-\item{p}{inner mass kept by the robust bounding box, as a central probability
-(default \code{0.95}); the box spans the \code{(1-p)/2} and \code{1-(1-p)/2}
-quantiles of x and y, trimming outlier records.}
+\item{p}{Inner mass kept by the robust bounding box, as a central probability
+(default \code{0.95}). The box spans the \code{(1-p)/2} and \code{1-(1-p)/2}
+quantiles of x and y, which trims outlier records.}
 
-\item{damp}{power applied to the raw weight \eqn{\varphi_j/n_j} (default \code{1};
-\code{0.5} softens the down-weighting of common taxa, \code{0} makes every
-species equal).}
+\item{damp}{Power applied to the raw weight \eqn{\varphi_j/n_j} (default \code{1}). A
+value of \code{0.5} softens the down-weighting of common taxa, and \code{0} makes
+every species equal.}
 }
 \value{
-a \code{data.frame} with one row per species: \code{species}, \code{n}
-  (records), \code{phi} (\eqn{\varphi_j}), \code{freq} (\eqn{f_j = n_j/\varphi_j})
-  and \code{w} (the weight), for species clearing \code{min_records}. Row order
-  follows \code{sort(unique(species))}.
+A \code{data.frame} with one row per species, for species clearing
+  \code{min_records}. Its columns are \code{species}, \code{n} (records), \code{phi}
+  (\eqn{\varphi_j}), \code{freq} (\eqn{f_j = n_j/\varphi_j}) and \code{w} (the
+  weight). Row order follows \code{sort(unique(species))}.
 }
 \description{
 Inverse-frequency species weights, corrected for domain clipping

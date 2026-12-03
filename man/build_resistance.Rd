@@ -24,30 +24,31 @@ build_resistance(
 \arguments{
 \item{base_raster}{\code{SpatRaster} giving template geometry/resolution.}
 
-\item{resistance_surface}{optional precomputed resistance; if given, the builder
-arguments are ignored (geometry must match \code{base_raster}).}
+\item{resistance_surface}{Optional precomputed resistance. If given, the builder
+arguments are ignored, and its geometry must match \code{base_raster}.}
 
-\item{oceans, lakes, rivers}{binary (0/1) \code{SpatRaster}s of water features.}
+\item{oceans, lakes, rivers}{Binary (0/1) \code{SpatRaster}s of water features.}
 
-\item{tri}{continuous terrain-ruggedness \code{SpatRaster} (z-scored internally).}
+\item{tri}{Continuous terrain-ruggedness \code{SpatRaster} (z-scored internally).}
 
-\item{habitat}{continuous \code{SpatRaster} whose \emph{high} values raise cost; for
-a dispersal surface pass inverted suitability (e.g. \code{1 - suitability}) so
+\item{habitat}{Continuous \code{SpatRaster} whose \emph{high} values raise cost. For
+a dispersal surface, pass inverted suitability (e.g. \code{1 - suitability}) so
 movement through good habitat is cheap.}
 
-\item{w_ocean, w_lakes, w_rivers, w_tri, w_habitat}{weights applied to each layer.}
+\item{w_ocean, w_lakes, w_rivers, w_tri, w_habitat}{Weights applied to each layer.}
 
-\item{addtl_r}{extra \code{SpatRaster} stack; \code{addtl_w} their weights (same
-length as \code{terra::nlyr(addtl_r)}).}
+\item{addtl_r}{Extra \code{SpatRaster} stack. \code{addtl_w} holds their weights,
+with the same length as \code{terra::nlyr(addtl_r)}.}
 
-\item{addtl_w}{see \code{addtl_r}.}
+\item{addtl_w}{See \code{addtl_r}.}
 }
 \value{
-an integer \code{SpatRaster} of movement cost (minimum 1).
+An integer \code{SpatRaster} of movement cost (minimum 1).
 }
 \description{
-Lifted from \pkg{safeHavens} \code{buildResistanceSurface()} (terra-only). Sums
-weighted, optional layers - water features, terrain ruggedness, habitat and any
-extras - into a per-cell cost of movement, clamped to a floor of 1 and stored as
-integer. Feed the result to \code{\link{cost_distance}} for \strong{Dr}.
+Lifted from \pkg{safeHavens} \code{buildResistanceSurface()} (terra-only). It sums
+weighted, optional layers into a per-cell cost of movement. The layers are water
+features, terrain ruggedness, habitat and any extras. The cost is clamped to a floor
+of 1 and stored as integer. Feed the result to \code{\link{cost_distance}} for
+\strong{Dr}.
 }

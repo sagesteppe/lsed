@@ -1,55 +1,55 @@
 #' Score units from the downloaded inputs (calculate module)
 #'
-#' The calculation half of the unit ranking: given the data acquired by
+#' The calculation half of the unit ranking. Given the data acquired by
 #' \code{\link{rank_download}} plus the on-disk surfaces, it computes every
 #' \code{RankIndex} term, samples the raster terms at the unit centroids, and combines
-#' them with \code{\link{rank_index}}. No network calls - it reads the files the
+#' them with \code{\link{rank_index}}. It makes no network calls. It reads the files the
 #' download module wrote, so it is fast to re-run while tuning weights.
 #'
 #' Terms are computed only when their inputs are supplied, so the ranking degrades
-#' gracefully: omit \code{records} to drop \strong{S}, omit \code{network}/\code{origin}
-#' to drop \strong{A}/\strong{C}. \strong{Dg}/\strong{Dr} need only \code{occ} and
-#' \code{suitability}.
+#' gracefully. Omit \code{records} to drop \strong{S}. Omit \code{network} and
+#' \code{origin} to drop \strong{A} and \strong{C}. \strong{Dg} and \strong{Dr} need
+#' only \code{occ} and \code{suitability}.
 #'
-#' @param patches \pkg{sf} units to score (polygons or points); must carry
+#' @param patches \pkg{sf} units to score (polygons or points). They must carry
 #'   \code{area_col} for \strong{C}.
-#' @param occ known-population points (\pkg{sf}/\code{SpatVector}) - the sources for
-#'   \strong{Dg} and \strong{Dr}.
-#' @param suitability habitat-suitability \code{SpatRaster} (or path): the template for
-#'   the raster terms and, inverted, the dispersal resistance.
+#' @param occ Known-population points (\pkg{sf} or \code{SpatVector}). They are the
+#'   sources for \strong{Dg} and \strong{Dr}.
+#' @param suitability Habitat-suitability \code{SpatRaster} (or path). It is the
+#'   template for the raster terms and, inverted, the dispersal resistance.
 #' @param records GBIF \pkg{sf} with \code{speciesKey} (and \code{basisOfRecord}) for
-#'   \strong{S}; \code{NULL} skips it.
-#' @param network,origin OSM road/trail \pkg{sf} and the trip origin for \strong{A}/
-#'   \strong{C}; \code{NULL} skips them.
-#' @param dem optional elevation \code{SpatRaster} for the accessibility off-trail hop.
-#' @param resistance optional precomputed friction \code{SpatRaster} for \strong{Dr};
+#'   \strong{S}. \code{NULL} skips it.
+#' @param network,origin OSM road/trail \pkg{sf} and the trip origin for \strong{A} and
+#'   \strong{C}. \code{NULL} skips them.
+#' @param dem Optional elevation \code{SpatRaster} for the accessibility off-trail hop.
+#' @param resistance Optional precomputed friction \code{SpatRaster} for \strong{Dr}.
 #'   \code{NULL} builds one from inverted suitability (\code{\link{build_resistance}}).
-#' @param agg integer factor to coarsen \code{suitability} by before the raster terms
-#'   (default \code{10}); the ranking is sampled at centroids, so fine resolution is
+#' @param agg Integer factor to coarsen \code{suitability} by before the raster terms
+#'   (default \code{10}). The ranking is sampled at centroids, so fine resolution is
 #'   wasted here.
-#' @param area_col unit-area column (acres) used by \strong{C} (default \code{"acres"}).
-#' @param prob_col unit column holding the model suitability to enter as a term
-#'   \code{P} (default \code{"prob_mean"}); a more-suitable unit is likelier real
-#'   habitat. \code{NULL} omits it.
-#' @param sigma,target_area,k,w_habitat,speeds term parameters passed through to
+#' @param area_col Unit-area column (acres) used by \strong{C} (default \code{"acres"}).
+#' @param prob_col Unit column holding the model suitability to enter as a term \code{P}
+#'   (default \code{"prob_mean"}). A more-suitable unit is likelier real habitat.
+#'   \code{NULL} omits it.
+#' @param sigma,target_area,k,w_habitat,speeds Term parameters passed through to
 #'   \code{\link{survey_surface}} / \code{\link{complementarity}} /
 #'   \code{\link{accessibility}} / \code{\link{build_resistance}}.
-#' @param cores fork workers for \strong{C}'s per-unit distance loop (default
-#'   \code{1}); passed to \code{\link{complementarity}}.
-#' @param cap_q upper quantile at which \strong{C}'s raw assembly cost is clamped before
-#'   the global rescale (default \code{0.95}; passed to \code{\link{complementarity}}).
-#'   \code{NULL} disables the cap. See \code{\link{complementarity}} for why the tail is
-#'   clamped.
-#' @param cluster_eps_km if set, compute \strong{A}/\strong{C} per spatial cluster
-#'   (bbox) rather than on one domain-wide graph: units within this distance (km)
-#'   share a cluster (\code{\link{cluster_patches}}), and each cluster is routed on its
-#'   own small graph - all roads (for the drive-in) plus only that cluster's trails.
-#'   \code{NULL} (default) uses a single graph. The per-cluster split is a big win when
-#'   units are scattered; raw travel times are rescaled once, globally, so clusters
-#'   stay comparable. Cross-cluster co-visitation is negligible at this separation.
-#' @param cluster_buffer_m buffer (m) around each cluster's bbox when selecting its
+#' @param cores Fork workers for \strong{C}'s per-unit distance loop (default \code{1}).
+#'   Passed to \code{\link{complementarity}}.
+#' @param cap_q Upper quantile at which \strong{C}'s raw assembly cost is clamped before
+#'   the global rescale (default \code{0.95}). It is passed to
+#'   \code{\link{complementarity}}. \code{NULL} disables the cap. See
+#'   \code{\link{complementarity}} for why the tail is clamped.
+#' @param cluster_eps_km If set, compute \strong{A} and \strong{C} per spatial cluster
+#'   (bbox) rather than on one domain-wide graph. Units within this distance (km) share
+#'   a cluster (\code{\link{cluster_patches}}). Each cluster is routed on its own small
+#'   graph, with all roads (for the drive-in) plus only that cluster's trails.
+#'   \code{NULL} (default) uses a single graph. The per-cluster split reduces runtime when
+#'   units are scattered. Raw travel times are rescaled once, globally, so clusters stay
+#'   comparable. Cross-cluster co-visitation is negligible at this separation.
+#' @param cluster_buffer_m Buffer (m) around each cluster's bbox when selecting its
 #'   local trails (default \code{1500}).
-#' @param weights per-term multipliers for \code{\link{rank_index}} (default equal).
+#' @param weights Per-term multipliers for \code{\link{rank_index}} (default equal).
 #' @return \code{patches} with the rescaled term columns, \code{index} and \code{rank}
 #'   appended (an \pkg{sf}).
 #' @seealso \code{\link{rank_download}}, \code{\link{rank_index}}
@@ -93,10 +93,10 @@ rank_calculate <- function(
 
   terms <- list()
 
-  # Dg - geographic distance to nearest known population.
+  # Dg: geographic distance to nearest known population.
   terms$Dg <- samp(geo_distance(occ, tmpl, invert = TRUE))
 
-  # Dr - resistance distance over inverted-suitability friction.
+  # Dr: resistance distance over inverted-suitability friction.
   fric <- if (is.null(resistance)) {
     build_resistance(tmpl, habitat = (1 - tmpl), w_habitat = w_habitat)
   } else {
@@ -111,7 +111,7 @@ rank_calculate <- function(
   }
   terms$Dr <- samp(cost_distance(fric, occ, template = tmpl, invert = TRUE))
 
-  # S - survey intensity (if records supplied). Evaluate the gridless field directly
+  # S: survey intensity (if records supplied). Evaluate the gridless field directly
   # at the centroids (no full-raster render); negative intensity so rank_index's
   # rescale makes well-surveyed low and unsurveyed high.
   if (!is.null(records)) {
@@ -132,7 +132,7 @@ rank_calculate <- function(
     terms$S <- -eval_survey(fld, terra::crds(cen))
   }
 
-  # A, C - accessibility and complementarity over the network (if supplied).
+  # A, C: accessibility and complementarity over the network (if supplied).
   # Processed per spatial cluster (bbox) when cluster_eps_km is set: each cluster gets
   # its own small graph (all roads for the drive-in + only that bbox's trails), so the
   # work scales with cluster size, not the whole domain. Raw hours are collected and
@@ -186,7 +186,7 @@ rank_calculate <- function(
     terms$C <- -asm_hr
   }
 
-  # P - model suitability of the patch itself (likelier real habitat).
+  # P: model suitability of the patch itself (likelier real habitat).
   if (!is.null(prob_col) && prob_col %in% names(patches)) {
     terms$P <- patches[[prob_col]]
   }

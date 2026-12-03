@@ -18,9 +18,9 @@ A data.frame with columns \code{id, prob_min, prob_max, prob_mean, n},
 \description{
 Grouped reduction over the per-cell probability values, returning the minimum,
 maximum, \strong{mean}, and cell count per group in one pass. The mean is the plain
-unweighted cell mean -- identical to \code{terra::zonal(pr, id, "mean")} (terra's
-zonal mean is unweighted, and the grid is equal-area, so this is also the
-area-weighted mean) -- but it is computed here directly from the values we already
-hold alongside min and max, with no extra raster pass.
+unweighted cell mean. It is identical to \code{terra::zonal(pr, id, "mean")}, because
+terra's zonal mean is unweighted and the grid is equal-area, so it is also the
+area-weighted mean. It is computed here directly from the values we already hold
+alongside min and max, with no extra raster pass.
 }
 \keyword{internal}

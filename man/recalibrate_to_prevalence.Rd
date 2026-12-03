@@ -17,8 +17,8 @@ recalibrate_to_prevalence(prob, p_obs, pi)
 Numeric vector of recalibrated probabilities.
 }
 \description{
-Shift predictions on the logit scale from their observed prevalence
-\code{p_obs} to a target prevalence \code{pi}, leaving relative ordering intact:
+Shift predictions on the logit scale from their observed prevalence \code{p_obs} to a
+target prevalence \code{pi}, leaving relative ordering intact. The shift is
 \code{plogis(logit(prob) - logit(p_obs) + logit(pi))}. Inputs are clamped with
 \code{\link{clamp}} to keep the logits finite.
 }

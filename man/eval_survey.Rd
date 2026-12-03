@@ -7,24 +7,25 @@
 eval_survey(field, xy, species = NULL, chunk = 2048L)
 }
 \arguments{
-\item{field}{a \code{survey_field}.}
+\item{field}{A \code{survey_field}.}
 
-\item{xy}{two-column matrix/data.frame of query coordinates (same CRS as the
+\item{xy}{Two-column matrix/data.frame of query coordinates (same CRS as the
 records).}
 
-\item{species}{optional subset of species labels; restricts the sum to those
+\item{species}{Optional subset of species labels. Restricts the sum to those
 taxa (recovers a single additive layer, or any partial sum).}
 
-\item{chunk}{unused; kept for back-compatibility.}
+\item{chunk}{Unused, kept for backward compatibility.}
 }
 \value{
-numeric vector of \eqn{S} values, length \code{nrow(xy)}.
+Numeric vector of \eqn{S} values, length \code{nrow(xy)}.
 }
 \description{
-Computes \eqn{S(x)} at any set of query points - the whole point of keeping the
-model gridless. Records are indexed into a \code{trunc}\eqn{\sigma} bucket grid, and
-each query is summed only against records in its own and the eight neighbouring
-buckets, so cost is local (\eqn{\propto} records within support) regardless of how
-widely the queries are scattered - not the query count times the record count.
+Computes \eqn{S(x)} at any set of query points, which is the whole point of keeping
+the model gridless. Records are indexed into a \code{trunc}\eqn{\sigma} bucket grid.
+Each query is summed only against records in its own and the eight neighbouring
+buckets. Cost is therefore local (\eqn{\propto} records within support) regardless of
+how widely the queries are scattered. It is not the query count times the record
+count.
 }
 \keyword{internal}

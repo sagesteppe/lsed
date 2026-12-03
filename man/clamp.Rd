@@ -9,7 +9,7 @@ clamp(p, eps = 1e-06)
 \arguments{
 \item{p}{Numeric vector of probabilities.}
 
-\item{eps}{Small margin; values are clamped to \code{[eps, 1 - eps]}.}
+\item{eps}{Small margin. Values are clamped to \code{[eps, 1 - eps]}.}
 }
 \value{
 Numeric vector the same length as \code{p}.

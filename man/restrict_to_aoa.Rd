@@ -21,32 +21,32 @@ where \code{di <= aoa_thresh}) or an \code{sf}/\code{SpatVector} polygon.
 \code{newdata} masked (raster) or filtered (points) to the AOA.
 }
 \description{
-A small pipeline for the question a pooled decision curve cannot answer: are a
-model's errors spatially structured, and if so can that structure be turned into
-a bias-correction surface? Call \code{point_residuals()} to attach the signed
-difference \eqn{y - \hat p} between observed occurrence and predicted suitability,
-then \code{reduce_spatial_bias()} to run the rest end to end: fit a variogram to
-the residuals, krige them (optionally with a bootstrap ensemble) onto a prediction
-grid, and add that correction back onto the prediction raster. Depends on sf,
-gstat, terra.
+This is a small pipeline for a question a pooled decision curve cannot answer. Are a
+model's errors spatially structured, and if so, can that structure be turned into a
+bias-correction surface? Call \code{point_residuals()} to attach the signed
+difference \eqn{y - \hat p} between observed occurrence and predicted suitability.
+Then call \code{reduce_spatial_bias()} to run the rest end to end. It fits a
+variogram to the residuals and kriges them onto a prediction grid, optionally with a
+bootstrap ensemble. It then adds that correction back onto the prediction raster. The
+pipeline depends on sf, gstat and terra.
 }
 \details{
-The individual stages - \code{residual_variogram()}, \code{residual_krige()},
-\code{bootstrap_correction()} and \code{apply_residual_correction()} - are
-internal and driven by \code{reduce_spatial_bias()}.
+The individual stages are internal and driven by \code{reduce_spatial_bias()}. They
+are \code{residual_variogram()}, \code{residual_krige()},
+\code{bootstrap_correction()} and \code{apply_residual_correction()}.
 
-Sign convention throughout: a POSITIVE residual is a site the model UNDER-rates
-(observed exceeds predicted); a negative residual is one it over-rates.
+The sign convention is the same throughout. A POSITIVE residual is a site the model
+UNDER-rates, where observed exceeds predicted. A negative residual is one it
+over-rates.
 
-The correction surface is only trustworthy where the model interpolates, so the
-kriging stages take an \code{aoa} (a dissimilarity-index surface, in-AOA where
-\code{di <= aoa_thresh}, or a polygon) and predict inside it only; outside the
+The correction surface is only trustworthy where the model interpolates. The kriging
+stages therefore take an \code{aoa}, either a dissimilarity-index surface (in-AOA
+where \code{di <= aoa_thresh}) or a polygon, and predict inside it only. Outside the
 AOA no correction is produced.
 Restrict prediction locations to the area of applicability
 
-The AOA follows the package convention (see \code{aoa_fraction}): a raster
-\code{aoa} is a CAST dissimilarity-index (DI) surface, in-AOA where
-\code{di <= aoa_thresh}. A polygon \code{aoa} is taken as the in-AOA region
-directly.
+The AOA follows the package convention (see \code{aoa_fraction}). A raster \code{aoa}
+is a CAST dissimilarity-index (DI) surface, in-AOA where \code{di <= aoa_thresh}. A
+polygon \code{aoa} is taken as the in-AOA region directly.
 }
 \keyword{internal}

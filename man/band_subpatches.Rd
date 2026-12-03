@@ -52,12 +52,12 @@ split is reproducible and \strong{independent of patch order / core count}.}
 Integer vector (same length as \code{cells}) of subpatch unit ids.
 }
 \description{
-For each patch larger than \code{trig_ac} acres: cut cells into fixed suitability
-\emph{bands} on the raw surface, find same-band connected pieces, snap
-sub-threshold pieces into their highest-band contiguous neighbour
-(\code{\link{snap_pieces}}), then geometrically cap any surviving unit above
-\code{cap_cells} (\code{\link{kcap}}). Patches at or below \code{trig_ac} pass
-through as a single unit. Units are numbered sequentially across all patches.
+Each patch larger than \code{trig_ac} acres is processed in four steps. Its cells are
+cut into fixed suitability \emph{bands} on the raw surface. Same-band connected
+pieces are found. Sub-threshold pieces are snapped into their highest-band contiguous
+neighbour (\code{\link{snap_pieces}}). Any surviving unit above \code{cap_cells} is
+then geometrically capped (\code{\link{kcap}}). Patches at or below \code{trig_ac}
+pass through as a single unit. Units are numbered sequentially across all patches.
 }
 \seealso{
 \code{\link{delineate_patches}}, \code{\link{snap_pieces}}, \code{\link{kcap}}

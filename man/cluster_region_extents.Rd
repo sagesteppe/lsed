@@ -16,24 +16,24 @@ cluster_region_extents(
 \arguments{
 \item{pts}{\pkg{sf} points.}
 
-\item{k}{initial kmeans clusters.}
+\item{k}{Initial kmeans clusters.}
 
-\item{buffer_m}{buffer (metres) added around each cluster's bbox.}
+\item{buffer_m}{Buffer (metres) added around each cluster's bbox.}
 
-\item{max_cells}{cap on a leaf's cropped-extent cell count; \code{NULL} disables
-recursion (exactly \code{k} clusters).}
+\item{max_cells}{Cap on a leaf's cropped-extent cell count. \code{NULL} disables
+recursion, giving exactly \code{k} clusters.}
 
-\item{res_m}{raster resolution (metres/cell); required when \code{max_cells} is set.}
+\item{res_m}{Raster resolution (metres/cell). Required when \code{max_cells} is set.}
 
-\item{seed}{kmeans seed; \code{NULL} leaves the RNG untouched.}
+\item{seed}{Kmeans seed. \code{NULL} leaves the RNG untouched.}
 }
 \value{
-a list of \code{SpatExtent}.
+A list of \code{SpatExtent}.
 }
 \description{
 Lifted from the \code{Ecoloradense} cost-distance script. Builds \code{k} kmeans
-clusters of the source points, then recursively bisects any cluster whose
-bounding-box+buffer exceeds \code{max_cells}; returns one \code{SpatExtent} per
+clusters of the source points. It then recursively bisects any cluster whose
+bounding-box+buffer exceeds \code{max_cells}, and returns one \code{SpatExtent} per
 leaf. \code{seed} fixes the kmeans so splits are reproducible.
 }
 \keyword{internal}

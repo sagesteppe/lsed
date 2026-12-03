@@ -21,48 +21,49 @@ accessibility(
 )
 }
 \arguments{
-\item{lines}{road/trail \pkg{sf} lines (see \code{\link{build_network}}).}
+\item{lines}{Road/trail \pkg{sf} lines (see \code{\link{build_network}}).}
 
-\item{patches}{\pkg{sf} points or polygons; polygons are reduced to centroids.}
+\item{patches}{\pkg{sf} points or polygons. Polygons are reduced to centroids.}
 
-\item{dem}{optional elevation \code{SpatRaster} (same CRS) for the Tobler hop slope;
-without it the hop uses \code{offtrail_speed} on the flat.}
+\item{dem}{Optional elevation \code{SpatRaster} (same CRS) for the Tobler hop slope.
+Without it the hop uses \code{offtrail_speed} on the flat.}
 
-\item{origins}{trip start as \pkg{sf} point(s) - typically the \strong{field
-office}, snapped free to the nearest road, after which road driving accrues time
+\item{origins}{Trip start as \pkg{sf} point(s), typically the \strong{field office}.
+It is snapped free to the nearest road, after which road driving accrues time
 (often the dominant cost). \code{NULL} (default) treats every road node as a
-zero-cost origin ("distance from the road network", ignoring the drive).}
+zero-cost origin, which gives the "distance from the road network" and ignores the
+drive.}
 
-\item{k}{nearest origin-reachable nodes each unit may enter through (default
-\code{3}); the route uses whichever minimises drive/walk + hop.}
+\item{k}{Nearest origin-reachable nodes each unit may enter through (default
+\code{3}). The route uses whichever minimises drive/walk + hop.}
 
-\item{road_speed, trail_speed, snap, connect, speeds}{passed to
-\code{\link{build_network}} (\code{speeds} is the per-\code{highway} km/h lookup,
-default \code{\link{osm_speeds}}; \code{connect} bridges trailhead gaps).}
+\item{road_speed, trail_speed, snap, connect, speeds}{Passed to
+\code{\link{build_network}}. \code{speeds} is the per-\code{highway} km/h lookup
+(default \code{\link{osm_speeds}}), and \code{connect} bridges trailhead gaps.}
 
-\item{offtrail_speed}{unpenalised flat-ground off-trail speed in km/h when
+\item{offtrail_speed}{Unpenalised flat-ground off-trail speed in km/h when
 \code{dem} is absent (default \code{5}, ~Tobler on the level).}
 
-\item{offtrail_penalty}{multiplier on the off-trail hop speed (default \code{0.5}):
-cross-country through brush/talus is slower than the slope-only Tobler ideal, so
-this keeps trails faster than bushwhacking. \code{1} removes the penalty.}
+\item{offtrail_penalty}{Multiplier on the off-trail hop speed (default \code{0.5}).
+Cross-country travel through brush/talus is slower than the slope-only Tobler
+ideal, so this keeps trails faster than bushwhacking. \code{1} removes the penalty.}
 
-\item{invert}{if \code{TRUE} (default), the returned \code{A} is
-\eqn{1 - \tilde t} (accessible = high), the index form; raw hours are kept in
-\code{access_hr}.}
+\item{invert}{If \code{TRUE} (default), the returned \code{A} is \eqn{1 - \tilde t}
+(accessible = high), the index form. Raw hours are kept in \code{access_hr}.}
 }
 \value{
-a list: \code{patches} (input units + \code{access_hr} and \code{A}),
-  \code{net} (the augmented \code{build_network} list), and \code{patch_nodes} (the
-  unit vertex names) for reuse by \code{\link{complementarity}}.
+A list. \code{patches} holds the input units plus \code{access_hr} and
+  \code{A}. \code{net} is the augmented \code{build_network} list. \code{patch_nodes}
+  holds the unit vertex names, for reuse by \code{\link{complementarity}}.
 }
 \description{
 Finds the travel time from the \strong{origin} (field office / trailhead) to each
-unit: drive the roads, walk the trails, then an off-trail Tobler hop to the
-centroid. Each unit is joined to its \code{k} nearest \strong{origin-reachable}
-nodes and takes the cheapest total route, so a unit beside an isolated trail
-fragment bushwhacks to the usable network (a finite cost) instead of coming back
-\code{NA}, and can enter via a connected trail it passes rather than a dead-end
-stub. Returns the units with a rescaled score \emph{and} the augmented graph (with
-units as nodes), so \code{\link{complementarity}} runs on the same structure.
+unit. The route drives the roads, walks the trails, then makes an off-trail Tobler
+hop to the centroid. Each unit is joined to its \code{k} nearest
+\strong{origin-reachable} nodes and takes the cheapest total route. A unit beside an
+isolated trail fragment therefore bushwhacks to the usable network, at a finite cost,
+instead of coming back \code{NA}. It can also enter via a connected trail it passes
+rather than a dead-end stub. The function returns the units with a rescaled score
+\emph{and} the augmented graph (with units as nodes), so
+\code{\link{complementarity}} runs on the same structure.
 }

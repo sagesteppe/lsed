@@ -10,20 +10,21 @@ merge_offmask(seg, mask)
 \item{seg}{A \code{SpatRaster} of raw watershed segment labels (0/negative =
 background).}
 
-\item{mask}{A logical \code{SpatRaster}: \code{TRUE} on suitable cells.}
+\item{mask}{A logical \code{SpatRaster}, \code{TRUE} on suitable cells.}
 }
 \value{
 A \code{SpatRaster} of integer patch ids (\code{NA} off-mask), before the
   sliver filter.
 }
 \description{
-Post-watershed assembly: take the raw watershed segmentation \code{seg} and the
-suitability \code{mask}, drop the watershed's zero/negative background, and give an
-identity to suitable cells the watershed left unlabelled (those that drained
-off-mask, i.e. small patches with no interior pit) via a rook's-case (4-connected)
-component pass. Those fallback component ids are shifted above the maximum watershed
-label so the two id spaces never collide, then layered under the watershed labels
-with \code{terra::cover} and clipped back to the mask.
+This is the post-watershed assembly. It takes the raw watershed segmentation
+\code{seg} and the suitability \code{mask}, and drops the watershed's zero/negative
+background. It gives an identity to suitable cells the watershed left unlabelled
+(those that drained off-mask, i.e. small patches with no interior pit) via a
+rook's-case (4-connected) component pass. Those fallback component ids are shifted
+above the maximum watershed label so the two id spaces never collide. They are then
+layered under the watershed labels with \code{terra::cover} and clipped back to the
+mask.
 }
 \seealso{
 \code{\link{delineate_patches}}, \code{\link{drop_slivers}}

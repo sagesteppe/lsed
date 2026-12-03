@@ -17,9 +17,9 @@ cache_rast(tif, sigp, sig, fun)
 The \code{SpatRaster}.
 }
 \description{
-Internal memoiser: returns \code{terra::rast(tif)} when \code{tif}/\code{sigp} exist
-and \code{sigp} holds \code{sig}; otherwise runs \code{fun()}, writes the result and
-the signature (when \code{tif} is non-\code{NULL}), and returns it. A \code{NULL}
-\code{tif} disables caching (always computes).
+Internal memoiser. It returns \code{terra::rast(tif)} when \code{tif}/\code{sigp}
+exist and \code{sigp} holds \code{sig}. Otherwise it runs \code{fun()}, writes the
+result and the signature (when \code{tif} is non-\code{NULL}), and returns it. A
+\code{NULL} \code{tif} disables caching (always computes).
 }
 \keyword{internal}

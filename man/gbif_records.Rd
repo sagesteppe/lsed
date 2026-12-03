@@ -21,7 +21,7 @@ gbif_records(
 )
 }
 \arguments{
-\item{bbox}{the area: an \pkg{sf}/\pkg{terra} object (extent used), or numeric
+\item{bbox}{The area, as an \pkg{sf}/\pkg{terra} object (extent used) or numeric
 \code{c(xmin, ymin, xmax, ymax)} in lon/lat.}
 
 \item{taxon_key}{GBIF backbone key to restrict to (default \code{7707728},
@@ -30,43 +30,43 @@ Tracheophyta / vascular plants).}
 \item{basis}{\code{basisOfRecord} values to keep (default preserved specimens +
 human observations).}
 
-\item{year_from}{earliest year to keep (default \code{1990}); \code{NA} disables.}
+\item{year_from}{Earliest year to keep (default \code{1990}). \code{NA} disables.}
 
-\item{coord_uncertainty_max}{max coordinate uncertainty in metres (default
-\code{NA} = off, since the field is rarely populated); a number also drops records
+\item{coord_uncertainty_max}{Max coordinate uncertainty in metres (default \code{NA},
+which is off, since the field is rarely populated). A number also drops records
 lacking the field.}
 
-\item{crs}{output CRS (default lon/lat).}
+\item{crs}{Output CRS (default lon/lat).}
 
-\item{count_only}{if \code{TRUE}, return just the filtered record count - a cheap
-request, no account, no download.}
+\item{count_only}{If \code{TRUE}, return just the filtered record count. This is a
+cheap request with no account and no download.}
 
 \item{path}{GeoPackage to write the records to (\code{NULL} ->
 \code{gbif_records.gpkg} in the working directory).}
 
-\item{download_dir}{where to save the GBIF download zip (\code{NULL} -> beside
-\code{path}); kept so the costly job need not be re-run.}
+\item{download_dir}{Where to save the GBIF download zip (\code{NULL} -> beside
+\code{path}). It is kept so the costly job need not be re-run.}
 
 \item{user, pwd, email}{GBIF credentials (default the \code{GBIF_USER}/\code{GBIF_PWD}/
 \code{GBIF_EMAIL} environment variables).}
 
-\item{poll}{seconds between status checks while the download is prepared (default
+\item{poll}{Seconds between status checks while the download is prepared (default
 \code{30}).}
 }
 \value{
-with \code{count_only}, an integer. Otherwise an \pkg{sf} of \code{POINT}s
+With \code{count_only}, an integer. Otherwise an \pkg{sf} of \code{POINT}s
   with \code{speciesKey}, \code{species}, \code{basisOfRecord},
-  \code{coordinateUncertaintyInMeters} and \code{year}; attributes \code{path} (file
-  written) and \code{doi} (citable download). Pass its coords + \code{speciesKey} to
-  \code{\link{survey_surface}}.
+  \code{coordinateUncertaintyInMeters} and \code{year}. The attributes are
+  \code{path} (file written) and \code{doi} (citable download). Pass its coords and
+  \code{speciesKey} to \code{\link{survey_surface}}.
 }
 \description{
 Pulls occurrences inside a bounding box from GBIF as \pkg{sf} points, ready to feed
 \code{\link{survey_surface}} as the target-group records for \strong{S}. The pull
-uses GBIF's server-side \strong{bulk download} (\code{rgbif::occ_download}) - one
-prepared job rather than thousands of fragile paged requests, and the route GBIF
-asks heavy users to take. \code{count_only = TRUE} first (no account needed) to see
-the filtered total before committing.
+uses GBIF's server-side \strong{bulk download} (\code{rgbif::occ_download}). This is
+one prepared job rather than thousands of fragile paged requests, and it is the route
+GBIF asks heavy users to take. Use \code{count_only = TRUE} first (no account needed)
+to see the filtered total before committing.
 }
 \details{
 \strong{Requires a free GBIF account} for the download (not for the count). Register
@@ -77,9 +77,9 @@ is minted under your account and citable by its DOI.
 \strong{Filtering is the point.} A raw vascular-plant pull is swamped by imprecise
 iNaturalist observations. \code{year_from} and \code{coord_uncertainty_max} trim to
 records fit to mark \emph{where a careful collection happened}. The uncertainty
-filter also drops records with \emph{no} uncertainty recorded, which is most of them
-- so it defaults to \code{NA} (off); set e.g. \code{100} only if you want to keep
-solely well-located records.
+filter also drops records with \emph{no} uncertainty recorded, which is most of them.
+It therefore defaults to \code{NA} (off). Set e.g. \code{100} only if you want to
+keep solely well-located records.
 }
 \seealso{
 \code{\link{survey_surface}}

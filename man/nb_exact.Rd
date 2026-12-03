@@ -20,12 +20,12 @@ Numeric vector of net benefit, one per element of \code{pt}.
 }
 \description{
 Decision-curve net benefit of treating (surveying) every unit whose predicted
-probability is at least the threshold \code{pt}, case-weighted to a target
-landscape prevalence with \code{\link{reweight}}:
+probability is at least the threshold \code{pt}. The units are case-weighted to a
+target landscape prevalence with \code{\link{reweight}}. The net benefit is
 \deqn{NB(p_t) = TP_w - FP_w \cdot \frac{p_t}{1 - p_t},}
-where \eqn{TP_w} and \eqn{FP_w} are the prevalence-weighted true- and
-false-positive fractions. This is the calibration-\emph{dependent} (per-point)
-route: it thresholds the probabilities as given.
+where \eqn{TP_w} and \eqn{FP_w} are the prevalence-weighted true- and false-positive
+fractions. This is the calibration-\emph{dependent} (per-point) route. It thresholds
+the probabilities as given.
 }
 \seealso{
 \code{\link{nb_binormal}} (best-achievable from an ROC),

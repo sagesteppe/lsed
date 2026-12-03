@@ -17,8 +17,8 @@ stitch_units(groups, labs, n)
 Integer vector of global unit ids, length \code{n}.
 }
 \description{
-Each patch's worker returns labels \code{1..k_i} local to that patch; this
-offsets them by the running total so the final ids are \code{1..N} in patch
-order -- identical whatever order the workers finished in.
+Each patch's worker returns labels \code{1..k_i} local to that patch. This function
+offsets them by the running total, so the final ids are \code{1..N} in patch order.
+The result is identical whatever order the workers finished in.
 }
 \keyword{internal}

@@ -17,7 +17,7 @@ cap_subpatches(cells, memb, nc, cell_area, max_area_ac, seed = 1, cores = 1)
 
 \item{max_area_ac}{Maximum unit size (acres).}
 
-\item{seed}{Base random seed; each patch is seeded \code{seed + patch id} so its
+\item{seed}{Base random seed. Each patch is seeded \code{seed + patch id}, so its
 split is reproducible and independent of patch order / core count.}
 
 \item{cores}{Integer worker count for \code{\link{papply}} (\code{1} = serial).}
@@ -26,12 +26,12 @@ split is reproducible and independent of patch order / core count.}
 Integer vector (same length as \code{cells}) of subpatch unit ids.
 }
 \description{
-The simpler alternative to \code{\link{band_subpatches}}: ignore suitability and
-split each patch purely on geometry. A patch at or below the cap passes through as
-one unit; a larger one is cut into \code{ceil(area / cap)} compact k-means pieces,
-each at or below \code{max_area_ac} acres (\code{\link{kcap}}). Units are numbered
-sequentially across patches. Compact partitions, not watersheds -- a concave patch
-can yield a unit in disjoint pieces.
+This is the simpler alternative to \code{\link{band_subpatches}}. It ignores
+suitability and splits each patch purely on geometry. A patch at or below the cap
+passes through as one unit. A larger one is cut into \code{ceil(area / cap)} compact
+k-means pieces, each at or below \code{max_area_ac} acres (\code{\link{kcap}}). Units
+are numbered sequentially across patches. The partitions are compact, not watersheds,
+so a concave patch can yield a unit in disjoint pieces.
 }
 \seealso{
 \code{\link{band_subpatches}}, \code{\link{kcap}}

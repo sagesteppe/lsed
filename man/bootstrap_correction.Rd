@@ -29,9 +29,9 @@ bootstrap_correction(
 
 \item{n}{Number of bootstrap resamples.}
 
-\item{aoa}{Area-of-applicability restricting where the correction is produced (a
-DI \code{SpatRaster} or polygon; see \code{residual_krige}). \code{NULL}
-predicts everywhere.}
+\item{aoa}{Area-of-applicability restricting where the correction is produced (a DI
+\code{SpatRaster} or polygon, see \code{residual_krige}). \code{NULL} predicts
+everywhere.}
 
 \item{aoa_thresh}{In-domain DI threshold for a raster \code{aoa} (default 1).}
 
@@ -53,8 +53,8 @@ serial on Windows.}
   restricted to \code{aoa}.
 }
 \description{
-Resamples the points with replacement \code{n} times, re-krige each draw onto
-\code{newdata}, and summarise the ensemble. Duplicate coordinates from resampling
+Resamples the points with replacement \code{n} times, re-kriges each draw onto
+\code{newdata}, and summarises the ensemble. Duplicate coordinates from resampling
 are jittered slightly so the kriging system stays non-singular.
 }
 \keyword{internal}

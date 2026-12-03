@@ -7,14 +7,15 @@
 geo_distance(sources, template, invert = FALSE)
 }
 \arguments{
-\item{sources}{source features (\pkg{sf}/\code{SpatVector}; points, lines or polys).}
+\item{sources}{Source features (\pkg{sf} or \code{SpatVector}), as points, lines or
+polygons.}
 
 \item{template}{\code{SpatRaster} giving the output grid.}
 
-\item{invert}{if \code{TRUE}, return \eqn{1 - \tilde d} (near = high), the index form.}
+\item{invert}{If \code{TRUE}, return \eqn{1 - \tilde d} (near = high), the index form.}
 }
 \value{
-a single-layer \code{SpatRaster} on \eqn{[0, 1]}.
+A single-layer \code{SpatRaster} on \eqn{[0, 1]}.
 }
 \description{
 Straight-line distance to the nearest source, rescaled to \eqn{[0, 1]}.

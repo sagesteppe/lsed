@@ -7,23 +7,24 @@
 contract_network(lines, require_equal = "highway")
 }
 \arguments{
-\item{lines}{road/trail \pkg{sf} lines with a \code{highway} (and \code{class})
+\item{lines}{Road/trail \pkg{sf} lines with a \code{highway} (and \code{class})
 column, e.g. from \code{\link{osm_access}}.}
 
-\item{require_equal}{edge attribute that must match for two edges to be smoothed
-together (default \code{"highway"} - never merge across road classes).}
+\item{require_equal}{Edge attribute that must match for two edges to be smoothed
+together (default \code{"highway"}, so edges are never merged across road classes).}
 }
 \value{
-the contracted \pkg{sf} lines (one feature per junction-to-junction run),
-  \code{highway}/\code{class} preserved - write this to disk and feed it to
+The contracted \pkg{sf} lines (one feature per junction-to-junction run),
+  with \code{highway}/\code{class} preserved. Write this to disk and feed it to
   \code{\link{accessibility}}.
 }
 \description{
-Collapses the raw OSM lines (every way vertex is a potential node, ~30x more than
-needed) into one edge per junction-to-junction run, so the downstream graph is tiny
-and every distance query is fast. Uses \pkg{sfnetworks}: subdivide at interior
-junctions, then \code{to_spatial_smooth} drops degree-2 nodes - but only within a
-single \code{require_equal} class, so motorway/primary/secondary/path boundaries
-survive (and can carry different speeds later). Distance-preserving: a smoothed
-edge's length is the sum of the run it replaces.
+Collapses the raw OSM lines into one edge per junction-to-junction run, so the
+downstream graph is small and every distance query is fast. Every way vertex is a
+potential node in the raw lines, which is ~30x more than needed. It uses
+\pkg{sfnetworks}. The lines are subdivided at interior junctions, and then
+\code{to_spatial_smooth} drops degree-2 nodes. This happens only within a single
+\code{require_equal} class, so motorway/primary/secondary/path boundaries survive and
+can carry different speeds later. The contraction is distance-preserving, because a
+smoothed edge's length is the sum of the run it replaces.
 }

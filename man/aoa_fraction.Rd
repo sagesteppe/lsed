@@ -18,6 +18,6 @@ A data.frame \code{id, frac_in_aoa}.
 }
 \description{
 Fraction of each region's cells that are in-domain (dissimilarity index
-\code{<= aoa_thresh}); used with a 0.5 cut for a majority IN/OUT tag.
+\code{<= aoa_thresh}). It is used with a 0.5 cut for a majority IN/OUT tag.
 }
 \keyword{internal}

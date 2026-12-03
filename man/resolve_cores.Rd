@@ -17,10 +17,10 @@ An integer worker count, at least 1.
 }
 \description{
 Shared helper for the bootstrap routines (\code{\link{nb_exact_ci}},
-\code{bootstrap_correction}). Defaults a \code{NULL} request to
-\code{getOption("mc.cores", 1L)}, caps it at the number of independent jobs, forces
-serial on Windows (\code{\link[parallel]{mclapply}} cannot fork there) and honours
-\code{_R_CHECK_LIMIT_CORES_} (set during R CMD check and vignette knitting), which
-caps usable cores at 2.
+\code{bootstrap_correction}). It defaults a \code{NULL} request to
+\code{getOption("mc.cores", 1L)} and caps it at the number of independent jobs. It
+forces serial on Windows, because \code{\link[parallel]{mclapply}} cannot fork there.
+It also honours \code{_R_CHECK_LIMIT_CORES_}, which is set during R CMD check and
+vignette knitting and caps usable cores at 2.
 }
 \keyword{internal}

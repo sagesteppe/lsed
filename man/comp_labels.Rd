@@ -9,17 +9,19 @@ comp_labels(n, ei, ej)
 \arguments{
 \item{n}{Number of nodes.}
 
-\item{ei, ej}{Integer vectors of equal length: the endpoints (node indices) of each edge.}
+\item{ei, ej}{Integer vectors of equal length. They hold the endpoints (node indices)
+of each edge.}
 }
 \value{
 Integer vector of length \code{n} with component labels \code{1..m}.
 }
 \description{
-Thin wrapper over \code{\link[igraph]{components}}: label \code{n} nodes
-\code{1..m} by connected component given an undirected edge subset. Isolated nodes
-(no edge) each get their own label. Labels are re-mapped to \strong{first-appearance
-order} (node 1's component is 1, the next new component is 2, ...) so the output is
-deterministic and independent of igraph's internal traversal order -- this keeps the
-downstream unit numbering (and k-means-cap seed draws) stable across igraph versions.
+Thin wrapper over \code{\link[igraph]{components}}. It labels \code{n} nodes
+\code{1..m} by connected component, given an undirected edge subset. Isolated nodes
+(no edge) each get their own label. Labels are re-mapped to
+\strong{first-appearance order}, so node 1's component is 1 and the next new
+component is 2. The output is therefore deterministic and independent of igraph's
+internal traversal order. This keeps the downstream unit numbering (and k-means-cap
+seed draws) stable across igraph versions.
 }
 \keyword{internal}

@@ -4,7 +4,7 @@
 #' finite. Used by the calibration helpers before \code{\link[stats]{qlogis}}.
 #'
 #' @param p Numeric vector of probabilities.
-#' @param eps Small margin; values are clamped to \code{[eps, 1 - eps]}.
+#' @param eps Small margin. Values are clamped to \code{[eps, 1 - eps]}.
 #'
 #' @return Numeric vector the same length as \code{p}.
 #' @export
@@ -14,15 +14,15 @@ clamp <- function(p, eps = 1e-6) {
 
 #' Cox calibration intercept and slope on evaluation set predictions
 #'
-#' Cox (logistic) calibration of predicted probabilities against observed
-#' outcomes. The slope comes from \code{glm(truth ~ logit(prob))}; the intercept
-#' ("calibration-in-the-large") from \code{glm(truth ~ 1, offset = logit(prob))}.
+#' Cox (logistic) calibration of predicted probabilities against observed outcomes. The
+#' slope comes from \code{glm(truth ~ logit(prob))}. The intercept
+#' ("calibration-in-the-large") comes from \code{glm(truth ~ 1, offset = logit(prob))}.
 #' Separated or non-converging fits (|coef| >= 15) are dropped to \code{NA}.
 #'
 #' @param truth Outcomes coded 1 / 0.
 #' @param prob Predicted probabilities.
 #'
-#' @return Named numeric vector \code{c(cox_intercept, cox_slope)}; either entry
+#' @return Named numeric vector \code{c(cox_intercept, cox_slope)}. Either entry
 #'   may be \code{NA_real_}.
 #' @export
 cox_calibration <- function(truth, prob) {
@@ -44,8 +44,8 @@ cox_calibration <- function(truth, prob) {
 
 #' Recalibrate predicted probabilities to a target prevalence (logit shift)
 #'
-#' Shift predictions on the logit scale from their observed prevalence
-#' \code{p_obs} to a target prevalence \code{pi}, leaving relative ordering intact:
+#' Shift predictions on the logit scale from their observed prevalence \code{p_obs} to a
+#' target prevalence \code{pi}, leaving relative ordering intact. The shift is
 #' \code{plogis(logit(prob) - logit(p_obs) + logit(pi))}. Inputs are clamped with
 #' \code{\link{clamp}} to keep the logits finite.
 #'
