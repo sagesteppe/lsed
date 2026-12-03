@@ -1,18 +1,18 @@
 # Delineate survey units end to end
 
-One call runs the whole pipeline: **watershed -\> patches -\> subdivide
+One call runs the whole pipeline, **watershed -\> patches -\> subdivide
 -\> attributes -\> polygons**. It binarises and delineates patches
-([`delineate_patches`](https://sagesteppe.github.io/lsed/reference/delineate_patches.md)),
-subdivides each oversized patch by the chosen lever (`method = "band"`
--\>
-[`band_subpatches`](https://sagesteppe.github.io/lsed/reference/band_subpatches.md);
+([`delineate_patches`](https://sagesteppe.github.io/lsed/reference/delineate_patches.md)).
+It then subdivides each oversized patch by the chosen lever
+(`method = "band"` -\>
+[`band_subpatches`](https://sagesteppe.github.io/lsed/reference/band_subpatches.md),
 `method = "kmeans"` -\>
-[`cap_subpatches`](https://sagesteppe.github.io/lsed/reference/cap_subpatches.md)),
-scores per-unit and per-patch probability
+[`cap_subpatches`](https://sagesteppe.github.io/lsed/reference/cap_subpatches.md)).
+It scores per-unit and per-patch probability
 ([`unit_prob`](https://sagesteppe.github.io/lsed/reference/unit_prob.md)),
-occupancy (a single point overlay), acreage, priority band, and optional
-AOA tag, and returns both the patch- and unit-level results plus a
-one-row summary. Only the **suitable** cells are ever read into memory
+occupancy (a single point overlay), acreage, priority band, and an
+optional AOA tag. It returns both the patch- and unit-level results plus
+a one-row summary. Only the **suitable** cells are ever read into memory
 (via
 [`terra::cells`](https://rspatial.github.io/terra/reference/cells.html) +
 indexed reads), so peak memory scales with the suitable set, not the
@@ -47,15 +47,16 @@ survey_units(
 
 - pr:
 
-  Probability surface: a `SpatRaster` or a path to one.
+  Probability surface, as a `SpatRaster` or a path to one.
 
 - occ_pts:
 
-  Occurrence points: a `SpatVector` or a path to one (same CRS as `pr`).
+  Occurrence points, as a `SpatVector` or a path to one (same CRS as
+  `pr`).
 
 - method:
 
-  Subdivision lever: `"band"` (suitability banding) or `"kmeans"`
+  Subdivision lever. Use `"band"` (suitability banding) or `"kmeans"`
   (geometric cap).
 
 - sens_spec, delta, min_area:
@@ -70,13 +71,13 @@ survey_units(
 
 - max_area_ac:
 
-  k-means-lever cap in acres (see
+  K-means-lever cap in acres (see
   [`cap_subpatches`](https://sagesteppe.github.io/lsed/reference/cap_subpatches.md)).
 
 - aoa_di:
 
-  Optional DI surface (`SpatRaster` or path) for the AOA tag; `NULL` to
-  skip.
+  Optional DI surface (`SpatRaster` or path) for the AOA tag. `NULL`
+  skips it.
 
 - aoa_thresh:
 
@@ -89,7 +90,8 @@ survey_units(
 
 - cache_dir:
 
-  Optional directory to memoise the patch/unit rasters; `NULL` disables.
+  Optional directory to memoise the patch/unit rasters. `NULL` disables
+  it.
 
 - out_gpkg:
 
@@ -97,24 +99,25 @@ survey_units(
 
 - seed:
 
-  Base random seed for the k-means steps (applied per patch; see
+  Base random seed for the k-means steps (applied per patch, see
   [`band_subpatches`](https://sagesteppe.github.io/lsed/reference/band_subpatches.md)).
 
 - cores:
 
   Integer worker count for the per-patch subdivision (`1` = serial).
   Output is identical for any core count, so `cores` only affects speed,
-  not the result or the cache. Forks via parallel; serial on Windows.
+  not the result or the cache. Forks via parallel, and runs serially on
+  Windows.
 
 ## Value
 
-A list: `patch_raster`, `unit_raster` (`SpatRaster`s); `patches`,
-`units` (per-patch and per-unit attribute tables); `polygons` (unit
-`SpatVector`); and `summary` (one-row data.frame).
+A list with `patch_raster` and `unit_raster` (`SpatRaster`s), `patches`
+and `units` (per-patch and per-unit attribute tables), `polygons` (unit
+`SpatVector`), and `summary` (one-row data.frame).
 
 ## Details
 
-Heavy steps are memoised when `cache_dir` is set: the patch raster, the
+Heavy steps are memoised when `cache_dir` is set. The patch raster, the
 unit raster, and (when `out_gpkg` is given) the polygons are reused
 unless a signature of the inputs changes.
 

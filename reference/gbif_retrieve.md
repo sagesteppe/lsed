@@ -1,4 +1,4 @@
-# Retrieve a requested GBIF download - stage 2 of 2
+# Retrieve a requested GBIF download, stage 2 of 2
 
 Waits for the
 [`gbif_request`](https://sagesteppe.github.io/lsed/reference/gbif_request.md)
@@ -15,17 +15,17 @@ gbif_retrieve(key, path = NULL, download_dir = NULL, crs = NULL, poll = 30)
 
 - key:
 
-  the job key from
+  The job key from
   [`gbif_request`](https://sagesteppe.github.io/lsed/reference/gbif_request.md).
 
 - path, download_dir, crs, poll:
 
-  as in
+  As in
   [`gbif_records`](https://sagesteppe.github.io/lsed/reference/gbif_records.md).
 
 ## Value
 
-an sf of points; attributes `path` and `doi`.
+An sf of points. The attributes are `path` and `doi`.
 
 ## See also
 

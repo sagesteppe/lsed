@@ -19,43 +19,44 @@ survey_weights(
 
 - coords:
 
-  two-column matrix/data.frame of record coordinates (x, y) in the
+  Two-column matrix/data.frame of record coordinates (x, y) in the
   domain's planar CRS (metres).
 
 - species:
 
-  vector of species labels, one per record (length `nrow(coords)`).
+  Vector of species labels, one per record (length `nrow(coords)`).
 
 - domain:
 
-  the study domain as an sf polygon or a terra
-  `SpatVector`/`SpatExtent`; `NULL` skips the correction (\\\varphi_j
+  The study domain as an sf polygon or a terra
+  `SpatVector`/`SpatExtent`. `NULL` skips the correction (\\\varphi_j
   \equiv 1\\).
 
 - min_records:
 
-  minimum records a species needs to be included (default `5`). Taxa
-  below the floor are dropped entirely - too few collections to carry a
-  reliable range box or effort signal - not merely down-weighted.
+  Minimum records a species needs to be included (default `5`). Taxa
+  below the floor are dropped entirely, not merely down-weighted. They
+  have too few collections to carry a reliable range box or effort
+  signal.
 
 - p:
 
-  inner mass kept by the robust bounding box, as a central probability
-  (default `0.95`); the box spans the `(1-p)/2` and `1-(1-p)/2`
-  quantiles of x and y, trimming outlier records.
+  Inner mass kept by the robust bounding box, as a central probability
+  (default `0.95`). The box spans the `(1-p)/2` and `1-(1-p)/2`
+  quantiles of x and y, which trims outlier records.
 
 - damp:
 
-  power applied to the raw weight \\\varphi_j/n_j\\ (default `1`; `0.5`
-  softens the down-weighting of common taxa, `0` makes every species
-  equal).
+  Power applied to the raw weight \\\varphi_j/n_j\\ (default `1`). A
+  value of `0.5` softens the down-weighting of common taxa, and `0`
+  makes every species equal.
 
 ## Value
 
-a `data.frame` with one row per species: `species`, `n` (records), `phi`
-(\\\varphi_j\\), `freq` (\\f_j = n_j/\varphi_j\\) and `w` (the weight),
-for species clearing `min_records`. Row order follows
-`sort(unique(species))`.
+A `data.frame` with one row per species, for species clearing
+`min_records`. Its columns are `species`, `n` (records), `phi`
+(\\\varphi_j\\), `freq` (\\f_j = n_j/\varphi_j\\) and `w` (the weight).
+Row order follows `sort(unique(species))`.
 
 ## See also
 

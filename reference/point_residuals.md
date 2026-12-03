@@ -24,13 +24,13 @@ point_residuals(points, observed, predicted, layer = 1)
 
 - predicted:
 
-  The predicted suitability: a `terra` `SpatRaster` (sampled at the
+  The predicted suitability, as a `terra` `SpatRaster` (sampled at the
   points), a column name in `points`, or a numeric vector.
 
 - layer:
 
-  For a raster `predicted`, the layer to sample (name or index; default
-  the first).
+  For a raster `predicted`, the layer to sample, by name or index
+  (default the first).
 
 ## Value
 

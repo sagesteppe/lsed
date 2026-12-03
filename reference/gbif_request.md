@@ -1,4 +1,4 @@
-# Request a GBIF download (non-blocking) - stage 1 of 2
+# Request a GBIF download (non-blocking), stage 1 of 2
 
 Submits the download predicate to GBIF and returns immediately with the
 job key, **without** waiting for the server to prepare the archive. Do
@@ -26,7 +26,7 @@ gbif_request(
 
 - bbox:
 
-  the area: an sf/terra object (extent used), or numeric
+  The area, as an sf/terra object (extent used) or numeric
   `c(xmin, ymin, xmax, ymax)` in lon/lat.
 
 - taxon_key:
@@ -41,13 +41,13 @@ gbif_request(
 
 - year_from:
 
-  earliest year to keep (default `1990`); `NA` disables.
+  Earliest year to keep (default `1990`). `NA` disables.
 
 - coord_uncertainty_max:
 
-  max coordinate uncertainty in metres (default `NA` = off, since the
-  field is rarely populated); a number also drops records lacking the
-  field.
+  Max coordinate uncertainty in metres (default `NA`, which is off,
+  since the field is rarely populated). A number also drops records
+  lacking the field.
 
 - user, pwd, email:
 
@@ -56,7 +56,7 @@ gbif_request(
 
 ## Value
 
-the `occ_download` job key (pass to
+The `occ_download` job key (pass to
 [`gbif_retrieve`](https://sagesteppe.github.io/lsed/reference/gbif_retrieve.md)).
 
 ## See also

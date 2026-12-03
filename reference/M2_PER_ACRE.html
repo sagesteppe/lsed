@@ -8,29 +8,31 @@
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Patch and subpatch delineation for survey-unit mapping — M2_PER_ACRE"><meta name="description" content="
 
 delineate_patches binarises the probability surface at a
-    suitability threshold and runs a marker-controlled watershed (via
-    WhiteboxTools) to break the suitable network at low necks, with a rook's-case
-    component fallback for cells that drain off-mask, then drops sub-min_area
-    slivers. This is the shared front end for both subdivision levers.
-band_subpatches subdivides each oversized patch: it
-    contours the raw surface into fixed suitability bands, finds same-band
-    connected pieces (igraph components), snaps sub-threshold pieces
-    into their highest-band contiguous neighbour (snap_pieces), then
-    geometrically caps any surviving unit still above the maximum size
+    suitability threshold. It then runs a marker-controlled watershed (via
+    WhiteboxTools) to break the suitable network at low necks. A rook's-case
+    component fallback covers cells that drain off-mask. Slivers below
+    min_area are then dropped. This is the shared front end for both
+    subdivision levers.
+band_subpatches subdivides each oversized patch. It
+    contours the raw surface into fixed suitability bands and finds same-band
+    connected pieces (igraph components). It then snaps sub-threshold
+    pieces into their highest-band contiguous neighbour (snap_pieces).
+    Finally it geometrically caps any surviving unit still above the maximum size
     (kcap).
 
 "><meta property="og:description" content="
 
 delineate_patches binarises the probability surface at a
-    suitability threshold and runs a marker-controlled watershed (via
-    WhiteboxTools) to break the suitable network at low necks, with a rook's-case
-    component fallback for cells that drain off-mask, then drops sub-min_area
-    slivers. This is the shared front end for both subdivision levers.
-band_subpatches subdivides each oversized patch: it
-    contours the raw surface into fixed suitability bands, finds same-band
-    connected pieces (igraph components), snaps sub-threshold pieces
-    into their highest-band contiguous neighbour (snap_pieces), then
-    geometrically caps any surviving unit still above the maximum size
+    suitability threshold. It then runs a marker-controlled watershed (via
+    WhiteboxTools) to break the suitable network at low necks. A rook's-case
+    component fallback covers cells that drain off-mask. Slivers below
+    min_area are then dropped. This is the shared front end for both
+    subdivision levers.
+band_subpatches subdivides each oversized patch. It
+    contours the raw surface into fixed suitability bands and finds same-band
+    connected pieces (igraph components). It then snaps sub-threshold
+    pieces into their highest-band contiguous neighbour (snap_pieces).
+    Finally it geometrically caps any surviving unit still above the maximum size
     (kcap).
 
 "><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
@@ -73,15 +75,16 @@ band_subpatches subdivides each oversized patch: it
     <div class="ref-description section level2">
 
 <ol><li><p><code><a href="delineate_patches.html">delineate_patches</a></code> binarises the probability surface at a
-    suitability threshold and runs a marker-controlled watershed (via
-    WhiteboxTools) to break the suitable network at low necks, with a rook's-case
-    component fallback for cells that drain off-mask, then drops sub-<code>min_area</code>
-    slivers. This is the shared front end for both subdivision levers.</p></li>
-<li><p><code><a href="band_subpatches.html">band_subpatches</a></code> subdivides each oversized patch: it
-    <em>contours</em> the raw surface into fixed suitability bands, finds same-band
-    connected pieces (<span class="pkg">igraph</span> components), <em>snaps</em> sub-threshold pieces
-    into their highest-band contiguous neighbour (<code><a href="snap_pieces.html">snap_pieces</a></code>), then
-    geometrically caps any surviving unit still above the maximum size
+    suitability threshold. It then runs a marker-controlled watershed (via
+    WhiteboxTools) to break the suitable network at low necks. A rook's-case
+    component fallback covers cells that drain off-mask. Slivers below
+    <code>min_area</code> are then dropped. This is the shared front end for both
+    subdivision levers.</p></li>
+<li><p><code><a href="band_subpatches.html">band_subpatches</a></code> subdivides each oversized patch. It
+    <em>contours</em> the raw surface into fixed suitability bands and finds same-band
+    connected pieces (<span class="pkg">igraph</span> components). It then <em>snaps</em> sub-threshold
+    pieces into their highest-band contiguous neighbour (<code><a href="snap_pieces.html">snap_pieces</a></code>).
+    Finally it geometrically caps any surviving unit still above the maximum size
     (<code><a href="kcap.html">kcap</a></code>).</p></li>
 </ol></div>
 
@@ -92,10 +95,10 @@ band_subpatches subdivides each oversized patch: it
 
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p><span class="pkg">terra</span> + <span class="pkg">whitebox</span> for the raster/watershed work, <span class="pkg">igraph</span> for the
-connected-component and region-adjacency graphs (<code><a href="rook_edges.html">rook_edges</a></code> supplies
-the raster edge list; the greedy band-priority merge in <code><a href="snap_pieces.html">snap_pieces</a></code>
-is the one graph step with no library primitive.</p>
+    <p><span class="pkg">terra</span> and <span class="pkg">whitebox</span> do the raster and watershed work. <span class="pkg">igraph</span> handles
+the connected-component and region-adjacency graphs, and <code><a href="rook_edges.html">rook_edges</a></code>
+supplies the raster edge list. The greedy band-priority merge in
+<code><a href="snap_pieces.html">snap_pieces</a></code> is the one graph step with no library primitive.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

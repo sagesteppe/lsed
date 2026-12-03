@@ -5,17 +5,17 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Subdivide oversized patches by a compact geometric cap (k-means lever) — cap_subpatches"><meta name="description" content="The simpler alternative to band_subpatches: ignore suitability and
-split each patch purely on geometry. A patch at or below the cap passes through as
-one unit; a larger one is cut into ceil(area / cap) compact k-means pieces,
-each at or below max_area_ac acres (kcap). Units are numbered
-sequentially across patches. Compact partitions, not watersheds – a concave patch
-can yield a unit in disjoint pieces."><meta property="og:description" content="The simpler alternative to band_subpatches: ignore suitability and
-split each patch purely on geometry. A patch at or below the cap passes through as
-one unit; a larger one is cut into ceil(area / cap) compact k-means pieces,
-each at or below max_area_ac acres (kcap). Units are numbered
-sequentially across patches. Compact partitions, not watersheds – a concave patch
-can yield a unit in disjoint pieces."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Subdivide oversized patches by a compact geometric cap (k-means lever) — cap_subpatches"><meta name="description" content="This is the simpler alternative to band_subpatches. It ignores
+suitability and splits each patch purely on geometry. A patch at or below the cap
+passes through as one unit. A larger one is cut into ceil(area / cap) compact
+k-means pieces, each at or below max_area_ac acres (kcap). Units
+are numbered sequentially across patches. The partitions are compact, not watersheds,
+so a concave patch can yield a unit in disjoint pieces."><meta property="og:description" content="This is the simpler alternative to band_subpatches. It ignores
+suitability and splits each patch purely on geometry. A patch at or below the cap
+passes through as one unit. A larger one is cut into ceil(area / cap) compact
+k-means pieces, each at or below max_area_ac acres (kcap). Units
+are numbered sequentially across patches. The partitions are compact, not watersheds,
+so a concave patch can yield a unit in disjoint pieces."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -53,12 +53,12 @@ can yield a unit in disjoint pieces."><meta property="og:image" content="https:/
     </div>
 
     <div class="ref-description section level2">
-    <p>The simpler alternative to <code><a href="band_subpatches.html">band_subpatches</a></code>: ignore suitability and
-split each patch purely on geometry. A patch at or below the cap passes through as
-one unit; a larger one is cut into <code>ceil(area / cap)</code> compact k-means pieces,
-each at or below <code>max_area_ac</code> acres (<code><a href="kcap.html">kcap</a></code>). Units are numbered
-sequentially across patches. Compact partitions, not watersheds – a concave patch
-can yield a unit in disjoint pieces.</p>
+    <p>This is the simpler alternative to <code><a href="band_subpatches.html">band_subpatches</a></code>. It ignores
+suitability and splits each patch purely on geometry. A patch at or below the cap
+passes through as one unit. A larger one is cut into <code>ceil(area / cap)</code> compact
+k-means pieces, each at or below <code>max_area_ac</code> acres (<code><a href="kcap.html">kcap</a></code>). Units
+are numbered sequentially across patches. The partitions are compact, not watersheds,
+so a concave patch can yield a unit in disjoint pieces.</p>
     </div>
 
     <div class="section level2">
@@ -91,7 +91,7 @@ can yield a unit in disjoint pieces.</p>
 
 
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
-<dd><p>Base random seed; each patch is seeded <code>seed + patch id</code> so its
+<dd><p>Base random seed. Each patch is seeded <code>seed + patch id</code>, so its
 split is reproducible and independent of patch order / core count.</p></dd>
 
 

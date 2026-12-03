@@ -5,10 +5,11 @@ feed
 [`survey_surface`](https://sagesteppe.github.io/lsed/reference/survey_surface.md)
 as the target-group records for **S**. The pull uses GBIF's server-side
 **bulk download**
-([`rgbif::occ_download`](https://docs.ropensci.org/rgbif/reference/occ_download.html)) -
-one prepared job rather than thousands of fragile paged requests, and
-the route GBIF asks heavy users to take. `count_only = TRUE` first (no
-account needed) to see the filtered total before committing.
+([`rgbif::occ_download`](https://docs.ropensci.org/rgbif/reference/occ_download.html)).
+This is one prepared job rather than thousands of fragile paged
+requests, and it is the route GBIF asks heavy users to take. Use
+`count_only = TRUE` first (no account needed) to see the filtered total
+before committing.
 
 ## Usage
 
@@ -34,7 +35,7 @@ gbif_records(
 
 - bbox:
 
-  the area: an sf/terra object (extent used), or numeric
+  The area, as an sf/terra object (extent used) or numeric
   `c(xmin, ymin, xmax, ymax)` in lon/lat.
 
 - taxon_key:
@@ -49,22 +50,22 @@ gbif_records(
 
 - year_from:
 
-  earliest year to keep (default `1990`); `NA` disables.
+  Earliest year to keep (default `1990`). `NA` disables.
 
 - coord_uncertainty_max:
 
-  max coordinate uncertainty in metres (default `NA` = off, since the
-  field is rarely populated); a number also drops records lacking the
-  field.
+  Max coordinate uncertainty in metres (default `NA`, which is off,
+  since the field is rarely populated). A number also drops records
+  lacking the field.
 
 - crs:
 
-  output CRS (default lon/lat).
+  Output CRS (default lon/lat).
 
 - count_only:
 
-  if `TRUE`, return just the filtered record count - a cheap request, no
-  account, no download.
+  If `TRUE`, return just the filtered record count. This is a cheap
+  request with no account and no download.
 
 - path:
 
@@ -73,8 +74,8 @@ gbif_records(
 
 - download_dir:
 
-  where to save the GBIF download zip (`NULL` -\> beside `path`); kept
-  so the costly job need not be re-run.
+  Where to save the GBIF download zip (`NULL` -\> beside `path`). It is
+  kept so the costly job need not be re-run.
 
 - user, pwd, email:
 
@@ -83,15 +84,16 @@ gbif_records(
 
 - poll:
 
-  seconds between status checks while the download is prepared (default
+  Seconds between status checks while the download is prepared (default
   `30`).
 
 ## Value
 
-with `count_only`, an integer. Otherwise an sf of `POINT`s with
+With `count_only`, an integer. Otherwise an sf of `POINT`s with
 `speciesKey`, `species`, `basisOfRecord`,
-`coordinateUncertaintyInMeters` and `year`; attributes `path` (file
-written) and `doi` (citable download). Pass its coords + `speciesKey` to
+`coordinateUncertaintyInMeters` and `year`. The attributes are `path`
+(file written) and `doi` (citable download). Pass its coords and
+`speciesKey` to
 [`survey_surface`](https://sagesteppe.github.io/lsed/reference/survey_surface.md).
 
 ## Details
@@ -105,9 +107,9 @@ download is minted under your account and citable by its DOI.
 imprecise iNaturalist observations. `year_from` and
 `coord_uncertainty_max` trim to records fit to mark *where a careful
 collection happened*. The uncertainty filter also drops records with
-*no* uncertainty recorded, which is most of them - so it defaults to
-`NA` (off); set e.g. `100` only if you want to keep solely well-located
-records.
+*no* uncertainty recorded, which is most of them. It therefore defaults
+to `NA` (off). Set e.g. `100` only if you want to keep solely
+well-located records.
 
 ## See also
 

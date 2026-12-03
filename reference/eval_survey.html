@@ -5,15 +5,17 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Evaluate the field at arbitrary locations — eval_survey"><meta name="description" content="Computes \(S(x)\) at any set of query points - the whole point of keeping the
-model gridless. Records are indexed into a trunc\(\sigma\) bucket grid, and
-each query is summed only against records in its own and the eight neighbouring
-buckets, so cost is local (\(\propto\) records within support) regardless of how
-widely the queries are scattered - not the query count times the record count."><meta property="og:description" content="Computes \(S(x)\) at any set of query points - the whole point of keeping the
-model gridless. Records are indexed into a trunc\(\sigma\) bucket grid, and
-each query is summed only against records in its own and the eight neighbouring
-buckets, so cost is local (\(\propto\) records within support) regardless of how
-widely the queries are scattered - not the query count times the record count."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Evaluate the field at arbitrary locations — eval_survey"><meta name="description" content="Computes \(S(x)\) at any set of query points, which is the whole point of keeping
+the model gridless. Records are indexed into a trunc\(\sigma\) bucket grid.
+Each query is summed only against records in its own and the eight neighbouring
+buckets. Cost is therefore local (\(\propto\) records within support) regardless of
+how widely the queries are scattered. It is not the query count times the record
+count."><meta property="og:description" content="Computes \(S(x)\) at any set of query points, which is the whole point of keeping
+the model gridless. Records are indexed into a trunc\(\sigma\) bucket grid.
+Each query is summed only against records in its own and the eight neighbouring
+buckets. Cost is therefore local (\(\propto\) records within support) regardless of
+how widely the queries are scattered. It is not the query count times the record
+count."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -51,11 +53,12 @@ widely the queries are scattered - not the query count times the record count.">
     </div>
 
     <div class="ref-description section level2">
-    <p>Computes \(S(x)\) at any set of query points - the whole point of keeping the
-model gridless. Records are indexed into a <code>trunc</code>\(\sigma\) bucket grid, and
-each query is summed only against records in its own and the eight neighbouring
-buckets, so cost is local (\(\propto\) records within support) regardless of how
-widely the queries are scattered - not the query count times the record count.</p>
+    <p>Computes \(S(x)\) at any set of query points, which is the whole point of keeping
+the model gridless. Records are indexed into a <code>trunc</code>\(\sigma\) bucket grid.
+Each query is summed only against records in its own and the eight neighbouring
+buckets. Cost is therefore local (\(\propto\) records within support) regardless of
+how widely the queries are scattered. It is not the query count times the record
+count.</p>
     </div>
 
     <div class="section level2">
@@ -68,26 +71,26 @@ widely the queries are scattered - not the query count times the record count.</
 
 
 <dl><dt id="arg-field">field<a class="anchor" aria-label="anchor" href="#arg-field"></a></dt>
-<dd><p>a <code>survey_field</code>.</p></dd>
+<dd><p>A <code>survey_field</code>.</p></dd>
 
 
 <dt id="arg-xy">xy<a class="anchor" aria-label="anchor" href="#arg-xy"></a></dt>
-<dd><p>two-column matrix/data.frame of query coordinates (same CRS as the
+<dd><p>Two-column matrix/data.frame of query coordinates (same CRS as the
 records).</p></dd>
 
 
 <dt id="arg-species">species<a class="anchor" aria-label="anchor" href="#arg-species"></a></dt>
-<dd><p>optional subset of species labels; restricts the sum to those
+<dd><p>Optional subset of species labels. Restricts the sum to those
 taxa (recovers a single additive layer, or any partial sum).</p></dd>
 
 
 <dt id="arg-chunk">chunk<a class="anchor" aria-label="anchor" href="#arg-chunk"></a></dt>
-<dd><p>unused; kept for back-compatibility.</p></dd>
+<dd><p>Unused, kept for backward compatibility.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>numeric vector of \(S\) values, length <code>nrow(xy)</code>.</p>
+    <p>Numeric vector of \(S\) values, length <code>nrow(xy)</code>.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

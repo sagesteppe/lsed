@@ -1,11 +1,11 @@
 # Guess record type from a dataset / origin column
 
-Flags records that come from structured **vegetation-plot** programmes -
-where every species present is catalogued, so the record stands for a
-complete local survey - by pattern-matching a free-text dataset,
-institution or origin field. A convenience for when the user has not
-labelled `record_type` by hand; always eyeball the result, since origin
-strings are inconsistent.
+Flags records that come from structured **vegetation-plot** programmes.
+In these every species present is catalogued, so the record stands for a
+complete local survey. Flagging works by pattern-matching a free-text
+dataset, institution or origin field. It is a convenience for when the
+user has not labelled `record_type` by hand. Always eyeball the result,
+since origin strings are inconsistent.
 
 ## Usage
 
@@ -24,23 +24,23 @@ guess_record_type(
 
 - origin:
 
-  character (or factor) vector of dataset/origin labels, one per record.
+  Character (or factor) vector of dataset/origin labels, one per record.
 
 - plot_patterns:
 
-  case-insensitive regular expressions marking plot programmes. The
+  Case-insensitive regular expressions marking plot programmes. The
   defaults cover FIA, AIM, VegBank, NEON, the Carolina Vegetation
-  Survey, NPS I&M, and generic plot/releve/quadrat/inventory wording;
-  override or extend as needed.
+  Survey, NPS I&M, and generic plot/releve/quadrat/inventory wording.
+  Override or extend as needed.
 
 - plot_label, other_label:
 
-  labels returned for matches and non-matches (defaults `"Plot"` /
-  `"Opportunistic"`); `NA` origins return `NA`.
+  Labels returned for matches and non-matches (defaults `"Plot"` /
+  `"Opportunistic"`). `NA` origins return `NA`.
 
 ## Value
 
-a character vector the length of `origin`, suitable to pass as
+A character vector the length of `origin`, suitable to pass as
 `record_type`.
 
 ## See also

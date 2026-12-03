@@ -22,5 +22,5 @@ rook_edges(gc, nc, nr)
 
 ## Value
 
-A list with integer vectors `i` and `j`: local index pairs of adjacent
-cells.
+A list with integer vectors `i` and `j`, the local index pairs of
+adjacent cells.

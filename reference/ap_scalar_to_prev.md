@@ -1,10 +1,10 @@
 # Correct a scalar PR-AUC from its design prevalence to a target prevalence
 
-Given a reported PR-AUC measured at design prevalence `pi0`, recover the
-equal-variance binormal ROC that reproduces it
-([`ap_binormal`](https://sagesteppe.github.io/lsed/reference/ap_binormal.md)),
-then re-integrate precision at `pi_target`. Use when only a summary
-PR-AUC and the prevalence it was measured at are available.
+Given a reported PR-AUC measured at design prevalence `pi0`, this
+recovers the equal-variance binormal ROC that reproduces it
+([`ap_binormal`](https://sagesteppe.github.io/lsed/reference/ap_binormal.md)).
+It then re-integrates precision at `pi_target`. Use it when only a
+summary PR-AUC and the prevalence it was measured at are available.
 
 ## Usage
 

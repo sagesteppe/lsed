@@ -5,13 +5,15 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Build an isotropic resistance (friction) surface — build_resistance"><meta name="description" content="Lifted from safeHavens buildResistanceSurface() (terra-only). Sums
-weighted, optional layers - water features, terrain ruggedness, habitat and any
-extras - into a per-cell cost of movement, clamped to a floor of 1 and stored as
-integer. Feed the result to cost_distance for Dr."><meta property="og:description" content="Lifted from safeHavens buildResistanceSurface() (terra-only). Sums
-weighted, optional layers - water features, terrain ruggedness, habitat and any
-extras - into a per-cell cost of movement, clamped to a floor of 1 and stored as
-integer. Feed the result to cost_distance for Dr."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Build an isotropic resistance (friction) surface — build_resistance"><meta name="description" content="Lifted from safeHavens buildResistanceSurface() (terra-only). It sums
+weighted, optional layers into a per-cell cost of movement. The layers are water
+features, terrain ruggedness, habitat and any extras. The cost is clamped to a floor
+of 1 and stored as integer. Feed the result to cost_distance for
+Dr."><meta property="og:description" content="Lifted from safeHavens buildResistanceSurface() (terra-only). It sums
+weighted, optional layers into a per-cell cost of movement. The layers are water
+features, terrain ruggedness, habitat and any extras. The cost is clamped to a floor
+of 1 and stored as integer. Feed the result to cost_distance for
+Dr."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -49,10 +51,11 @@ integer. Feed the result to cost_distance for Dr."><meta property="og:image" con
     </div>
 
     <div class="ref-description section level2">
-    <p>Lifted from <span class="pkg">safeHavens</span> <code>buildResistanceSurface()</code> (terra-only). Sums
-weighted, optional layers - water features, terrain ruggedness, habitat and any
-extras - into a per-cell cost of movement, clamped to a floor of 1 and stored as
-integer. Feed the result to <code><a href="cost_distance.html">cost_distance</a></code> for <strong>Dr</strong>.</p>
+    <p>Lifted from <span class="pkg">safeHavens</span> <code>buildResistanceSurface()</code> (terra-only). It sums
+weighted, optional layers into a per-cell cost of movement. The layers are water
+features, terrain ruggedness, habitat and any extras. The cost is clamped to a floor
+of 1 and stored as integer. Feed the result to <code><a href="cost_distance.html">cost_distance</a></code> for
+<strong>Dr</strong>.</p>
     </div>
 
     <div class="section level2">
@@ -84,40 +87,40 @@ integer. Feed the result to <code><a href="cost_distance.html">cost_distance</a>
 
 
 <dt id="arg-resistance-surface">resistance_surface<a class="anchor" aria-label="anchor" href="#arg-resistance-surface"></a></dt>
-<dd><p>optional precomputed resistance; if given, the builder
-arguments are ignored (geometry must match <code>base_raster</code>).</p></dd>
+<dd><p>Optional precomputed resistance. If given, the builder
+arguments are ignored, and its geometry must match <code>base_raster</code>.</p></dd>
 
 
 <dt id="arg-oceans-lakes-rivers">oceans, lakes, rivers<a class="anchor" aria-label="anchor" href="#arg-oceans-lakes-rivers"></a></dt>
-<dd><p>binary (0/1) <code>SpatRaster</code>s of water features.</p></dd>
+<dd><p>Binary (0/1) <code>SpatRaster</code>s of water features.</p></dd>
 
 
 <dt id="arg-tri">tri<a class="anchor" aria-label="anchor" href="#arg-tri"></a></dt>
-<dd><p>continuous terrain-ruggedness <code>SpatRaster</code> (z-scored internally).</p></dd>
+<dd><p>Continuous terrain-ruggedness <code>SpatRaster</code> (z-scored internally).</p></dd>
 
 
 <dt id="arg-habitat">habitat<a class="anchor" aria-label="anchor" href="#arg-habitat"></a></dt>
-<dd><p>continuous <code>SpatRaster</code> whose <em>high</em> values raise cost; for
-a dispersal surface pass inverted suitability (e.g. <code>1 - suitability</code>) so
+<dd><p>Continuous <code>SpatRaster</code> whose <em>high</em> values raise cost. For
+a dispersal surface, pass inverted suitability (e.g. <code>1 - suitability</code>) so
 movement through good habitat is cheap.</p></dd>
 
 
 <dt id="arg-w-ocean-w-lakes-w-rivers-w-tri-w-habitat">w_ocean, w_lakes, w_rivers, w_tri, w_habitat<a class="anchor" aria-label="anchor" href="#arg-w-ocean-w-lakes-w-rivers-w-tri-w-habitat"></a></dt>
-<dd><p>weights applied to each layer.</p></dd>
+<dd><p>Weights applied to each layer.</p></dd>
 
 
 <dt id="arg-addtl-r">addtl_r<a class="anchor" aria-label="anchor" href="#arg-addtl-r"></a></dt>
-<dd><p>extra <code>SpatRaster</code> stack; <code>addtl_w</code> their weights (same
-length as <code>terra::nlyr(addtl_r)</code>).</p></dd>
+<dd><p>Extra <code>SpatRaster</code> stack. <code>addtl_w</code> holds their weights,
+with the same length as <code>terra::nlyr(addtl_r)</code>.</p></dd>
 
 
 <dt id="arg-addtl-w">addtl_w<a class="anchor" aria-label="anchor" href="#arg-addtl-w"></a></dt>
-<dd><p>see <code>addtl_r</code>.</p></dd>
+<dd><p>See <code>addtl_r</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>an integer <code>SpatRaster</code> of movement cost (minimum 1).</p>
+    <p>An integer <code>SpatRaster</code> of movement cost (minimum 1).</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -1,13 +1,14 @@
 # Contract an OSM network to junction-to-junction edges
 
-Collapses the raw OSM lines (every way vertex is a potential node, ~30x
-more than needed) into one edge per junction-to-junction run, so the
-downstream graph is tiny and every distance query is fast. Uses
-sfnetworks: subdivide at interior junctions, then `to_spatial_smooth`
-drops degree-2 nodes - but only within a single `require_equal` class,
-so motorway/primary/secondary/path boundaries survive (and can carry
-different speeds later). Distance-preserving: a smoothed edge's length
-is the sum of the run it replaces.
+Collapses the raw OSM lines into one edge per junction-to-junction run,
+so the downstream graph is small and every distance query is fast. Every
+way vertex is a potential node in the raw lines, which is ~30x more than
+needed. It uses sfnetworks. The lines are subdivided at interior
+junctions, and then `to_spatial_smooth` drops degree-2 nodes. This
+happens only within a single `require_equal` class, so
+motorway/primary/secondary/path boundaries survive and can carry
+different speeds later. The contraction is distance-preserving, because
+a smoothed edge's length is the sum of the run it replaces.
 
 ## Usage
 
@@ -19,16 +20,16 @@ contract_network(lines, require_equal = "highway")
 
 - lines:
 
-  road/trail sf lines with a `highway` (and `class`) column, e.g. from
+  Road/trail sf lines with a `highway` (and `class`) column, e.g. from
   [`osm_access`](https://sagesteppe.github.io/lsed/reference/osm_access.md).
 
 - require_equal:
 
-  edge attribute that must match for two edges to be smoothed together
-  (default `"highway"` - never merge across road classes).
+  Edge attribute that must match for two edges to be smoothed together
+  (default `"highway"`, so edges are never merged across road classes).
 
 ## Value
 
-the contracted sf lines (one feature per junction-to-junction run),
-`highway`/`class` preserved - write this to disk and feed it to
+The contracted sf lines (one feature per junction-to-junction run), with
+`highway`/`class` preserved. Write this to disk and feed it to
 [`accessibility`](https://sagesteppe.github.io/lsed/reference/accessibility.md).

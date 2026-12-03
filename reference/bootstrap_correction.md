@@ -1,7 +1,7 @@
 # Bootstrap ensemble of the residual-kriging correction surface
 
-Resamples the points with replacement `n` times, re-krige each draw onto
-`newdata`, and summarise the ensemble. Duplicate coordinates from
+Resamples the points with replacement `n` times, re-kriges each draw
+onto `newdata`, and summarises the ensemble. Duplicate coordinates from
 resampling are jittered slightly so the kriging system stays
 non-singular.
 
@@ -48,7 +48,7 @@ bootstrap_correction(
 - aoa:
 
   Area-of-applicability restricting where the correction is produced (a
-  DI `SpatRaster` or polygon; see `residual_krige`). `NULL` predicts
+  DI `SpatRaster` or polygon, see `residual_krige`). `NULL` predicts
   everywhere.
 
 - aoa_thresh:

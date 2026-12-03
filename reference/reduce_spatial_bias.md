@@ -1,12 +1,12 @@
 # Residual-kriging bias correction of a prediction raster, end to end
 
 The single entry point for the correction pipeline. Given points
-carrying signed residuals (from `point_residuals`), it fits a variogram,
-krige the residuals onto `newdata` (optionally as a bootstrap ensemble
-for uncertainty), and adds the resulting correction surface back onto
-`pred`. When the residuals show no spatial structure (a pure-nugget
-variogram) there is nothing to interpolate: the function warns and
-returns `pred` unchanged.
+carrying signed residuals (from `point_residuals`), it fits a variogram
+and kriges the residuals onto `newdata`, optionally as a bootstrap
+ensemble for uncertainty. It then adds the resulting correction surface
+back onto `pred`. When the residuals show no spatial structure (a
+pure-nugget variogram), there is nothing to interpolate. The function
+then warns and returns `pred` unchanged.
 
 ## Usage
 
@@ -39,9 +39,9 @@ reduce_spatial_bias(
 
 - newdata:
 
-  Where to krige the correction: an `sf` point layer or, more usually, a
-  coarse `terra` `SpatRaster` template. Kriging every cell of a fine
-  grid is expensive, so keep this coarser than `pred`.
+  Where to krige the correction, as an `sf` point layer or, more
+  usually, a coarse `terra` `SpatRaster` template. Kriging every cell of
+  a fine grid is expensive, so keep this coarser than `pred`.
 
 - pred:
 
@@ -54,8 +54,8 @@ reduce_spatial_bias(
 
 - aoa:
 
-  Area-of-applicability restricting where the correction is produced: a
-  `SpatRaster` dissimilarity-index (DI) surface (in-AOA where
+  Area of applicability restricting where the correction is produced.
+  Use a `SpatRaster` dissimilarity-index (DI) surface (in-AOA where
   `di <= aoa_thresh`, the package convention) or an `sf`/`SpatVector`
   polygon. `NULL` predicts everywhere in `newdata`.
 
@@ -75,8 +75,8 @@ reduce_spatial_bias(
 
 - cores:
 
-  Worker processes for the bootstrap (see `bootstrap_correction`);
-  ignored unless `bootstrap = TRUE`.
+  Worker processes for the bootstrap (see `bootstrap_correction`).
+  Ignored unless `bootstrap = TRUE`.
 
 - vgm_model:
 
@@ -89,13 +89,13 @@ reduce_spatial_bias(
 
 - clamp:
 
-  Range to clamp the corrected values to (default `c(0, 1)`; `NULL` to
-  skip).
+  Range to clamp the corrected values to. The default is `c(0, 1)`, and
+  `NULL` skips clamping.
 
 - outside:
 
-  What to do where the correction is `NA` (outside the AOA): `"keep"`
-  the original prediction (default) or `"na"` to blank it.
+  What to do where the correction is `NA` (outside the AOA). Use
+  `"keep"` for the original prediction (default) or `"na"` to blank it.
 
 - seed:
 

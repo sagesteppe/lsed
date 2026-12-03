@@ -1,7 +1,7 @@
 # Majority-rule area-of-applicability fraction per region
 
 Fraction of each region's cells that are in-domain (dissimilarity index
-`<= aoa_thresh`); used with a 0.5 cut for a majority IN/OUT tag.
+`<= aoa_thresh`). It is used with a 0.5 cut for a majority IN/OUT tag.
 
 ## Usage
 

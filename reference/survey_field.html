@@ -77,74 +77,76 @@ lightweight <code>survey_field</code> object that <code><a href="eval_survey.htm
 
 
 <dl><dt id="arg-coords">coords<a class="anchor" aria-label="anchor" href="#arg-coords"></a></dt>
-<dd><p>two-column matrix/data.frame of record coordinates (metres).</p></dd>
+<dd><p>Two-column matrix/data.frame of record coordinates (metres).</p></dd>
 
 
 <dt id="arg-species">species<a class="anchor" aria-label="anchor" href="#arg-species"></a></dt>
-<dd><p>vector of species labels (one per record).</p></dd>
+<dd><p>Vector of species labels (one per record).</p></dd>
 
 
 <dt id="arg-sigma">sigma<a class="anchor" aria-label="anchor" href="#arg-sigma"></a></dt>
-<dd><p>kernel bandwidth \(\sigma\) in map units (metres), the radius over
+<dd><p>Kernel bandwidth \(\sigma\) in map units (metres), the radius over
 which one record counts ground as surveyed (default <code>100</code>).</p></dd>
 
 
 <dt id="arg-record-type">record_type<a class="anchor" aria-label="anchor" href="#arg-record-type"></a></dt>
-<dd><p>optional per-record label splitting the two detection
-processes. Records whose label is in <code>plot_types</code> are treated as
-<strong>vegetation plots</strong> - a complete floristic inventory at one spot (FIA, AIM,
-VegBank, ...), so absence there is strong evidence. Plot records are
-<em>deduplicated by coordinate</em> (the many species-rows of one plot are a single
-survey event, not many) and each surviving plot point carries <code>plot_weight</code>;
-they are also held out of the opportunistic frequency counts. <code>NULL</code> treats
-every record as opportunistic. See <code><a href="guess_record_type.html">guess_record_type</a></code> to derive this
-from a dataset/origin column.</p></dd>
+<dd><p>Optional per-record label splitting the two detection processes.
+Records whose label is in <code>plot_types</code> are treated as
+<strong>vegetation plots</strong>. A vegetation plot is a complete floristic inventory at
+one spot (FIA, AIM, VegBank, ...), so absence there is strong evidence. Plot
+records are <em>deduplicated by coordinate</em>, because the many species-rows of one
+plot are a single survey event, not many. Each surviving plot point carries
+<code>plot_weight</code>. Plot records are also held out of the opportunistic frequency
+counts. <code>NULL</code> treats every record as opportunistic. See
+<code><a href="guess_record_type.html">guess_record_type</a></code> to derive this from a dataset/origin column.</p></dd>
 
 
 <dt id="arg-plot-types">plot_types<a class="anchor" aria-label="anchor" href="#arg-plot-types"></a></dt>
-<dd><p>labels in <code>record_type</code> that mark a plot (default
+<dd><p>Labels in <code>record_type</code> that mark a plot (default
 <code>"Plot"</code>, matched case-insensitively).</p></dd>
 
 
 <dt id="arg-plot-weight">plot_weight<a class="anchor" aria-label="anchor" href="#arg-plot-weight"></a></dt>
-<dd><p>per-record weight for a deduplicated plot point (default
-<code>1</code> - the ceiling of the opportunistic weights, which sit in \((0, 1]\);
-raise it to let plots dominate further).</p></dd>
+<dd><p>Per-record weight for a deduplicated plot point (default <code>1</code>,
+the ceiling of the opportunistic weights, which sit in \((0, 1]\)). Raise it to
+let plots dominate further.</p></dd>
 
 
 <dt id="arg-basis">basis<a class="anchor" aria-label="anchor" href="#arg-basis"></a></dt>
-<dd><p>optional per-record <code>basisOfRecord</code> labels (as from
-<code><a href="gbif_records.html">gbif_records</a></code>); used to up-weight deliberate collections.</p></dd>
+<dd><p>Optional per-record <code>basisOfRecord</code> labels (as from
+<code><a href="gbif_records.html">gbif_records</a></code>). Used to give more weight to deliberate collections.</p></dd>
 
 
 <dt id="arg-basis-weights">basis_weights<a class="anchor" aria-label="anchor" href="#arg-basis-weights"></a></dt>
-<dd><p>named multipliers applied per opportunistic record by its
-<code>basis</code> (default <code>c(PRESERVED_SPECIMEN = 1.5)</code> - a herbarium specimen
-marks survey effort ~50% more strongly than an iNaturalist photo). Any basis not
-named here is neutral (1); the \(n_j \ge 5\) floor keeps even a boosted
+<dd><p>Named multipliers applied per opportunistic record by its
+<code>basis</code> (default <code>c(PRESERVED_SPECIMEN = 1.5)</code>, because a herbarium
+specimen marks survey effort ~50% more strongly than an iNaturalist photo). Any
+basis not named here is neutral (1). The \(n_j \ge 5\) floor keeps even a boosted
 opportunistic weight below the plot ceiling.</p></dd>
 
 
 <dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
-<dd><p>optional per-species weights: a <code>data.frame</code> as returned by
+<dd><p>Optional per-species weights. Give a <code>data.frame</code> as returned by
 <code><a href="survey_weights.html">survey_weights</a></code> (matched on <code>species</code>), a named numeric vector,
-or <code>NULL</code> to compute them from <code>domain</code>/<code>min_records</code>/<code>p</code>/<code>damp</code>.
-Applied to the opportunistic records only.</p></dd>
+or <code>NULL</code> to compute them from
+<code>domain</code>/<code>min_records</code>/<code>p</code>/<code>damp</code>. Applied to the opportunistic
+records only.</p></dd>
 
 
 <dt id="arg-domain-min-records-p-damp">domain, min_records, p, damp<a class="anchor" aria-label="anchor" href="#arg-domain-min-records-p-damp"></a></dt>
-<dd><p>passed to <code><a href="survey_weights.html">survey_weights</a></code> when
+<dd><p>Passed to <code><a href="survey_weights.html">survey_weights</a></code> when
 <code>weights</code> is <code>NULL</code>. Records of any species absent from the weight set
-- below the floor, or omitted by the caller - are dropped from the field.</p></dd>
+are dropped from the field. This covers species below the floor and species omitted
+by the caller.</p></dd>
 
 
 <dt id="arg-trunc">trunc<a class="anchor" aria-label="anchor" href="#arg-trunc"></a></dt>
-<dd><p>kernel support in units of \(\sigma\) (default <code>4</code>).</p></dd>
+<dd><p>Kernel support in units of \(\sigma\) (default <code>4</code>).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>an object of class <code>survey_field</code>: a list with <code>coords</code>,
+    <p>An object of class <code>survey_field</code>. It is a list with <code>coords</code>,
   <code>species</code> (plot points labelled <code>"__plot__"</code>), per-record <code>w</code>,
   <code>sigma</code>, <code>trunc</code>, the opportunistic per-species <code>weights</code> table and
   <code>plot_weight</code>.</p>

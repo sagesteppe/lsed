@@ -2,10 +2,10 @@
 
 The summary route
 ([`nb_binormal`](https://sagesteppe.github.io/lsed/reference/nb_binormal.md))
-anchors an entire decision curve to a single reported PR-AUC, almost
-always a point estimate with no stated uncertainty. This propagates a
-plausible *spread* in that PR-AUC into a band on the net-benefit curve,
-extending
+anchors an entire decision curve to a single reported PR-AUC. That value
+is almost always a point estimate with no stated uncertainty. This
+function propagates a plausible *spread* in that PR-AUC into a band on
+the net-benefit curve. It extends
 [`ap_scalar_to_prev`](https://sagesteppe.github.io/lsed/reference/ap_scalar_to_prev.md)
 from a point reconstruction to an interval one.
 
@@ -60,36 +60,36 @@ nb_binormal_band(
 
 ## Value
 
-A data frame with one row per `pt`: `pt`, the central curve `nb`, and
-`lower` (plus `upper` when `side = "both"`). The fitted separations are
-attached as attribute `"mu"` (named `central`, `lower`, and `upper` when
-two-sided).
+A data frame with one row per `pt`. Its columns are `pt`, the central
+curve `nb`, and `lower` (plus `upper` when `side = "both"`). The fitted
+separations are attached as attribute `"mu"`, named `central`, `lower`,
+and `upper` when two-sided.
 
 ## Details
 
-The perturbation is anchored on the PR-AUC scale, not on `mu` directly:
-a fixed shift in `mu` has no stable meaning across taxa or prevalences,
-whereas a spread in PR-AUC is what replicate train/evaluation partitions
+The perturbation is anchored on the PR-AUC scale, not on `mu` directly.
+A fixed shift in `mu` has no stable meaning across taxa or prevalences.
+A spread in PR-AUC is what replicate train/evaluation partitions
 actually show. The reported PR-AUC and its `spread`-perturbed endpoints
 are each converted to a binormal separation by inverting
 [`ap_binormal`](https://sagesteppe.github.io/lsed/reference/ap_binormal.md)
-at the evaluation prevalence `pi0`, then read off
+at the evaluation prevalence `pi0`. They are then read off
 [`nb_binormal`](https://sagesteppe.github.io/lsed/reference/nb_binormal.md)
 at the target prevalence. Because `nb_binormal` is monotone increasing
 in `mu`, the PR-AUC endpoints map straight to the band edges.
 
 This is a *plausibility* band (a sensitivity analysis over an assumed
-PR-AUC spread), not a confidence interval: with only a reported PR-AUC
+PR-AUC spread), not a confidence interval. With only a reported PR-AUC
 there is no sampling distribution. Calibrate `spread` from replicate
-models when you have them; see
+models when you have them. See
 [`nb_exact_ci`](https://sagesteppe.github.io/lsed/reference/nb_exact_ci.md)
 for the model-free sampling band when raw predictions are available.
 
 Only a *lower* band is returned by default, matching
-[`nb_exact_ci`](https://sagesteppe.github.io/lsed/reference/nb_exact_ci.md):
-in decision-curve analysis the decision-relevant uncertainty is the
-downside – whether the model could be worse than a default strategy. Use
-`side = "both"` for upper and lower edges.
+[`nb_exact_ci`](https://sagesteppe.github.io/lsed/reference/nb_exact_ci.md).
+In decision-curve analysis the decision-relevant uncertainty is the
+downside, meaning whether the model could be worse than a default
+strategy. Use `side = "both"` for upper and lower edges.
 
 ## See also
 

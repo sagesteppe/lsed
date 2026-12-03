@@ -2,7 +2,7 @@
 
 Adds a correction surface to predicted suitability and clamps to a valid
 range. The correction is typically defined only inside the AOA (see
-`residual_krige`); `outside` controls what happens to cells with no
+`residual_krige`). `outside` controls what happens to cells with no
 correction.
 
 ## Usage
@@ -29,13 +29,14 @@ apply_residual_correction(
 
 - clamp:
 
-  Range to clamp the corrected values to (default `c(0, 1)`; `NULL` to
-  skip).
+  Range to clamp the corrected values to. The default is `c(0, 1)`, and
+  `NULL` skips clamping.
 
 - outside:
 
-  What to do where `correction` is `NA`: `"keep"` the original
-  prediction uncorrected (default), or `"na"` to blank those cells.
+  What to do where `correction` is `NA`. Use `"keep"` to leave the
+  original prediction uncorrected (the default), or `"na"` to blank
+  those cells.
 
 ## Value
 

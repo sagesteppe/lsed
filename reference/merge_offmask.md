@@ -1,12 +1,13 @@
 # Reconcile watershed labels with off-mask suitable cells
 
-Post-watershed assembly: take the raw watershed segmentation `seg` and
-the suitability `mask`, drop the watershed's zero/negative background,
-and give an identity to suitable cells the watershed left unlabelled
-(those that drained off-mask, i.e. small patches with no interior pit)
-via a rook's-case (4-connected) component pass. Those fallback component
-ids are shifted above the maximum watershed label so the two id spaces
-never collide, then layered under the watershed labels with
+This is the post-watershed assembly. It takes the raw watershed
+segmentation `seg` and the suitability `mask`, and drops the watershed's
+zero/negative background. It gives an identity to suitable cells the
+watershed left unlabelled (those that drained off-mask, i.e. small
+patches with no interior pit) via a rook's-case (4-connected) component
+pass. Those fallback component ids are shifted above the maximum
+watershed label so the two id spaces never collide. They are then
+layered under the watershed labels with
 [`terra::cover`](https://rspatial.github.io/terra/reference/cover.html)
 and clipped back to the mask.
 
@@ -25,7 +26,7 @@ merge_offmask(seg, mask)
 
 - mask:
 
-  A logical `SpatRaster`: `TRUE` on suitable cells.
+  A logical `SpatRaster`, `TRUE` on suitable cells.
 
 ## Value
 

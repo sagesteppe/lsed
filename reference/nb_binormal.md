@@ -4,7 +4,7 @@ Net benefit read off an equal-variance binormal ROC (separation `mu`) at
 the operating point whose slope equals the cost ratio
 `((1 - pi) / pi) * (pt / (1 - pt))`. Because it always uses the optimal
 cutoff, this is the calibration-*independent*, best-achievable net
-benefit for that ROC – the summary-metric counterpart of
+benefit for that ROC. It is the summary-metric counterpart of
 [`nb_exact`](https://sagesteppe.github.io/lsed/reference/nb_exact.md).
 
 ## Usage

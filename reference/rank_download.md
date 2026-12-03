@@ -1,12 +1,12 @@
 # Acquire every external input for the unit ranking (download module)
 
-The data-acquisition half of the unit ranking, kept separate from the
-calculation so the slow, network-bound, API-dependent work runs once and
-its outputs can be re-used. It overlaps the two big pulls: GBIF's bulk
-download is **requested** first (and prepared server-side while we
-wait), the OSM road/trail network is fetched in that window, and only
-then do we come **back** to collect the finished GBIF archive - so the
-GBIF prep time is spent fetching OSM, not idling.
+The data-acquisition half of the unit ranking. It is kept separate from
+the calculation, so the slow, network-bound, API-dependent work runs
+once and its outputs can be re-used. It overlaps the two large
+downloads. GBIF's bulk download is **requested** first and prepared
+server-side while we wait. The OSM road/trail network is fetched in that
+window. Only then do we come **back** to collect the finished GBIF
+archive. The GBIF prep time is therefore spent fetching OSM, not idling.
 
 ## Usage
 
@@ -35,12 +35,12 @@ rank_download(
 
 - origin:
 
-  trip origin for accessibility - sf point or `c(lon, lat)` (see
+  Trip origin for accessibility, as an sf point or `c(lon, lat)` (see
   [`osm_network_for`](https://sagesteppe.github.io/lsed/reference/osm_network_for.md)).
 
 - crs:
 
-  planar working CRS (metres); defaults to the units' CRS.
+  Planar working CRS (metres). Defaults to the units' CRS.
 
 - taxon_key, basis, year_from, coord_uncertainty_max:
 
@@ -49,23 +49,24 @@ rank_download(
 
 - gbif_path, osm_path:
 
-  output GeoPackages for the records and the network.
+  Output GeoPackages for the records and the network.
 
 - eps_km, buffer_m:
 
-  cluster-scoping for the OSM pull
+  Cluster-scoping for the OSM pull
   ([`osm_network_for`](https://sagesteppe.github.io/lsed/reference/osm_network_for.md)).
 
 - ...:
 
-  further arguments to
+  Further arguments to
   [`osm_network_for`](https://sagesteppe.github.io/lsed/reference/osm_network_for.md)
   (e.g. `connect_roads`, `endpoint`, `contact`, `pause`).
 
 ## Value
 
-a list: `records` (GBIF sf), `network` (OSM sf), `origin` (sf point),
-`clusters`, and `doi` - everything the calculation step needs.
+A list with `records` (GBIF sf), `network` (OSM sf), `origin` (sf
+point), `clusters`, and `doi`. This is everything the calculation step
+needs.
 
 ## Details
 

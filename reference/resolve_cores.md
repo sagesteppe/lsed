@@ -2,12 +2,12 @@
 
 Shared helper for the bootstrap routines
 ([`nb_exact_ci`](https://sagesteppe.github.io/lsed/reference/nb_exact_ci.md),
-`bootstrap_correction`). Defaults a `NULL` request to
-`getOption("mc.cores", 1L)`, caps it at the number of independent jobs,
-forces serial on Windows
-([`mclapply`](https://rdrr.io/r/parallel/mclapply.html) cannot fork
-there) and honours `_R_CHECK_LIMIT_CORES_` (set during R CMD check and
-vignette knitting), which caps usable cores at 2.
+`bootstrap_correction`). It defaults a `NULL` request to
+`getOption("mc.cores", 1L)` and caps it at the number of independent
+jobs. It forces serial on Windows, because
+[`mclapply`](https://rdrr.io/r/parallel/mclapply.html) cannot fork
+there. It also honours `_R_CHECK_LIMIT_CORES_`, which is set during R
+CMD check and vignette knitting and caps usable cores at 2.
 
 ## Usage
 

@@ -9,12 +9,12 @@
 (costDist), rescaled to \([0, 1]\). Sources are burned into
 the friction as zero-cost targets. With tile = TRUE the work is split into
 buffered regions around source clusters (cluster_region_extents) and
-mosaicked by minimum cost, keeping large domains in memory; the buffer and the
+mosaicked by minimum cost, keeping large domains in memory. The buffer and the
 min-mosaic absorb tile-edge effects."><meta property="og:description" content="Accumulated least-cost distance from sources over a friction surface
 (costDist), rescaled to \([0, 1]\). Sources are burned into
 the friction as zero-cost targets. With tile = TRUE the work is split into
 buffered regions around source clusters (cluster_region_extents) and
-mosaicked by minimum cost, keeping large domains in memory; the buffer and the
+mosaicked by minimum cost, keeping large domains in memory. The buffer and the
 min-mosaic absorb tile-edge effects."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
@@ -57,7 +57,7 @@ min-mosaic absorb tile-edge effects."><meta property="og:image" content="https:/
 (<code><a href="https://rspatial.github.io/terra/reference/costDist.html" class="external-link">costDist</a></code>), rescaled to \([0, 1]\). Sources are burned into
 the friction as zero-cost targets. With <code>tile = TRUE</code> the work is split into
 buffered regions around source clusters (<code><a href="cluster_region_extents.html">cluster_region_extents</a></code>) and
-mosaicked by minimum cost, keeping large domains in memory; the buffer and the
+mosaicked by minimum cost, keeping large domains in memory. The buffer and the
 min-mosaic absorb tile-edge effects.</p>
     </div>
 
@@ -81,36 +81,36 @@ min-mosaic absorb tile-edge effects.</p>
 
 
 <dl><dt id="arg-friction">friction<a class="anchor" aria-label="anchor" href="#arg-friction"></a></dt>
-<dd><p>movement-cost <code>SpatRaster</code> (e.g. <code><a href="build_resistance.html">build_resistance</a></code>
-or <code><a href="tobler_friction.html">tobler_friction</a></code>); values must be positive.</p></dd>
+<dd><p>Movement-cost <code>SpatRaster</code> (e.g. <code><a href="build_resistance.html">build_resistance</a></code>
+or <code><a href="tobler_friction.html">tobler_friction</a></code>). Values must be positive.</p></dd>
 
 
 <dt id="arg-sources">sources<a class="anchor" aria-label="anchor" href="#arg-sources"></a></dt>
-<dd><p>source features (<span class="pkg">sf</span>/<code>SpatVector</code>): occupied populations
-for <strong>Dr</strong>, the road/trail network for <strong>A</strong>.</p></dd>
+<dd><p>Source features (<span class="pkg">sf</span> or <code>SpatVector</code>). Use occupied
+populations for <strong>Dr</strong> and the road/trail network for <strong>A</strong>.</p></dd>
 
 
 <dt id="arg-template">template<a class="anchor" aria-label="anchor" href="#arg-template"></a></dt>
-<dd><p>output grid (defaults to <code>friction</code>).</p></dd>
+<dd><p>Output grid (defaults to <code>friction</code>).</p></dd>
 
 
 <dt id="arg-tile">tile<a class="anchor" aria-label="anchor" href="#arg-tile"></a></dt>
-<dd><p>split into buffered regions around source clusters (default
+<dd><p>Split into buffered regions around source clusters (default
 <code>FALSE</code>).</p></dd>
 
 
 <dt id="arg-k-buffer-m-max-cells-seed">k, buffer_m, max_cells, seed<a class="anchor" aria-label="anchor" href="#arg-k-buffer-m-max-cells-seed"></a></dt>
-<dd><p>tiling controls, passed to
+<dd><p>Tiling controls, passed to
 <code><a href="cluster_region_extents.html">cluster_region_extents</a></code> (<code>res_m</code> is taken from <code>friction</code>).</p></dd>
 
 
 <dt id="arg-invert">invert<a class="anchor" aria-label="anchor" href="#arg-invert"></a></dt>
-<dd><p>if <code>TRUE</code>, return \(1 - \tilde d\) (near/accessible = high).</p></dd>
+<dd><p>If <code>TRUE</code>, return \(1 - \tilde d\) (near/accessible = high).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>a single-layer <code>SpatRaster</code> on \([0, 1]\).</p>
+    <p>A single-layer <code>SpatRaster</code> on \([0, 1]\).</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

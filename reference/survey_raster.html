@@ -6,10 +6,10 @@
     }
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Render the field to a raster view — survey_raster"><meta name="description" content="Evaluates \(S(x)\) at the cell centres of a template, tile by tile. This is a
-view of the continuous model at a chosen resolution, not the model itself -
-call it again at a different resolution for a different view."><meta property="og:description" content="Evaluates \(S(x)\) at the cell centres of a template, tile by tile. This is a
-view of the continuous model at a chosen resolution, not the model itself -
-call it again at a different resolution for a different view."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+view of the continuous model at a chosen resolution, not the model itself.
+Call it again at a different resolution for a different view."><meta property="og:description" content="Evaluates \(S(x)\) at the cell centres of a template, tile by tile. This is a
+view of the continuous model at a chosen resolution, not the model itself.
+Call it again at a different resolution for a different view."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -48,8 +48,8 @@ call it again at a different resolution for a different view."><meta property="o
 
     <div class="ref-description section level2">
     <p>Evaluates \(S(x)\) at the cell centres of a template, tile by tile. This is a
-<em>view</em> of the continuous model at a chosen resolution, not the model itself -
-call it again at a different resolution for a different view.</p>
+<em>view</em> of the continuous model at a chosen resolution, not the model itself.
+Call it again at a different resolution for a different view.</p>
     </div>
 
     <div class="section level2">
@@ -71,49 +71,51 @@ call it again at a different resolution for a different view.</p>
 
 
 <dl><dt id="arg-field">field<a class="anchor" aria-label="anchor" href="#arg-field"></a></dt>
-<dd><p>a <code>survey_field</code>.</p></dd>
+<dd><p>A <code>survey_field</code>.</p></dd>
 
 
 <dt id="arg-template">template<a class="anchor" aria-label="anchor" href="#arg-template"></a></dt>
-<dd><p>a <span class="pkg">terra</span> <code>SpatRaster</code> whose geometry/CRS to match, or an
-<code>SpatExtent</code>; required alongside <code>res</code> when no template raster is given.</p></dd>
+<dd><p>A <span class="pkg">terra</span> <code>SpatRaster</code> whose geometry/CRS to match, or an
+<code>SpatExtent</code>. It is required alongside <code>res</code> when no template raster is
+given.</p></dd>
 
 
 <dt id="arg-res">res<a class="anchor" aria-label="anchor" href="#arg-res"></a></dt>
-<dd><p>cell size in map units when building from an extent (ignored if
+<dd><p>Cell size in map units when building from an extent (ignored if
 <code>template</code> is a <code>SpatRaster</code>).</p></dd>
 
 
 <dt id="arg-rescale">rescale<a class="anchor" aria-label="anchor" href="#arg-rescale"></a></dt>
-<dd><p>one of <code>"quantile"</code> (divide by the <code>q</code> quantile, clamped
-to 1; the default - <code>"max"</code> is hostage to a single survey hotspot, which
-flattens all other structure), <code>"max"</code> (divide by the max) or <code>"none"</code>,
-to bring the view onto \([0, 1]\).</p></dd>
+<dd><p>One of <code>"quantile"</code>, <code>"max"</code> or <code>"none"</code>, used to bring
+the view onto \([0, 1]\). <code>"quantile"</code> (the default) divides by the <code>q</code>
+quantile, clamped to 1. <code>"max"</code> divides by the max, but it is hostage to a
+single survey hotspot, which flattens all other structure. <code>"none"</code> applies no
+rescaling.</p></dd>
 
 
 <dt id="arg-q">q<a class="anchor" aria-label="anchor" href="#arg-q"></a></dt>
-<dd><p>upper quantile for <code>rescale = "quantile"</code> (default <code>0.95</code>: about
-the top 5 percent of the surface saturates to 1, giving the sparsity surface its
-fullest dynamic range without one hotspot owning the scale).</p></dd>
+<dd><p>Upper quantile for <code>rescale = "quantile"</code> (default <code>0.95</code>). About
+the top 5 percent of the surface saturates to 1. This gives the sparsity surface
+its fullest dynamic range without one hotspot owning the scale.</p></dd>
 
 
 <dt id="arg-invert">invert<a class="anchor" aria-label="anchor" href="#arg-invert"></a></dt>
-<dd><p>if <code>TRUE</code>, return survey <em>sparsity</em> \(1 - \tilde S\)
-(requires a <code>rescale</code> other than <code>"none"</code>); this is the form the
+<dd><p>If <code>TRUE</code>, return survey <em>sparsity</em> \(1 - \tilde S\)
+(requires a <code>rescale</code> other than <code>"none"</code>). This is the form the
 <code>RankIndex</code> consumes.</p></dd>
 
 
 <dt id="arg-filename">filename<a class="anchor" aria-label="anchor" href="#arg-filename"></a></dt>
-<dd><p>optional output path (written via <code><a href="https://rspatial.github.io/terra/reference/writeRaster.html" class="external-link">terra::writeRaster</a></code>).</p></dd>
+<dd><p>Optional output path (written via <code><a href="https://rspatial.github.io/terra/reference/writeRaster.html" class="external-link">terra::writeRaster</a></code>).</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>passed to <code><a href="https://rspatial.github.io/terra/reference/writeRaster.html" class="external-link">terra::writeRaster</a></code>.</p></dd>
+<dd><p>Passed to <code><a href="https://rspatial.github.io/terra/reference/writeRaster.html" class="external-link">terra::writeRaster</a></code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>a single-layer <code>SpatRaster</code>.</p>
+    <p>A single-layer <code>SpatRaster</code>.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

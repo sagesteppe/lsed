@@ -29,8 +29,8 @@ residual_variogram(
 - cutoff, width:
 
   Passed to
-  [`variogram`](https://r-spatial.github.io/gstat/reference/variogram.html);
-  defaults let gstat choose.
+  [`variogram`](https://r-spatial.github.io/gstat/reference/variogram.html).
+  The defaults let gstat choose.
 
 - model:
 

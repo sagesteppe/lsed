@@ -1,9 +1,9 @@
 # Build an isotropic resistance (friction) surface
 
-Lifted from safeHavens `buildResistanceSurface()` (terra-only). Sums
-weighted, optional layers - water features, terrain ruggedness, habitat
-and any extras - into a per-cell cost of movement, clamped to a floor of
-1 and stored as integer. Feed the result to
+Lifted from safeHavens `buildResistanceSurface()` (terra-only). It sums
+weighted, optional layers into a per-cell cost of movement. The layers
+are water features, terrain ruggedness, habitat and any extras. The cost
+is clamped to a floor of 1 and stored as integer. Feed the result to
 [`cost_distance`](https://sagesteppe.github.io/lsed/reference/cost_distance.md)
 for **Dr**.
 
@@ -36,36 +36,36 @@ build_resistance(
 
 - resistance_surface:
 
-  optional precomputed resistance; if given, the builder arguments are
-  ignored (geometry must match `base_raster`).
+  Optional precomputed resistance. If given, the builder arguments are
+  ignored, and its geometry must match `base_raster`.
 
 - oceans, lakes, rivers:
 
-  binary (0/1) `SpatRaster`s of water features.
+  Binary (0/1) `SpatRaster`s of water features.
 
 - tri:
 
-  continuous terrain-ruggedness `SpatRaster` (z-scored internally).
+  Continuous terrain-ruggedness `SpatRaster` (z-scored internally).
 
 - habitat:
 
-  continuous `SpatRaster` whose *high* values raise cost; for a
-  dispersal surface pass inverted suitability (e.g. `1 - suitability`)
+  Continuous `SpatRaster` whose *high* values raise cost. For a
+  dispersal surface, pass inverted suitability (e.g. `1 - suitability`)
   so movement through good habitat is cheap.
 
 - w_ocean, w_lakes, w_rivers, w_tri, w_habitat:
 
-  weights applied to each layer.
+  Weights applied to each layer.
 
 - addtl_r:
 
-  extra `SpatRaster` stack; `addtl_w` their weights (same length as
-  `terra::nlyr(addtl_r)`).
+  Extra `SpatRaster` stack. `addtl_w` holds their weights, with the same
+  length as `terra::nlyr(addtl_r)`.
 
 - addtl_w:
 
-  see `addtl_r`.
+  See `addtl_r`.
 
 ## Value
 
-an integer `SpatRaster` of movement cost (minimum 1).
+An integer `SpatRaster` of movement cost (minimum 1).

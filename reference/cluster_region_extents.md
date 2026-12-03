@@ -1,9 +1,10 @@
 # Cluster sources into buffered, cell-capped regions for tiled cost distance
 
 Lifted from the `Ecoloradense` cost-distance script. Builds `k` kmeans
-clusters of the source points, then recursively bisects any cluster
-whose bounding-box+buffer exceeds `max_cells`; returns one `SpatExtent`
-per leaf. `seed` fixes the kmeans so splits are reproducible.
+clusters of the source points. It then recursively bisects any cluster
+whose bounding-box+buffer exceeds `max_cells`, and returns one
+`SpatExtent` per leaf. `seed` fixes the kmeans so splits are
+reproducible.
 
 ## Usage
 
@@ -26,25 +27,25 @@ cluster_region_extents(
 
 - k:
 
-  initial kmeans clusters.
+  Initial kmeans clusters.
 
 - buffer_m:
 
-  buffer (metres) added around each cluster's bbox.
+  Buffer (metres) added around each cluster's bbox.
 
 - max_cells:
 
-  cap on a leaf's cropped-extent cell count; `NULL` disables recursion
-  (exactly `k` clusters).
+  Cap on a leaf's cropped-extent cell count. `NULL` disables recursion,
+  giving exactly `k` clusters.
 
 - res_m:
 
-  raster resolution (metres/cell); required when `max_cells` is set.
+  Raster resolution (metres/cell). Required when `max_cells` is set.
 
 - seed:
 
-  kmeans seed; `NULL` leaves the RNG untouched.
+  Kmeans seed. `NULL` leaves the RNG untouched.
 
 ## Value
 
-a list of `SpatExtent`.
+A list of `SpatExtent`.

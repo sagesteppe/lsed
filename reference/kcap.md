@@ -1,10 +1,10 @@
 # Geometric k-means cap on a cell set
 
 Split a set of cells into `ceil(n / capn)` compact pieces, each at or
-below `capn` cells, by k-means on cell (col, row) positions; `k` is
-bumped up until no cluster exceeds the cap (k-means targets equal sizes
-but does not bound them). Sets under the cap pass through as a single
-piece.
+below `capn` cells, by k-means on cell (col, row) positions. `k` is
+increased until no cluster exceeds the cap, because k-means targets
+equal sizes but does not bound them. Sets under the cap pass through as
+a single piece.
 
 ## Usage
 
@@ -20,7 +20,7 @@ kcap(gc, capn, nc)
 
 - capn:
 
-  Maximum pieces size in cells.
+  Maximum piece size in cells.
 
 - nc:
 

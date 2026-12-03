@@ -1,10 +1,11 @@
 # Subdivide oversized patches by suitability banding
 
-For each patch larger than `trig_ac` acres: cut cells into fixed
-suitability *bands* on the raw surface, find same-band connected pieces,
-snap sub-threshold pieces into their highest-band contiguous neighbour
-([`snap_pieces`](https://sagesteppe.github.io/lsed/reference/snap_pieces.md)),
-then geometrically cap any surviving unit above `cap_cells`
+Each patch larger than `trig_ac` acres is processed in four steps. Its
+cells are cut into fixed suitability *bands* on the raw surface.
+Same-band connected pieces are found. Sub-threshold pieces are snapped
+into their highest-band contiguous neighbour
+([`snap_pieces`](https://sagesteppe.github.io/lsed/reference/snap_pieces.md)).
+Any surviving unit above `cap_cells` is then geometrically capped
 ([`kcap`](https://sagesteppe.github.io/lsed/reference/kcap.md)). Patches
 at or below `trig_ac` pass through as a single unit. Units are numbered
 sequentially across all patches.

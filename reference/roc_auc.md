@@ -26,13 +26,12 @@ Scalar ROC-AUC, or `NA_real_` if a class is absent.
 
 ## Note
 
-ROC-AUC is a discrimination *diagnostic* – the probability a random
-presence outscores a random absence – not a decision-curve
-reconstruction anchor. On species-distribution models it is easily
-inflated by easy, far-from-suitable absences the model rejects for free,
-so a curve rebuilt from it can oversell and disappoint on
-ground-truthing. To reconstruct a prevalence-corrected decision curve,
-anchor on a PR-AUC
+ROC-AUC is a discrimination *diagnostic*. It is the probability a random
+presence outscores a random absence, not a decision-curve reconstruction
+anchor. On species-distribution models it is easily inflated by easy,
+far-from-suitable absences that the model rejects for free, so a curve
+rebuilt from it can oversell and disappoint on ground-truthing. To
+reconstruct a prevalence-corrected decision curve, anchor on a PR-AUC
 ([`pr_auc`](https://sagesteppe.github.io/lsed/reference/pr_auc.md)) and
 pass it to
 [`ap_scalar_to_prev`](https://sagesteppe.github.io/lsed/reference/ap_scalar_to_prev.md)

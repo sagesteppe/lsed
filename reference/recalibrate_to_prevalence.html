@@ -5,11 +5,11 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Recalibrate predicted probabilities to a target prevalence (logit shift) — recalibrate_to_prevalence"><meta name="description" content="Shift predictions on the logit scale from their observed prevalence
-p_obs to a target prevalence pi, leaving relative ordering intact:
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Recalibrate predicted probabilities to a target prevalence (logit shift) — recalibrate_to_prevalence"><meta name="description" content="Shift predictions on the logit scale from their observed prevalence p_obs to a
+target prevalence pi, leaving relative ordering intact. The shift is
 plogis(logit(prob) - logit(p_obs) + logit(pi)). Inputs are clamped with
-clamp to keep the logits finite."><meta property="og:description" content="Shift predictions on the logit scale from their observed prevalence
-p_obs to a target prevalence pi, leaving relative ordering intact:
+clamp to keep the logits finite."><meta property="og:description" content="Shift predictions on the logit scale from their observed prevalence p_obs to a
+target prevalence pi, leaving relative ordering intact. The shift is
 plogis(logit(prob) - logit(p_obs) + logit(pi)). Inputs are clamped with
 clamp to keep the logits finite."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -49,8 +49,8 @@ clamp to keep the logits finite."><meta property="og:image" content="https://sag
     </div>
 
     <div class="ref-description section level2">
-    <p>Shift predictions on the logit scale from their observed prevalence
-<code>p_obs</code> to a target prevalence <code>pi</code>, leaving relative ordering intact:
+    <p>Shift predictions on the logit scale from their observed prevalence <code>p_obs</code> to a
+target prevalence <code>pi</code>, leaving relative ordering intact. The shift is
 <code>plogis(logit(prob) - logit(p_obs) + logit(pi))</code>. Inputs are clamped with
 <code><a href="clamp.html">clamp</a></code> to keep the logits finite.</p>
     </div>

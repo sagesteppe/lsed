@@ -5,13 +5,15 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Survey-intensity surface (the S term) as a continuous Gaussian field — survey"><meta name="description" content="Builds the manuscript's survey intensity term S, a
-survey-effort surface, from target-group occurrence records (a GBIF pull of
-co-occurring taxa), as a continuous field of the landscape rather than a grid.
-The estimator is a weighted sum of isotropic Gaussian kernels, one per record:"><meta property="og:description" content="Builds the manuscript's survey intensity term S, a
-survey-effort surface, from target-group occurrence records (a GBIF pull of
-co-occurring taxa), as a continuous field of the landscape rather than a grid.
-The estimator is a weighted sum of isotropic Gaussian kernels, one per record:"><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Survey-intensity surface (the S term) as a continuous Gaussian field — survey"><meta name="description" content="Builds the manuscript's survey intensity term S, a survey-effort
+surface. It is built from target-group occurrence records (a GBIF pull of
+co-occurring taxa), as a continuous field of the landscape rather than a grid. The
+estimator is a weighted sum of isotropic Gaussian kernels, one per record, as
+follows."><meta property="og:description" content="Builds the manuscript's survey intensity term S, a survey-effort
+surface. It is built from target-group occurrence records (a GBIF pull of
+co-occurring taxa), as a continuous field of the landscape rather than a grid. The
+estimator is a weighted sum of isotropic Gaussian kernels, one per record, as
+follows."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -49,10 +51,11 @@ The estimator is a weighted sum of isotropic Gaussian kernels, one per record:">
     </div>
 
     <div class="ref-description section level2">
-    <p>Builds the manuscript's <strong>survey intensity</strong> term <code>S</code>, a
-survey-effort surface, from target-group occurrence records (a GBIF pull of
-co-occurring taxa), as a continuous field of the landscape rather than a grid.
-The estimator is a weighted sum of isotropic Gaussian kernels, one per record:</p>
+    <p>Builds the manuscript's <strong>survey intensity</strong> term <code>S</code>, a survey-effort
+surface. It is built from target-group occurrence records (a GBIF pull of
+co-occurring taxa), as a continuous field of the landscape rather than a grid. The
+estimator is a weighted sum of isotropic Gaussian kernels, one per record, as
+follows.</p>
     </div>
 
 
@@ -62,35 +65,34 @@ The estimator is a weighted sum of isotropic Gaussian kernels, one per record:</
       \exp\!\Big(-\frac{\lVert x - p_{ij} \rVert^2}{2\sigma^2}\Big),$$</p>
 <p>where \(p_{ij}\) is record \(i\) of species \(j\), \(\sigma\) is the
 single search-radius bandwidth, and \(w_j\) is a per-species weight.</p>
-<p><strong>Why it is built this way</strong></p><ul><li><p><em>Gridless / resolution-free.</em> \(S(x)\) is a closed-form function
-    of position, defined everywhere. Points are <strong>never</strong> binned to a grid
-    before modelling; the model <em>is</em> the kernel sum. A raster is only ever a
-    downstream <em>view</em> of the field, rendered at whatever resolution the user
-    asks for (<code><a href="survey_raster.html">survey_raster</a></code>), and two resolutions are two views of
-    one model.</p></li>
-<li><p><em>Additive across species.</em> The outer sum is over species, so each
-    taxon contributes an independent layer \(w_j K_j(x)\). A species can be added
-    or dropped by adding/subtracting its term; <code><a href="eval_survey.html">eval_survey</a></code> can be
+<p><strong>Why it is built this way</strong></p><ul><li><p><em>Gridless / resolution-free.</em> \(S(x)\) is a closed-form function of
+    position, defined everywhere. Points are <strong>never</strong> binned to a grid before
+    modelling. The model <em>is</em> the kernel sum. A raster is only ever a downstream
+    <em>view</em> of the field, rendered at whatever resolution the user asks for
+    (<code><a href="survey_raster.html">survey_raster</a></code>). Two resolutions are two views of one model.</p></li>
+<li><p><em>Additive across species.</em> The outer sum is over species, so each taxon
+    contributes an independent layer \(w_j K_j(x)\). A species can be added or
+    dropped by adding or subtracting its term. <code><a href="eval_survey.html">eval_survey</a></code> can be
     restricted to a subset of species to recover any single layer.</p></li>
 <li><p><em>Inverse-frequency weighting, domain-corrected</em> (see
-    <code><a href="survey_weights.html">survey_weights</a></code>). Common taxa are uninformative about <em>effort</em>
-    (they are everywhere); a record of a seldom-collected taxon marks a careful
+    <code><a href="survey_weights.html">survey_weights</a></code>). Common taxa are uninformative about <em>effort</em>,
+    because they are everywhere. A record of a seldom-collected taxon marks a careful
     search. Let \(n_j\) be the record count and \(\varphi_j\) the proportion of
     the species' <strong>p95 bounding box</strong> that falls inside the domain. The
-    effective in-domain frequency is \(f_j = n_j / \varphi_j\) and
-    \(w_j = (\varphi_j / n_j)^{\mathrm{damp}}\). The \(\varphi_j\) correction
-    stops a species whose range merely clips the domain edge from looking
-    spuriously rare (and so over-weighted). Because \(\varphi_j \le 1 \le n_j\),
-    the raw weight \(w_j \in (0, 1]\) needs no cap: a fully-in-domain singleton
-    earns the maximum weight 1, a common or edge-clipping taxon decays toward 0.</p></li>
-</ul><p><strong>Direction into the index.</strong> Well-surveyed ground is <em>less</em> likely to
-hide an undocumented population, so the <code>RankIndex</code> wants survey
-<em>sparsity</em>: render with <code>invert = TRUE</code> to get \(1 - \tilde S\), high
-where nobody has looked.</p>
-<p><span class="pkg">terra</span> for the raster view and <span class="pkg">sf</span> for the p95-box/domain overlap. The
-kernel is truncated at <code>trunc</code>\(\,\sigma\) (tails below \(e^{-8}\) at
-<code>trunc = 4</code>) and evaluated with a tiled bounding-box prefilter, so no
-kd-tree dependency and no \(k\)-neighbour cap - the sum is exact to the tail.</p>
+    effective in-domain frequency is \(f_j = n_j / \varphi_j\), and \(w_j =
+    (\varphi_j / n_j)^{\mathrm{damp}}\). The \(\varphi_j\) correction stops a
+    species whose range merely clips the domain edge from looking spuriously rare
+    (and so over-weighted). Because \(\varphi_j \le 1 \le n_j\), the raw weight
+    \(w_j \in (0, 1]\) needs no cap. A fully-in-domain singleton earns the maximum
+    weight 1. A common or edge-clipping taxon decays toward 0.</p></li>
+</ul><p><strong>Direction into the index.</strong> Well-surveyed ground is <em>less</em> likely to hide
+an undocumented population, so the <code>RankIndex</code> wants survey <em>sparsity</em>.
+Render with <code>invert = TRUE</code> to get \(1 - \tilde S\), which is high where
+nobody has looked.</p>
+<p><span class="pkg">terra</span> is used for the raster view and <span class="pkg">sf</span> for the p95-box/domain overlap.
+The kernel is truncated at <code>trunc</code>\(\,\sigma\) (tails below \(e^{-8}\) at
+<code>trunc = 4</code>) and evaluated with a tiled bounding-box prefilter. This needs no
+kd-tree dependency and no \(k\)-neighbour cap, and the sum is exact to the tail.</p>
     </div>
 
   </main></div>

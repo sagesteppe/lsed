@@ -1,14 +1,14 @@
 # Delineate patches by marker-controlled watershed
 
 Binarise `pr` at `sens_spec`, then split the suitable network with a
-marker-controlled watershed on the *inverted* surface (high-probability
-cores become pits; necks shallower than `delta` are merged by depression
-filling, surviving pits seed the watershed). Suitable cells that drain
-off-mask (small patches with no interior pit) keep an identity through a
-rook's-case (4-connected) component fallback, so none are dropped.
-Patches at or below `min_area` m^2 are removed as un-surveyable slivers.
-Watershed intermediates are written to `rdir` so a partial re-run can
-reuse finished steps.
+marker-controlled watershed on the *inverted* surface. High-probability
+cores become pits. Necks shallower than `delta` are merged by depression
+filling, and the surviving pits seed the watershed. Suitable cells that
+drain off-mask (small patches with no interior pit) keep an identity
+through a rook's-case (4-connected) component fallback, so none are
+dropped at this stage. Patches at or below `min_area` m^2 are then
+removed as un-surveyable slivers. Watershed intermediates are written to
+`rdir` so a partial re-run can reuse finished steps.
 
 ## Usage
 
@@ -24,7 +24,7 @@ delineate_patches(pr, sens_spec, delta, min_area, rdir)
 
 - sens_spec:
 
-  Suitable-habitat threshold in probability units; cells `>= sens_spec`
+  Suitable-habitat threshold in probability units. Cells `>= sens_spec`
   are suitable.
 
 - delta:

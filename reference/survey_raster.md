@@ -2,7 +2,7 @@
 
 Evaluates \\S(x)\\ at the cell centres of a template, tile by tile. This
 is a *view* of the continuous model at a chosen resolution, not the
-model itself - call it again at a different resolution for a different
+model itself. Call it again at a different resolution for a different
 view.
 
 ## Usage
@@ -24,48 +24,49 @@ survey_raster(
 
 - field:
 
-  a `survey_field`.
+  A `survey_field`.
 
 - template:
 
-  a terra `SpatRaster` whose geometry/CRS to match, or an `SpatExtent`;
-  required alongside `res` when no template raster is given.
+  A terra `SpatRaster` whose geometry/CRS to match, or an `SpatExtent`.
+  It is required alongside `res` when no template raster is given.
 
 - res:
 
-  cell size in map units when building from an extent (ignored if
+  Cell size in map units when building from an extent (ignored if
   `template` is a `SpatRaster`).
 
 - rescale:
 
-  one of `"quantile"` (divide by the `q` quantile, clamped to 1; the
-  default - `"max"` is hostage to a single survey hotspot, which
-  flattens all other structure), `"max"` (divide by the max) or
-  `"none"`, to bring the view onto \\\[0, 1\]\\.
+  One of `"quantile"`, `"max"` or `"none"`, used to bring the view onto
+  \\\[0, 1\]\\. `"quantile"` (the default) divides by the `q` quantile,
+  clamped to 1. `"max"` divides by the max, but it is hostage to a
+  single survey hotspot, which flattens all other structure. `"none"`
+  applies no rescaling.
 
 - q:
 
-  upper quantile for `rescale = "quantile"` (default `0.95`: about the
-  top 5 percent of the surface saturates to 1, giving the sparsity
+  Upper quantile for `rescale = "quantile"` (default `0.95`). About the
+  top 5 percent of the surface saturates to 1. This gives the sparsity
   surface its fullest dynamic range without one hotspot owning the
-  scale).
+  scale.
 
 - invert:
 
-  if `TRUE`, return survey *sparsity* \\1 - \tilde S\\ (requires a
-  `rescale` other than `"none"`); this is the form the `RankIndex`
+  If `TRUE`, return survey *sparsity* \\1 - \tilde S\\ (requires a
+  `rescale` other than `"none"`). This is the form the `RankIndex`
   consumes.
 
 - filename:
 
-  optional output path (written via
+  Optional output path (written via
   [`terra::writeRaster`](https://rspatial.github.io/terra/reference/writeRaster.html)).
 
 - ...:
 
-  passed to
+  Passed to
   [`terra::writeRaster`](https://rspatial.github.io/terra/reference/writeRaster.html).
 
 ## Value
 
-a single-layer `SpatRaster`.
+A single-layer `SpatRaster`.

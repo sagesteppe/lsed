@@ -2,8 +2,8 @@
 
 Average precision implied by an equal-variance binormal ROC with
 separation `mu` (so `TPR = pnorm(qnorm(FPR) + mu)`), integrated at
-prevalence `pi` by the trapezoid rule. This is the summary-metric route:
-pair it with
+prevalence `pi` by the trapezoid rule. This is the summary-metric route.
+Pair it with
 [`ap_scalar_to_prev`](https://sagesteppe.github.io/lsed/reference/ap_scalar_to_prev.md)
 to turn a single reported PR-AUC into a full, prevalence-corrected PR
 curve shape.

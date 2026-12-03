@@ -1,10 +1,11 @@
 # Recalibrate predicted probabilities to a target prevalence (logit shift)
 
 Shift predictions on the logit scale from their observed prevalence
-`p_obs` to a target prevalence `pi`, leaving relative ordering intact:
-`plogis(logit(prob) - logit(p_obs) + logit(pi))`. Inputs are clamped
-with [`clamp`](https://sagesteppe.github.io/lsed/reference/clamp.md) to
-keep the logits finite.
+`p_obs` to a target prevalence `pi`, leaving relative ordering intact.
+The shift is `plogis(logit(prob) - logit(p_obs) + logit(pi))`. Inputs
+are clamped with
+[`clamp`](https://sagesteppe.github.io/lsed/reference/clamp.md) to keep
+the logits finite.
 
 ## Usage
 

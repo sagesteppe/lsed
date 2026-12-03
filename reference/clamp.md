@@ -18,7 +18,7 @@ clamp(p, eps = 1e-06)
 
 - eps:
 
-  Small margin; values are clamped to `[eps, 1 - eps]`.
+  Small margin. Values are clamped to `[eps, 1 - eps]`.
 
 ## Value
 

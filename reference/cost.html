@@ -5,13 +5,13 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Dispersal and accessibility terms (Dg, Dr, A) by isotropic cost distance — cost"><meta name="description" content="The RankIndex distance terms, all on one terra-native, isotropic engine
-(no gdistance/raster): a friction surface plus
-costDist from a set of sources, tiled so large domains stay
-in memory."><meta property="og:description" content="The RankIndex distance terms, all on one terra-native, isotropic engine
-(no gdistance/raster): a friction surface plus
-costDist from a set of sources, tiled so large domains stay
-in memory."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Dispersal and accessibility terms (Dg, Dr, A) by isotropic cost distance — cost"><meta name="description" content="The RankIndex distance terms all use one terra-native, isotropic engine, with
+no gdistance or raster dependency. The engine is a friction surface plus
+costDist from a set of sources. It is tiled so large domains
+stay in memory."><meta property="og:description" content="The RankIndex distance terms all use one terra-native, isotropic engine, with
+no gdistance or raster dependency. The engine is a friction surface plus
+costDist from a set of sources. It is tiled so large domains
+stay in memory."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -49,30 +49,32 @@ in memory."><meta property="og:image" content="https://sagesteppe.github.io/lsed
     </div>
 
     <div class="ref-description section level2">
-    <p>The <code>RankIndex</code> distance terms, all on one terra-native, isotropic engine
-(no <span class="pkg">gdistance</span>/<span class="pkg">raster</span>): a friction surface plus
-<code><a href="https://rspatial.github.io/terra/reference/costDist.html" class="external-link">costDist</a></code> from a set of sources, tiled so large domains stay
-in memory.</p>
+    <p>The <code>RankIndex</code> distance terms all use one terra-native, isotropic engine, with
+no <span class="pkg">gdistance</span> or <span class="pkg">raster</span> dependency. The engine is a friction surface plus
+<code><a href="https://rspatial.github.io/terra/reference/costDist.html" class="external-link">costDist</a></code> from a set of sources. It is tiled so large domains
+stay in memory.</p>
     </div>
 
 
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
 
-<ul><li><p><strong>Dg</strong> - geographic distance from a known population:
-    <code><a href="geo_distance.html">geo_distance</a></code> (straight-line <code><a href="https://rspatial.github.io/terra/reference/distance.html" class="external-link">distance</a></code> to the
-    nearest source).</p></li>
-<li><p><strong>Dr</strong> - resistance distance: <code><a href="build_resistance.html">build_resistance</a></code> friction
-    -&gt; <code><a href="cost_distance.html">cost_distance</a></code> from occupied populations.</p></li>
-<li><p><strong>A</strong> - accessibility: <code><a href="tobler_friction.html">tobler_friction</a></code> (walking cost) -&gt;
-    <code><a href="cost_distance.html">cost_distance</a></code> from the road/trail network.</p></li>
-</ul><p>All three return a surface rescaled to \([0, 1]\); because the index rewards
-<em>short</em> distance / <em>easy</em> access, pass <code>invert = TRUE</code> for the
-\(1 - \tilde d\) form the index consumes.</p>
+<ul><li><p><strong>Dg</strong>, the geographic distance from a known population.
+    <code><a href="geo_distance.html">geo_distance</a></code> returns the straight-line
+    <code><a href="https://rspatial.github.io/terra/reference/distance.html" class="external-link">distance</a></code> to the nearest source.</p></li>
+<li><p><strong>Dr</strong>, the resistance distance from occupied populations.
+    <code><a href="build_resistance.html">build_resistance</a></code> makes the friction surface and
+    <code><a href="cost_distance.html">cost_distance</a></code> accumulates cost over it.</p></li>
+<li><p><strong>A</strong>, accessibility. <code><a href="tobler_friction.html">tobler_friction</a></code> gives a walking-cost
+    friction surface, and <code><a href="cost_distance.html">cost_distance</a></code> accumulates it from the
+    road/trail network.</p></li>
+</ul><p>All three return a surface rescaled to \([0, 1]\). The index rewards <em>short</em>
+distance and <em>easy</em> access, so pass <code>invert = TRUE</code> to get the
+\(1 - \tilde d\) form it consumes.</p>
 <p><code><a href="build_resistance.html">build_resistance()</a></code> is lifted from <span class="pkg">safeHavens</span>
-(<code>buildResistanceSurface</code>); the tiling (<code><a href="cluster_region_extents.html">cluster_region_extents</a></code>,
-mosaic-by-min) is lifted from the <code>Ecoloradense</code> cost-distance script. Both
-are terra/sf only - the lift adds no dependency beyond <span class="pkg">terra</span>, <span class="pkg">sf</span>.</p>
+(<code>buildResistanceSurface</code>). The tiling (<code><a href="cluster_region_extents.html">cluster_region_extents</a></code>,
+mosaic-by-min) is lifted from the <code>Ecoloradense</code> cost-distance script. Both use
+only <span class="pkg">terra</span> and <span class="pkg">sf</span>, so the lift adds no further dependency.</p>
     </div>
 
   </main></div>

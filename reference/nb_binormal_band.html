@@ -5,15 +5,15 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Plausibility band for a binormal net-benefit curve from PR-AUC uncertainty — nb_binormal_band"><meta name="description" content="The summary route (nb_binormal) anchors an entire decision curve
-to a single reported PR-AUC, almost always a point estimate with no stated
-uncertainty. This propagates a plausible spread in that PR-AUC into a band
-on the net-benefit curve, extending ap_scalar_to_prev from a point
-reconstruction to an interval one."><meta property="og:description" content="The summary route (nb_binormal) anchors an entire decision curve
-to a single reported PR-AUC, almost always a point estimate with no stated
-uncertainty. This propagates a plausible spread in that PR-AUC into a band
-on the net-benefit curve, extending ap_scalar_to_prev from a point
-reconstruction to an interval one."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Plausibility band for a binormal net-benefit curve from PR-AUC uncertainty — nb_binormal_band"><meta name="description" content="The summary route (nb_binormal) anchors an entire decision curve to a
+single reported PR-AUC. That value is almost always a point estimate with no stated
+uncertainty. This function propagates a plausible spread in that PR-AUC into a
+band on the net-benefit curve. It extends ap_scalar_to_prev from a
+point reconstruction to an interval one."><meta property="og:description" content="The summary route (nb_binormal) anchors an entire decision curve to a
+single reported PR-AUC. That value is almost always a point estimate with no stated
+uncertainty. This function propagates a plausible spread in that PR-AUC into a
+band on the net-benefit curve. It extends ap_scalar_to_prev from a
+point reconstruction to an interval one."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -51,11 +51,11 @@ reconstruction to an interval one."><meta property="og:image" content="https://s
     </div>
 
     <div class="ref-description section level2">
-    <p>The summary route (<code><a href="nb_binormal.html">nb_binormal</a></code>) anchors an entire decision curve
-to a single reported PR-AUC, almost always a point estimate with no stated
-uncertainty. This propagates a plausible <em>spread</em> in that PR-AUC into a band
-on the net-benefit curve, extending <code><a href="ap_scalar_to_prev.html">ap_scalar_to_prev</a></code> from a point
-reconstruction to an interval one.</p>
+    <p>The summary route (<code><a href="nb_binormal.html">nb_binormal</a></code>) anchors an entire decision curve to a
+single reported PR-AUC. That value is almost always a point estimate with no stated
+uncertainty. This function propagates a plausible <em>spread</em> in that PR-AUC into a
+band on the net-benefit curve. It extends <code><a href="ap_scalar_to_prev.html">ap_scalar_to_prev</a></code> from a
+point reconstruction to an interval one.</p>
     </div>
 
     <div class="section level2">
@@ -110,30 +110,30 @@ the PR-AUC.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A data frame with one row per <code>pt</code>: <code>pt</code>, the central curve
-  <code>nb</code>, and <code>lower</code> (plus <code>upper</code> when <code>side = "both"</code>).
-  The fitted separations are attached as attribute <code>"mu"</code> (named
-  <code>central</code>, <code>lower</code>, and <code>upper</code> when two-sided).</p>
+    <p>A data frame with one row per <code>pt</code>. Its columns are <code>pt</code>, the
+  central curve <code>nb</code>, and <code>lower</code> (plus <code>upper</code> when
+  <code>side = "both"</code>). The fitted separations are attached as attribute
+  <code>"mu"</code>, named <code>central</code>, <code>lower</code>, and <code>upper</code> when two-sided.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The perturbation is anchored on the PR-AUC scale, not on <code>mu</code> directly: a
-fixed shift in <code>mu</code> has no stable meaning across taxa or prevalences,
-whereas a spread in PR-AUC is what replicate train/evaluation partitions actually show.
-The reported PR-AUC and its <code>spread</code>-perturbed endpoints are each converted
-to a binormal separation by inverting <code><a href="ap_binormal.html">ap_binormal</a></code> at the evaluation
-prevalence <code>pi0</code>, then read off <code><a href="nb_binormal.html">nb_binormal</a></code> at the target
+    <p>The perturbation is anchored on the PR-AUC scale, not on <code>mu</code> directly. A fixed
+shift in <code>mu</code> has no stable meaning across taxa or prevalences. A spread in
+PR-AUC is what replicate train/evaluation partitions actually show. The reported
+PR-AUC and its <code>spread</code>-perturbed endpoints are each converted to a binormal
+separation by inverting <code><a href="ap_binormal.html">ap_binormal</a></code> at the evaluation prevalence
+<code>pi0</code>. They are then read off <code><a href="nb_binormal.html">nb_binormal</a></code> at the target
 prevalence. Because <code>nb_binormal</code> is monotone increasing in <code>mu</code>, the
 PR-AUC endpoints map straight to the band edges.</p>
-<p>This is a <em>plausibility</em> band (a sensitivity analysis over an assumed
-PR-AUC spread), not a confidence interval: with only a reported PR-AUC there is
-no sampling distribution. Calibrate <code>spread</code> from replicate models when you
-have them; see <code><a href="nb_exact_ci.html">nb_exact_ci</a></code> for the model-free sampling band when
-raw predictions are available.</p>
-<p>Only a <em>lower</em> band is returned by default, matching
-<code><a href="nb_exact_ci.html">nb_exact_ci</a></code>: in decision-curve analysis the decision-relevant
-uncertainty is the downside – whether the model could be worse than a default
-strategy. Use <code>side = "both"</code> for upper and lower edges.</p>
+<p>This is a <em>plausibility</em> band (a sensitivity analysis over an assumed PR-AUC
+spread), not a confidence interval. With only a reported PR-AUC there is no sampling
+distribution. Calibrate <code>spread</code> from replicate models when you have them. See
+<code><a href="nb_exact_ci.html">nb_exact_ci</a></code> for the model-free sampling band when raw predictions are
+available.</p>
+<p>Only a <em>lower</em> band is returned by default, matching <code><a href="nb_exact_ci.html">nb_exact_ci</a></code>.
+In decision-curve analysis the decision-relevant uncertainty is the downside, meaning
+whether the model could be worse than a default strategy. Use <code>side = "both"</code>
+for upper and lower edges.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

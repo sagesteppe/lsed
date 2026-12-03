@@ -25,10 +25,10 @@ residual_krige(
 
 - newdata:
 
-  Where to predict: an `sf` point layer, or a `terra` `SpatRaster`
+  Where to predict, as an `sf` point layer or a `terra` `SpatRaster`
   template (non-`NA` cell centres are used and a raster is returned).
-  Keep raster templates coarse - kriging every cell of a fine grid is
-  expensive.
+  Keep raster templates coarse, because kriging every cell of a fine
+  grid is expensive.
 
 - resid:
 
@@ -40,8 +40,8 @@ residual_krige(
 
 - aoa:
 
-  Area-of-applicability restricting where the correction is produced: a
-  `SpatRaster` dissimilarity-index surface (in-AOA where
+  Area of applicability restricting where the correction is produced.
+  Use a `SpatRaster` dissimilarity-index surface (in-AOA where
   `di <= aoa_thresh`) or an `sf`/`SpatVector` polygon (see
   `restrict_to_aoa`). `NULL` predicts everywhere in `newdata`.
 
@@ -58,5 +58,5 @@ residual_krige(
 ## Value
 
 `newdata` with the kriged correction (`var1.pred`) and variance
-(`var1.var`); a `SpatRaster` of both when `newdata` is a raster.
-Locations outside `aoa` are dropped (points) or `NA` (raster).
+(`var1.var`). A `SpatRaster` of both is returned when `newdata` is a
+raster. Locations outside `aoa` are dropped (points) or `NA` (raster).

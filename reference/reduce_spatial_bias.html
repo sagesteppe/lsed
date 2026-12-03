@@ -6,16 +6,16 @@
     }
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Residual-kriging bias correction of a prediction raster, end to end — reduce_spatial_bias"><meta name="description" content="The single entry point for the correction pipeline. Given points carrying signed
-residuals (from point_residuals), it fits a variogram, krige the residuals
-onto newdata (optionally as a bootstrap ensemble for uncertainty), and adds
+residuals (from point_residuals), it fits a variogram and kriges the residuals
+onto newdata, optionally as a bootstrap ensemble for uncertainty. It then adds
 the resulting correction surface back onto pred. When the residuals show no
-spatial structure (a pure-nugget variogram) there is nothing to interpolate: the
-function warns and returns pred unchanged."><meta property="og:description" content="The single entry point for the correction pipeline. Given points carrying signed
-residuals (from point_residuals), it fits a variogram, krige the residuals
-onto newdata (optionally as a bootstrap ensemble for uncertainty), and adds
+spatial structure (a pure-nugget variogram), there is nothing to interpolate. The
+function then warns and returns pred unchanged."><meta property="og:description" content="The single entry point for the correction pipeline. Given points carrying signed
+residuals (from point_residuals), it fits a variogram and kriges the residuals
+onto newdata, optionally as a bootstrap ensemble for uncertainty. It then adds
 the resulting correction surface back onto pred. When the residuals show no
-spatial structure (a pure-nugget variogram) there is nothing to interpolate: the
-function warns and returns pred unchanged."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+spatial structure (a pure-nugget variogram), there is nothing to interpolate. The
+function then warns and returns pred unchanged."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -54,11 +54,11 @@ function warns and returns pred unchanged."><meta property="og:image" content="h
 
     <div class="ref-description section level2">
     <p>The single entry point for the correction pipeline. Given points carrying signed
-residuals (from <code>point_residuals</code>), it fits a variogram, krige the residuals
-onto <code>newdata</code> (optionally as a bootstrap ensemble for uncertainty), and adds
+residuals (from <code>point_residuals</code>), it fits a variogram and kriges the residuals
+onto <code>newdata</code>, optionally as a bootstrap ensemble for uncertainty. It then adds
 the resulting correction surface back onto <code>pred</code>. When the residuals show no
-spatial structure (a pure-nugget variogram) there is nothing to interpolate: the
-function warns and returns <code>pred</code> unchanged.</p>
+spatial structure (a pure-nugget variogram), there is nothing to interpolate. The
+function then warns and returns <code>pred</code> unchanged.</p>
     </div>
 
     <div class="section level2">
@@ -92,9 +92,9 @@ function warns and returns <code>pred</code> unchanged.</p>
 
 
 <dt id="arg-newdata">newdata<a class="anchor" aria-label="anchor" href="#arg-newdata"></a></dt>
-<dd><p>Where to krige the correction: an <code>sf</code> point layer or, more
-usually, a coarse <code>terra</code> <code>SpatRaster</code> template. Kriging every cell of
-a fine grid is expensive, so keep this coarser than <code>pred</code>.</p></dd>
+<dd><p>Where to krige the correction, as an <code>sf</code> point layer or, more
+usually, a coarse <code>terra</code> <code>SpatRaster</code> template. Kriging every cell of a
+fine grid is expensive, so keep this coarser than <code>pred</code>.</p></dd>
 
 
 <dt id="arg-pred">pred<a class="anchor" aria-label="anchor" href="#arg-pred"></a></dt>
@@ -107,7 +107,7 @@ a fine grid is expensive, so keep this coarser than <code>pred</code>.</p></dd>
 
 
 <dt id="arg-aoa">aoa<a class="anchor" aria-label="anchor" href="#arg-aoa"></a></dt>
-<dd><p>Area-of-applicability restricting where the correction is produced: a
+<dd><p>Area of applicability restricting where the correction is produced. Use a
 <code>SpatRaster</code> dissimilarity-index (DI) surface (in-AOA where
 <code>di &lt;= aoa_thresh</code>, the package convention) or an <code>sf</code>/<code>SpatVector</code>
 polygon. <code>NULL</code> predicts everywhere in <code>newdata</code>.</p></dd>
@@ -128,8 +128,8 @@ correction and its standard deviation is returned for uncertainty.</p></dd>
 
 
 <dt id="arg-cores">cores<a class="anchor" aria-label="anchor" href="#arg-cores"></a></dt>
-<dd><p>Worker processes for the bootstrap (see <code>bootstrap_correction</code>);
-ignored unless <code>bootstrap = TRUE</code>.</p></dd>
+<dd><p>Worker processes for the bootstrap (see <code>bootstrap_correction</code>).
+Ignored unless <code>bootstrap = TRUE</code>.</p></dd>
 
 
 <dt id="arg-vgm-model">vgm_model<a class="anchor" aria-label="anchor" href="#arg-vgm-model"></a></dt>
@@ -142,13 +142,13 @@ pure nugget (no spatial structure) and left uncorrected.</p></dd>
 
 
 <dt id="arg-clamp">clamp<a class="anchor" aria-label="anchor" href="#arg-clamp"></a></dt>
-<dd><p>Range to clamp the corrected values to (default <code>c(0, 1)</code>;
-<code>NULL</code> to skip).</p></dd>
+<dd><p>Range to clamp the corrected values to. The default is <code>c(0, 1)</code>,
+and <code>NULL</code> skips clamping.</p></dd>
 
 
 <dt id="arg-outside">outside<a class="anchor" aria-label="anchor" href="#arg-outside"></a></dt>
-<dd><p>What to do where the correction is <code>NA</code> (outside the AOA):
-<code>"keep"</code> the original prediction (default) or <code>"na"</code> to blank it.</p></dd>
+<dd><p>What to do where the correction is <code>NA</code> (outside the AOA). Use
+<code>"keep"</code> for the original prediction (default) or <code>"na"</code> to blank it.</p></dd>
 
 
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>

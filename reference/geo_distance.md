@@ -12,7 +12,7 @@ geo_distance(sources, template, invert = FALSE)
 
 - sources:
 
-  source features (sf/`SpatVector`; points, lines or polys).
+  Source features (sf or `SpatVector`), as points, lines or polygons.
 
 - template:
 
@@ -20,8 +20,8 @@ geo_distance(sources, template, invert = FALSE)
 
 - invert:
 
-  if `TRUE`, return \\1 - \tilde d\\ (near = high), the index form.
+  If `TRUE`, return \\1 - \tilde d\\ (near = high), the index form.
 
 ## Value
 
-a single-layer `SpatRaster` on \\\[0, 1\]\\.
+A single-layer `SpatRaster` on \\\[0, 1\]\\.

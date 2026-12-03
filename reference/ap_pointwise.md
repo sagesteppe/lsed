@@ -3,7 +3,7 @@
 Average precision computed directly from point-level predictions,
 case-weighted to a target landscape prevalence with
 [`reweight`](https://sagesteppe.github.io/lsed/reference/reweight.md).
-Recall is prevalence-invariant; precision is not, so re-pricing the
+Recall is prevalence-invariant. Precision is not, so re-pricing the
 weights re-prices the PR curve. This is the exact route, used whenever
 the full `(truth, prob)` pairs are available.
 

@@ -2,10 +2,10 @@
 
 Runs `fn` over the elements of `groups` (one per patch) with
 [`mclapply`](https://rdrr.io/r/parallel/mclapply.html) when `cores > 1`,
-else `lapply`. mclapply forks (copy-on-write), so the big shared vectors
-are not serialised; on Windows `cores > 1` degrades to serial
+else `lapply`. `mclapply` forks (copy-on-write), so the large shared
+vectors are not serialised. On Windows, `cores > 1` degrades to serial
 automatically. Output order always matches input order, so results stay
-deterministic regardless of cores.
+deterministic regardless of `cores`.
 
 ## Usage
 

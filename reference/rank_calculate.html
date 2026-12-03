@@ -5,14 +5,14 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Score units from the downloaded inputs (calculate module) — rank_calculate"><meta name="description" content="The calculation half of the unit ranking: given the data acquired by
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Score units from the downloaded inputs (calculate module) — rank_calculate"><meta name="description" content="The calculation half of the unit ranking. Given the data acquired by
 rank_download plus the on-disk surfaces, it computes every
 RankIndex term, samples the raster terms at the unit centroids, and combines
-them with rank_index. No network calls - it reads the files the
-download module wrote, so it is fast to re-run while tuning weights."><meta property="og:description" content="The calculation half of the unit ranking: given the data acquired by
+them with rank_index. It makes no network calls. It reads the files the
+download module wrote, so it is fast to re-run while tuning weights."><meta property="og:description" content="The calculation half of the unit ranking. Given the data acquired by
 rank_download plus the on-disk surfaces, it computes every
 RankIndex term, samples the raster terms at the unit centroids, and combines
-them with rank_index. No network calls - it reads the files the
+them with rank_index. It makes no network calls. It reads the files the
 download module wrote, so it is fast to re-run while tuning weights."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
@@ -51,10 +51,10 @@ download module wrote, so it is fast to re-run while tuning weights."><meta prop
     </div>
 
     <div class="ref-description section level2">
-    <p>The calculation half of the unit ranking: given the data acquired by
+    <p>The calculation half of the unit ranking. Given the data acquired by
 <code><a href="rank_download.html">rank_download</a></code> plus the on-disk surfaces, it computes every
 <code>RankIndex</code> term, samples the raster terms at the unit centroids, and combines
-them with <code><a href="rank_index.html">rank_index</a></code>. No network calls - it reads the files the
+them with <code><a href="rank_index.html">rank_index</a></code>. It makes no network calls. It reads the files the
 download module wrote, so it is fast to re-run while tuning weights.</p>
     </div>
 
@@ -90,90 +90,90 @@ download module wrote, so it is fast to re-run while tuning weights.</p>
 
 
 <dl><dt id="arg-patches">patches<a class="anchor" aria-label="anchor" href="#arg-patches"></a></dt>
-<dd><p><span class="pkg">sf</span> units to score (polygons or points); must carry
+<dd><p><span class="pkg">sf</span> units to score (polygons or points). They must carry
 <code>area_col</code> for <strong>C</strong>.</p></dd>
 
 
 <dt id="arg-occ">occ<a class="anchor" aria-label="anchor" href="#arg-occ"></a></dt>
-<dd><p>known-population points (<span class="pkg">sf</span>/<code>SpatVector</code>) - the sources for
-<strong>Dg</strong> and <strong>Dr</strong>.</p></dd>
+<dd><p>Known-population points (<span class="pkg">sf</span> or <code>SpatVector</code>). They are the
+sources for <strong>Dg</strong> and <strong>Dr</strong>.</p></dd>
 
 
 <dt id="arg-suitability">suitability<a class="anchor" aria-label="anchor" href="#arg-suitability"></a></dt>
-<dd><p>habitat-suitability <code>SpatRaster</code> (or path): the template for
-the raster terms and, inverted, the dispersal resistance.</p></dd>
+<dd><p>Habitat-suitability <code>SpatRaster</code> (or path). It is the
+template for the raster terms and, inverted, the dispersal resistance.</p></dd>
 
 
 <dt id="arg-records">records<a class="anchor" aria-label="anchor" href="#arg-records"></a></dt>
 <dd><p>GBIF <span class="pkg">sf</span> with <code>speciesKey</code> (and <code>basisOfRecord</code>) for
-<strong>S</strong>; <code>NULL</code> skips it.</p></dd>
+<strong>S</strong>. <code>NULL</code> skips it.</p></dd>
 
 
 <dt id="arg-network-origin">network, origin<a class="anchor" aria-label="anchor" href="#arg-network-origin"></a></dt>
-<dd><p>OSM road/trail <span class="pkg">sf</span> and the trip origin for <strong>A</strong>/
-<strong>C</strong>; <code>NULL</code> skips them.</p></dd>
+<dd><p>OSM road/trail <span class="pkg">sf</span> and the trip origin for <strong>A</strong> and
+<strong>C</strong>. <code>NULL</code> skips them.</p></dd>
 
 
 <dt id="arg-dem">dem<a class="anchor" aria-label="anchor" href="#arg-dem"></a></dt>
-<dd><p>optional elevation <code>SpatRaster</code> for the accessibility off-trail hop.</p></dd>
+<dd><p>Optional elevation <code>SpatRaster</code> for the accessibility off-trail hop.</p></dd>
 
 
 <dt id="arg-resistance">resistance<a class="anchor" aria-label="anchor" href="#arg-resistance"></a></dt>
-<dd><p>optional precomputed friction <code>SpatRaster</code> for <strong>Dr</strong>;
+<dd><p>Optional precomputed friction <code>SpatRaster</code> for <strong>Dr</strong>.
 <code>NULL</code> builds one from inverted suitability (<code><a href="build_resistance.html">build_resistance</a></code>).</p></dd>
 
 
 <dt id="arg-agg">agg<a class="anchor" aria-label="anchor" href="#arg-agg"></a></dt>
-<dd><p>integer factor to coarsen <code>suitability</code> by before the raster terms
-(default <code>10</code>); the ranking is sampled at centroids, so fine resolution is
+<dd><p>Integer factor to coarsen <code>suitability</code> by before the raster terms
+(default <code>10</code>). The ranking is sampled at centroids, so fine resolution is
 wasted here.</p></dd>
 
 
 <dt id="arg-area-col">area_col<a class="anchor" aria-label="anchor" href="#arg-area-col"></a></dt>
-<dd><p>unit-area column (acres) used by <strong>C</strong> (default <code>"acres"</code>).</p></dd>
+<dd><p>Unit-area column (acres) used by <strong>C</strong> (default <code>"acres"</code>).</p></dd>
 
 
 <dt id="arg-prob-col">prob_col<a class="anchor" aria-label="anchor" href="#arg-prob-col"></a></dt>
-<dd><p>unit column holding the model suitability to enter as a term
-<code>P</code> (default <code>"prob_mean"</code>); a more-suitable unit is likelier real
-habitat. <code>NULL</code> omits it.</p></dd>
+<dd><p>Unit column holding the model suitability to enter as a term <code>P</code>
+(default <code>"prob_mean"</code>). A more-suitable unit is likelier real habitat.
+<code>NULL</code> omits it.</p></dd>
 
 
 <dt id="arg-sigma-target-area-k-w-habitat-speeds">sigma, target_area, k, w_habitat, speeds<a class="anchor" aria-label="anchor" href="#arg-sigma-target-area-k-w-habitat-speeds"></a></dt>
-<dd><p>term parameters passed through to
+<dd><p>Term parameters passed through to
 <code><a href="survey_surface.html">survey_surface</a></code> / <code><a href="complementarity.html">complementarity</a></code> /
 <code><a href="accessibility.html">accessibility</a></code> / <code><a href="build_resistance.html">build_resistance</a></code>.</p></dd>
 
 
 <dt id="arg-cap-q">cap_q<a class="anchor" aria-label="anchor" href="#arg-cap-q"></a></dt>
-<dd><p>upper quantile at which <strong>C</strong>'s raw assembly cost is clamped before
-the global rescale (default <code>0.95</code>; passed to <code><a href="complementarity.html">complementarity</a></code>).
-<code>NULL</code> disables the cap. See <code><a href="complementarity.html">complementarity</a></code> for why the tail is
-clamped.</p></dd>
+<dd><p>Upper quantile at which <strong>C</strong>'s raw assembly cost is clamped before
+the global rescale (default <code>0.95</code>). It is passed to
+<code><a href="complementarity.html">complementarity</a></code>. <code>NULL</code> disables the cap. See
+<code><a href="complementarity.html">complementarity</a></code> for why the tail is clamped.</p></dd>
 
 
 <dt id="arg-cores">cores<a class="anchor" aria-label="anchor" href="#arg-cores"></a></dt>
-<dd><p>fork workers for <strong>C</strong>'s per-unit distance loop (default
-<code>1</code>); passed to <code><a href="complementarity.html">complementarity</a></code>.</p></dd>
+<dd><p>Fork workers for <strong>C</strong>'s per-unit distance loop (default <code>1</code>).
+Passed to <code><a href="complementarity.html">complementarity</a></code>.</p></dd>
 
 
 <dt id="arg-cluster-eps-km">cluster_eps_km<a class="anchor" aria-label="anchor" href="#arg-cluster-eps-km"></a></dt>
-<dd><p>if set, compute <strong>A</strong>/<strong>C</strong> per spatial cluster
-(bbox) rather than on one domain-wide graph: units within this distance (km)
-share a cluster (<code><a href="cluster_patches.html">cluster_patches</a></code>), and each cluster is routed on its
-own small graph - all roads (for the drive-in) plus only that cluster's trails.
-<code>NULL</code> (default) uses a single graph. The per-cluster split is a big win when
-units are scattered; raw travel times are rescaled once, globally, so clusters
-stay comparable. Cross-cluster co-visitation is negligible at this separation.</p></dd>
+<dd><p>If set, compute <strong>A</strong> and <strong>C</strong> per spatial cluster
+(bbox) rather than on one domain-wide graph. Units within this distance (km) share
+a cluster (<code><a href="cluster_patches.html">cluster_patches</a></code>). Each cluster is routed on its own small
+graph, with all roads (for the drive-in) plus only that cluster's trails.
+<code>NULL</code> (default) uses a single graph. The per-cluster split reduces runtime when
+units are scattered. Raw travel times are rescaled once, globally, so clusters stay
+comparable. Cross-cluster co-visitation is negligible at this separation.</p></dd>
 
 
 <dt id="arg-cluster-buffer-m">cluster_buffer_m<a class="anchor" aria-label="anchor" href="#arg-cluster-buffer-m"></a></dt>
-<dd><p>buffer (m) around each cluster's bbox when selecting its
+<dd><p>Buffer (m) around each cluster's bbox when selecting its
 local trails (default <code>1500</code>).</p></dd>
 
 
 <dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
-<dd><p>per-term multipliers for <code><a href="rank_index.html">rank_index</a></code> (default equal).</p></dd>
+<dd><p>Per-term multipliers for <code><a href="rank_index.html">rank_index</a></code> (default equal).</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -184,9 +184,9 @@ local trails (default <code>1500</code>).</p></dd>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Terms are computed only when their inputs are supplied, so the ranking degrades
-gracefully: omit <code>records</code> to drop <strong>S</strong>, omit <code>network</code>/<code>origin</code>
-to drop <strong>A</strong>/<strong>C</strong>. <strong>Dg</strong>/<strong>Dr</strong> need only <code>occ</code> and
-<code>suitability</code>.</p>
+gracefully. Omit <code>records</code> to drop <strong>S</strong>. Omit <code>network</code> and
+<code>origin</code> to drop <strong>A</strong> and <strong>C</strong>. <strong>Dg</strong> and <strong>Dr</strong> need
+only <code>occ</code> and <code>suitability</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

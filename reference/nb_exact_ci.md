@@ -3,13 +3,13 @@
 Percentile bootstrap confidence limits for
 [`nb_exact`](https://sagesteppe.github.io/lsed/reference/nb_exact.md),
 following the extensions of Vickers et al. (2008). Resampling is
-*stratified by outcome* by default: presences and absences are resampled
-with replacement separately so \\n_1\\ and \\n_0\\ – and therefore the
+*stratified by outcome* by default. Presences and absences are resampled
+with replacement separately, so \\n_1\\ and \\n_0\\ stay fixed. The
 prevalence case weights
 ([`reweight`](https://sagesteppe.github.io/lsed/reference/reweight.md))
-– stay fixed. This keeps the interval consistent with the
-prevalence-invariant estimand, propagating only the sampling noise in
-the within-class positive rates rather than in the sample's own
+therefore stay fixed too. This keeps the interval consistent with the
+prevalence-invariant estimand. It propagates only the sampling noise in
+the within-class positive rates, not the noise in the sample's own
 prevalence.
 
 ## Usage
@@ -37,7 +37,7 @@ nb_exact_ci(
 - prob:
 
   Predicted probabilities, same length as `truth`. These are assumed
-  honest (evaluation set or cross-validated); the band quantifies
+  honest (evaluation set or cross-validated). The band quantifies
   precision, not optimism, and applies no overfit correction.
 
 - pi:
@@ -71,22 +71,23 @@ nb_exact_ci(
   Number of worker processes, capped at `B`. Defaults to
   `getOption("mc.cores", 1L)`, i.e. serial unless you opt in. Parallel
   replicates use [`mclapply`](https://rdrr.io/r/parallel/mclapply.html),
-  which forks on Unix-alikes only; on Windows, and in core-limited
+  which forks on Unix-alikes only. On Windows, and in core-limited
   environments such as `R CMD check` and vignette knitting, execution
   falls back to serial (or at most two cores) regardless of this
   argument.
 
 ## Value
 
-A data frame with one row per `pt`: the threshold `pt`, the point
-estimate `nb`, and `lower` (plus `upper` when `side = "both"`).
+A data frame with one row per `pt`. Its columns are the threshold `pt`,
+the point estimate `nb`, and `lower` (plus `upper` when
+`side = "both"`).
 
 ## Details
 
 Only a *lower* band is returned by default. In decision-curve analysis
 the operative question is whether the model is at least as good as the
 best default strategy (treat-all or treat-none), so the
-decision-relevant uncertainty is the downside; an upper limit changes no
+decision-relevant uncertainty is the downside. An upper limit changes no
 decision. Use `side = "both"` for a two-sided interval.
 
 Bootstrap replicates are evaluated with

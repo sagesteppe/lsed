@@ -5,14 +5,14 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Build the survey-intensity surface in one call — survey_surface"><meta name="description" content="The package's front door for the S term: weights the records
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Build the survey-intensity surface in one call — survey_surface"><meta name="description" content="The package's front door for the S term. It weights the records
 (survey_weights), assembles the continuous field
 (survey_field) and renders it to a raster view
-(survey_raster). The field is built once and never pre-binned; the
-raster is only a view at the resolution of template/res."><meta property="og:description" content="The package's front door for the S term: weights the records
+(survey_raster). The field is built once and never pre-binned. The
+raster is only a view at the resolution of template/res."><meta property="og:description" content="The package's front door for the S term. It weights the records
 (survey_weights), assembles the continuous field
 (survey_field) and renders it to a raster view
-(survey_raster). The field is built once and never pre-binned; the
+(survey_raster). The field is built once and never pre-binned. The
 raster is only a view at the resolution of template/res."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
@@ -51,10 +51,10 @@ raster is only a view at the resolution of template/res."><meta property="og:ima
     </div>
 
     <div class="ref-description section level2">
-    <p>The package's front door for the <code>S</code> term: weights the records
+    <p>The package's front door for the <code>S</code> term. It weights the records
 (<code><a href="survey_weights.html">survey_weights</a></code>), assembles the continuous field
 (<code><a href="survey_field.html">survey_field</a></code>) and renders it to a raster view
-(<code><a href="survey_raster.html">survey_raster</a></code>). The field is built once and never pre-binned; the
+(<code><a href="survey_raster.html">survey_raster</a></code>). The field is built once and never pre-binned. The
 raster is only a view at the resolution of <code>template</code>/<code>res</code>.</p>
     </div>
 
@@ -91,84 +91,83 @@ raster is only a view at the resolution of <code>template</code>/<code>res</code
 
 
 <dl><dt id="arg-coords">coords<a class="anchor" aria-label="anchor" href="#arg-coords"></a></dt>
-<dd><p>two-column matrix/data.frame of record coordinates (metres, in the
+<dd><p>Two-column matrix/data.frame of record coordinates (metres, in the
 domain's planar CRS).</p></dd>
 
 
 <dt id="arg-species">species<a class="anchor" aria-label="anchor" href="#arg-species"></a></dt>
-<dd><p>vector of species labels, one per record.</p></dd>
+<dd><p>Vector of species labels, one per record.</p></dd>
 
 
 <dt id="arg-template">template<a class="anchor" aria-label="anchor" href="#arg-template"></a></dt>
-<dd><p>a <span class="pkg">terra</span> <code>SpatRaster</code> (geometry/CRS matched) or a
-<code>SpatExtent</code>; with an extent, give <code>res</code>.</p></dd>
+<dd><p>A <span class="pkg">terra</span> <code>SpatRaster</code> (geometry/CRS matched) or a
+<code>SpatExtent</code>. With an extent, give <code>res</code>.</p></dd>
 
 
 <dt id="arg-res">res<a class="anchor" aria-label="anchor" href="#arg-res"></a></dt>
-<dd><p>cell size in map units when <code>template</code> is an extent.</p></dd>
+<dd><p>Cell size in map units when <code>template</code> is an extent.</p></dd>
 
 
 <dt id="arg-sigma">sigma<a class="anchor" aria-label="anchor" href="#arg-sigma"></a></dt>
-<dd><p>kernel bandwidth \(\sigma\) in metres (default <code>100</code>).</p></dd>
+<dd><p>Kernel bandwidth \(\sigma\) in metres (default <code>100</code>).</p></dd>
 
 
 <dt id="arg-domain">domain<a class="anchor" aria-label="anchor" href="#arg-domain"></a></dt>
-<dd><p>study-domain polygon for the p95-box correction (<span class="pkg">sf</span> /
-<code>SpatVector</code> / <code>SpatExtent</code>); defaults to <code>template</code>'s extent when
-<code>NULL</code> and a raster/extent is given.</p></dd>
+<dd><p>Study-domain polygon for the p95-box correction (<span class="pkg">sf</span> /
+<code>SpatVector</code> / <code>SpatExtent</code>). It defaults to <code>template</code>'s extent
+when <code>NULL</code> and a raster/extent is given.</p></dd>
 
 
 <dt id="arg-min-records-p-damp-trunc">min_records, p, damp, trunc<a class="anchor" aria-label="anchor" href="#arg-min-records-p-damp-trunc"></a></dt>
-<dd><p>passed to <code><a href="survey_weights.html">survey_weights</a></code> /
+<dd><p>Passed to <code><a href="survey_weights.html">survey_weights</a></code> /
 <code><a href="survey_field.html">survey_field</a></code>.</p></dd>
 
 
 <dt id="arg-record-type-plot-types-plot-weight">record_type, plot_types, plot_weight<a class="anchor" aria-label="anchor" href="#arg-record-type-plot-types-plot-weight"></a></dt>
-<dd><p>plot-vs-opportunistic handling, passed
+<dd><p>Plot-vs-opportunistic handling, passed
 to <code><a href="survey_field.html">survey_field</a></code>. If <code>record_type</code> is <code>NULL</code> but
 <code>origin</code> is given, it is derived with <code><a href="guess_record_type.html">guess_record_type</a></code>.</p></dd>
 
 
 <dt id="arg-basis-basis-weights">basis, basis_weights<a class="anchor" aria-label="anchor" href="#arg-basis-basis-weights"></a></dt>
-<dd><p>per-record <code>basisOfRecord</code> and its weight
-multipliers, passed to <code><a href="survey_field.html">survey_field</a></code> (default up-weights herbarium
+<dd><p>Per-record <code>basisOfRecord</code> and its weight
+multipliers, passed to <code><a href="survey_field.html">survey_field</a></code> (the default weights herbarium
 specimens 1.5x over observations).</p></dd>
 
 
 <dt id="arg-origin">origin<a class="anchor" aria-label="anchor" href="#arg-origin"></a></dt>
-<dd><p>optional dataset/origin labels (one per record); used only to infer
+<dd><p>Optional dataset/origin labels (one per record). Used only to infer
 <code>record_type</code> when that is not supplied.</p></dd>
 
 
 <dt id="arg-rescale-q">rescale, q<a class="anchor" aria-label="anchor" href="#arg-rescale-q"></a></dt>
-<dd><p>bring the view onto \([0, 1]\) (defaults <code>"quantile"</code>,
-<code>0.95</code>); see <code><a href="survey_raster.html">survey_raster</a></code>.</p></dd>
+<dd><p>Bring the view onto \([0, 1]\) (defaults <code>"quantile"</code>,
+<code>0.95</code>). See <code><a href="survey_raster.html">survey_raster</a></code>.</p></dd>
 
 
 <dt id="arg-invert">invert<a class="anchor" aria-label="anchor" href="#arg-invert"></a></dt>
-<dd><p>if <code>TRUE</code>, return survey <em>sparsity</em> \(1 - \tilde S\) - the
-form the <code>RankIndex</code> consumes (well-surveyed ground scores low). Default
+<dd><p>If <code>TRUE</code>, return survey <em>sparsity</em> \(1 - \tilde S\), the
+form the <code>RankIndex</code> consumes (well-surveyed ground scores low). The default
 <code>FALSE</code> returns the intensity surface \(S\) itself.</p></dd>
 
 
 <dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
-<dd><p>optional precomputed per-species weights (skips
-<code><a href="survey_weights.html">survey_weights</a></code>); see <code><a href="survey_field.html">survey_field</a></code>.</p></dd>
+<dd><p>Optional precomputed per-species weights (skips
+<code><a href="survey_weights.html">survey_weights</a></code>). See <code><a href="survey_field.html">survey_field</a></code>.</p></dd>
 
 
 <dt id="arg-filename">filename<a class="anchor" aria-label="anchor" href="#arg-filename"></a></dt>
-<dd><p>optional output path; <code>...</code> passes to
-<code><a href="https://rspatial.github.io/terra/reference/writeRaster.html" class="external-link">terra::writeRaster</a></code>.</p></dd>
+<dd><p>Optional output path. <code>...</code> passes to <code><a href="https://rspatial.github.io/terra/reference/writeRaster.html" class="external-link">terra::writeRaster</a></code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>further arguments passed to <code><a href="https://rspatial.github.io/terra/reference/writeRaster.html" class="external-link">terra::writeRaster</a></code> (via
+<dd><p>Further arguments passed to <code><a href="https://rspatial.github.io/terra/reference/writeRaster.html" class="external-link">terra::writeRaster</a></code> (via
 <code><a href="survey_raster.html">survey_raster</a></code>), e.g. <code>overwrite</code> or <code>gdal</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>a single-layer <code>SpatRaster</code> of \(S\) (or \(1 - \tilde S\) when
+    <p>A single-layer <code>SpatRaster</code> of \(S\) (or \(1 - \tilde S\) when
   <code>invert = TRUE</code>).</p>
     </div>
     <div class="section level2">
