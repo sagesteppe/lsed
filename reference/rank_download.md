@@ -1,6 +1,6 @@
-# Acquire every external input for the patch ranking (download module)
+# Acquire every external input for the unit ranking (download module)
 
-The data-acquisition half of the patch ranking, kept separate from the
+The data-acquisition half of the unit ranking, kept separate from the
 calculation so the slow, network-bound, API-dependent work runs once and
 its outputs can be re-used. It overlaps the two big pulls: GBIF's bulk
 download is **requested** first (and prepared server-side while we
@@ -31,7 +31,7 @@ rank_download(
 
 - patches:
 
-  sf patches (points/polygons) that scope both pulls.
+  sf units (points/polygons) that scope both pulls.
 
 - origin:
 
@@ -40,7 +40,7 @@ rank_download(
 
 - crs:
 
-  planar working CRS (metres); defaults to the patches' CRS.
+  planar working CRS (metres); defaults to the units' CRS.
 
 - taxon_key, basis, year_from, coord_uncertainty_max:
 

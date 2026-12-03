@@ -1,8 +1,8 @@
 # Reported precision-recall AUC (average precision) at the sample prevalence
 
 Average precision computed at the evaluation sample's own prevalence –
-the ordinary (unweighted) PR-AUC a model reports from its test set, and
-the precision-side sibling of the prevalence-invariant
+the ordinary (unweighted) PR-AUC a model reports from its evaluation
+set, and the precision-side sibling of the prevalence-invariant
 [`roc_auc`](https://sagesteppe.github.io/lsed/reference/roc_auc.md). It
 is exactly
 [`ap_pointwise`](https://sagesteppe.github.io/lsed/reference/ap_pointwise.md)

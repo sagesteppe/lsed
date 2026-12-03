@@ -6,10 +6,10 @@
     }
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Combine the RankIndex terms into a priority score — rank_index"><meta name="description" content="Assembles \(\text{Rank}(x) = D_g + D_r + S + A + C\) from whichever terms you
-supply. Each term is a per-patch vector (patches in the same order); the result is a
+supply. Each term is a per-unit vector (units in the same order); the result is a
 data.frame of the rescaled components plus the combined index and its
 rank."><meta property="og:description" content="Assembles \(\text{Rank}(x) = D_g + D_r + S + A + C\) from whichever terms you
-supply. Each term is a per-patch vector (patches in the same order); the result is a
+supply. Each term is a per-unit vector (units in the same order); the result is a
 data.frame of the rescaled components plus the combined index and its
 rank."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -50,7 +50,7 @@ rank."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo
 
     <div class="ref-description section level2">
     <p>Assembles \(\text{Rank}(x) = D_g + D_r + S + A + C\) from whichever terms you
-supply. Each term is a per-patch vector (patches in the same order); the result is a
+supply. Each term is a per-unit vector (units in the same order); the result is a
 data.frame of the rescaled components plus the combined <code>index</code> and its
 <code>rank</code>.</p>
     </div>
@@ -65,7 +65,7 @@ data.frame of the rescaled components plus the combined <code>index</code> and i
 
 
 <dl><dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>named per-patch term vectors, e.g. <code>Dg = dg, Dr = dr, S = s,
+<dd><p>named per-unit term vectors, e.g. <code>Dg = dg, Dr = dr, S = s,
 A = a, C = c</code>; all equal length. A single named list or data.frame may be passed
 instead.</p></dd>
 
@@ -94,12 +94,12 @@ supplied terms, partial is fine (unlisted terms get <code>1</code>).</p></dd>
     guarantees it.) Set <code>rescale = FALSE</code> to trust the inputs as-is.</p></li>
 <li><p><strong>Weighted.</strong> <code>weights</code> gives a per-term multiplier; unnamed terms
     default to <code>1</code> (all equal). The index is the <strong>weighted mean</strong> over
-    the terms present for a patch, so it stays in \([0,1]\) and is comparable
+    the terms present for a unit, so it stays in \([0,1]\) and is comparable
     however many terms are included.</p></li>
 <li><p><strong>Skippable.</strong> Only the terms you pass are used - drop <code>S</code> (or any
     other) simply by not supplying it.</p></li>
-<li><p><strong>NA-safe.</strong> A patch missing one term is scored on its remaining terms
-    (the weighted mean renormalises per row); a patch missing <em>every</em> term is
+<li><p><strong>NA-safe.</strong> A unit missing one term is scored on its remaining terms
+    (the weighted mean renormalises per row); a unit missing <em>every</em> term is
     <code>NA</code>.</p></li>
 </ul></div>
 

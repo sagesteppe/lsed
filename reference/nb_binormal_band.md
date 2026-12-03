@@ -69,7 +69,7 @@ two-sided).
 
 The perturbation is anchored on the PR-AUC scale, not on `mu` directly:
 a fixed shift in `mu` has no stable meaning across taxa or prevalences,
-whereas a spread in PR-AUC is what replicate train/test partitions
+whereas a spread in PR-AUC is what replicate train/evaluation partitions
 actually show. The reported PR-AUC and its `spread`-perturbed endpoints
 are each converted to a binormal separation by inverting
 [`ap_binormal`](https://sagesteppe.github.io/lsed/reference/ap_binormal.md)
@@ -79,7 +79,7 @@ at the target prevalence. Because `nb_binormal` is monotone increasing
 in `mu`, the PR-AUC endpoints map straight to the band edges.
 
 This is a *plausibility* band (a sensitivity analysis over an assumed
-PR-AUC spread), not a confidence interval: with only a reported scalar
+PR-AUC spread), not a confidence interval: with only a reported PR-AUC
 there is no sampling distribution. Calibrate `spread` from replicate
 models when you have them; see
 [`nb_exact_ci`](https://sagesteppe.github.io/lsed/reference/nb_exact_ci.md)

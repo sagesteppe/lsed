@@ -37,8 +37,8 @@ nb_exact_ci(
 - prob:
 
   Predicted probabilities, same length as `truth`. These are assumed
-  honest (held-out or cross-validated); the band quantifies precision,
-  not optimism, and applies no overfit correction.
+  honest (evaluation set or cross-validated); the band quantifies
+  precision, not optimism, and applies no overfit correction.
 
 - pi:
 

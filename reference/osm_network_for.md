@@ -1,6 +1,6 @@
-# Fetch an OSM network scoped to patch clusters, connected to an origin
+# Fetch an OSM network scoped to unit clusters, connected to an origin
 
-Pulls dense roads+trails only within boxes around each patch cluster
+Pulls dense roads+trails only within boxes around each unit cluster
 ([`cluster_patches`](https://sagesteppe.github.io/lsed/reference/cluster_patches.md)),
 plus a **roads-only** connective layer over the envelope of the origin
 and all clusters. The field office then drives in on one connected
@@ -44,7 +44,7 @@ osm_network_for(
 
 - crs:
 
-  planar CRS (metres) to work in; defaults to the patches' CRS.
+  planar CRS (metres) to work in; defaults to the units' CRS.
 
 - eps_km:
 

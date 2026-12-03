@@ -357,7 +357,7 @@ decision, so the lower edge is the one worth showing.
 
 ------------------------------------------------------------------------
 
-*Grimmett, L., Whitsed, R., & Horta, A. (2021). Presence-only species
-distribution models are sensitive to sample prevalence: Evaluating
-models using spatial prediction stability and accuracy metrics.
-**Ecography**, 44(9).*
+*Grimmett, L., Whitsed, R., & Horta, A. (2021). Creating virtual species
+to test species distribution models: the importance of landscape
+structure, dispersal and population processes. **Ecography**, 44,
+753-765. <https://doi.org/10.1111/ecog.05555>*

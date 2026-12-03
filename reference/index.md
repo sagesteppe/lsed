@@ -51,14 +51,14 @@ Decision-curve net benefit and its reference strategies.
   : Plausibility band for a binormal net-benefit curve from PR-AUC
   uncertainty
 - [`nb_treat_all()`](https://sagesteppe.github.io/lsed/reference/nb_treat_all.md)
-  : Net benefit of the treat-all (survey-everything) reference strategy
+  : Net benefit of the treat-all reference strategy
 
 ## Calibration
 
 Assess and shift the calibration of held-out predictions.
 
 - [`cox_calibration()`](https://sagesteppe.github.io/lsed/reference/cox_calibration.md)
-  : Cox calibration intercept and slope on held-out predictions
+  : Cox calibration intercept and slope on evaluation set predictions
 - [`recalibrate_to_prevalence()`](https://sagesteppe.github.io/lsed/reference/recalibrate_to_prevalence.md)
   : Recalibrate predicted probabilities to a target prevalence (logit
   shift)
@@ -89,11 +89,10 @@ assembled nearby.
   graph
 
 - [`accessibility()`](https://sagesteppe.github.io/lsed/reference/accessibility.md)
-  : Accessibility of patches over the network (A)
+  : Accessibility of units over the network (A)
 
 - [`complementarity()`](https://sagesteppe.github.io/lsed/reference/complementarity.md)
-  : Complementarity of patches: can a day's work be assembled nearby?
-  (C)
+  : Complementarity of units: can a day's work be assembled nearby? (C)
 
 - [`contract_network()`](https://sagesteppe.github.io/lsed/reference/contract_network.md)
   : Contract an OSM network to junction-to-junction edges
@@ -152,9 +151,9 @@ then compute all terms and combine them (calculate). Split so the slow,
 API-bound acquisition is reused while weights are tuned.
 
 - [`rank_download()`](https://sagesteppe.github.io/lsed/reference/rank_download.md)
-  : Acquire every external input for the patch ranking (download module)
+  : Acquire every external input for the unit ranking (download module)
 - [`rank_calculate()`](https://sagesteppe.github.io/lsed/reference/rank_calculate.md)
-  : Score patches from the downloaded inputs (calculate module)
+  : Score units from the downloaded inputs (calculate module)
 
 ## Data acquisition (GBIF & OSM)
 
@@ -170,12 +169,11 @@ download (for S) and the OSM road/trail network scoped to patch clusters
 - [`gbif_retrieve()`](https://sagesteppe.github.io/lsed/reference/gbif_retrieve.md)
   : Retrieve a requested GBIF download - stage 2 of 2
 - [`osm_network_for()`](https://sagesteppe.github.io/lsed/reference/osm_network_for.md)
-  : Fetch an OSM network scoped to patch clusters, connected to an
-  origin
+  : Fetch an OSM network scoped to unit clusters, connected to an origin
 - [`osm_access()`](https://sagesteppe.github.io/lsed/reference/osm_access.md)
   : Fetch the OSM access network (roads + trails) for a domain
 - [`cluster_patches()`](https://sagesteppe.github.io/lsed/reference/cluster_patches.md)
-  : Cluster patches into spatial groups
+  : Cluster units into spatial groups
 
 ## Spatial bias reduction
 

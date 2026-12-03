@@ -1,14 +1,13 @@
-# Accessibility of patches over the network (A)
+# Accessibility of units over the network (A)
 
 Finds the travel time from the **origin** (field office / trailhead) to
-each patch: drive the roads, walk the trails, then an off-trail Tobler
-hop to the centroid. Each patch is joined to its `k` nearest
-**origin-reachable** nodes and takes the cheapest total route, so a
-patch beside an isolated trail fragment bushwhacks to the usable network
-(a finite cost) instead of coming back `NA`, and can enter via a
-connected trail it passes rather than a dead-end stub. Returns the
-patches with a rescaled score *and* the augmented graph (with patches as
-nodes), so
+each unit: drive the roads, walk the trails, then an off-trail Tobler
+hop to the centroid. Each unit is joined to its `k` nearest
+**origin-reachable** nodes and takes the cheapest total route, so a unit
+beside an isolated trail fragment bushwhacks to the usable network (a
+finite cost) instead of coming back `NA`, and can enter via a connected
+trail it passes rather than a dead-end stub. Returns the units with a
+rescaled score *and* the augmented graph (with units as nodes), so
 [`complementarity`](https://sagesteppe.github.io/lsed/reference/complementarity.md)
 runs on the same structure.
 
@@ -58,7 +57,7 @@ accessibility(
 
 - k:
 
-  nearest origin-reachable nodes each patch may enter through (default
+  nearest origin-reachable nodes each unit may enter through (default
   `3`); the route uses whichever minimises drive/walk + hop.
 
 - road_speed, trail_speed, snap, connect, speeds:
@@ -87,7 +86,7 @@ accessibility(
 
 ## Value
 
-a list: `patches` (input patches + `access_hr` and `A`), `net` (the
-augmented `build_network` list), and `patch_nodes` (the patch vertex
+a list: `patches` (input units + `access_hr` and `A`), `net` (the
+augmented `build_network` list), and `patch_nodes` (the unit vertex
 names) for reuse by
 [`complementarity`](https://sagesteppe.github.io/lsed/reference/complementarity.md).

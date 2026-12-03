@@ -1,9 +1,9 @@
-# Score patches from the downloaded inputs (calculate module)
+# Score units from the downloaded inputs (calculate module)
 
-The calculation half of the patch ranking: given the data acquired by
+The calculation half of the unit ranking: given the data acquired by
 [`rank_download`](https://sagesteppe.github.io/lsed/reference/rank_download.md)
 plus the on-disk surfaces, it computes every `RankIndex` term, samples
-the raster terms at the patch centroids, and combines them with
+the raster terms at the unit centroids, and combines them with
 [`rank_index`](https://sagesteppe.github.io/lsed/reference/rank_index.md).
 No network calls - it reads the files the download module wrote, so it
 is fast to re-run while tuning weights.
@@ -81,12 +81,12 @@ rank_calculate(
 
 - area_col:
 
-  patch-area column (acres) used by **C** (default `"acres"`).
+  unit-area column (acres) used by **C** (default `"acres"`).
 
 - prob_col:
 
-  patch column holding the model suitability to enter as a term `P`
-  (default `"prob_mean"`); a more-suitable patch is likelier real
+  unit column holding the model suitability to enter as a term `P`
+  (default `"prob_mean"`); a more-suitable unit is likelier real
   habitat. `NULL` omits it.
 
 - sigma, target_area, k, w_habitat, speeds:
@@ -111,19 +111,18 @@ rank_calculate(
 
 - cores:
 
-  fork workers for **C**'s per-patch distance loop (default `1`); passed
+  fork workers for **C**'s per-unit distance loop (default `1`); passed
   to
   [`complementarity`](https://sagesteppe.github.io/lsed/reference/complementarity.md).
 
 - cluster_eps_km:
 
   if set, compute **A**/**C** per spatial cluster (bbox) rather than on
-  one domain-wide graph: patches within this distance (km) share a
-  cluster
+  one domain-wide graph: units within this distance (km) share a cluster
   ([`cluster_patches`](https://sagesteppe.github.io/lsed/reference/cluster_patches.md)),
   and each cluster is routed on its own small graph - all roads (for the
   drive-in) plus only that cluster's trails. `NULL` (default) uses a
-  single graph. The per-cluster split is a big win when patches are
+  single graph. The per-cluster split is a big win when units are
   scattered; raw travel times are rescaled once, globally, so clusters
   stay comparable. Cross-cluster co-visitation is negligible at this
   separation.

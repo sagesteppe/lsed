@@ -1,4 +1,4 @@
-# Cox calibration intercept and slope on held-out predictions
+# Cox calibration intercept and slope on evaluation set predictions
 
 Cox (logistic) calibration of predicted probabilities against observed
 outcomes. The slope comes from `glm(truth ~ logit(prob))`; the intercept
