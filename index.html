@@ -76,7 +76,7 @@
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>lsed is available only on github, with plans for submission to CRAN. It can be installed using <code>remotes</code> or <code>devtools</code> (or <code>pak</code> etc.):</p>
+<p>lsed is available only on GitHub, with plans for submission to CRAN. It can be installed using <code>remotes</code> or <code>devtools</code> (or <code>pak</code> etc.):</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">'remotes'</span><span class="op">)</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">'sagesteppe/lsed'</span><span class="op">)</span></span></code></pre></div>
@@ -84,14 +84,14 @@
 <div class="section level2">
 <h2 id="functions">Functions<a class="anchor" aria-label="anchor" href="#functions"></a>
 </h2>
-<p>The package has two main sections: <strong>DCA Support</strong> (the prevalence-corrected evaluation of species-distribution predictions) and <strong>Prioritisation</strong> (building a <code>RankIndex</code> to prioritise sites for survey).</p>
+<p>The package has two main sections: <strong>DCA Support</strong> (the prevalence-corrected evaluation of species-distribution predictions) and <strong>Prioritisation</strong> (building a <code>RankIndex</code> to prioritise units for survey).</p>
 <div class="section level3">
 <h3 id="dca-support">DCA Support<a class="anchor" aria-label="anchor" href="#dca-support"></a>
 </h3>
 <table class="table">
 <colgroup>
-<col width="50%">
-<col width="50%">
+<col width="81%">
+<col width="18%">
 </colgroup>
 <thead><tr>
 <th>Function</th>
@@ -128,13 +128,13 @@
 <td>
 <a href="https://sagesteppe.github.io/lsed/reference/cox_calibration.html"><code>cox_calibration()</code></a>, <a href="https://sagesteppe.github.io/lsed/reference/recalibrate_to_prevalence.html"><code>recalibrate_to_prevalence()</code></a>, <a href="https://sagesteppe.github.io/lsed/reference/clamp.html"><code>clamp()</code></a>
 </td>
-<td>Calibration of held-out predictions</td>
+<td>Calibration of evaluation set predictions</td>
 </tr>
 <tr>
 <td>
 <a href="https://sagesteppe.github.io/lsed/reference/point_residuals.html"><code>point_residuals()</code></a>, <a href="https://sagesteppe.github.io/lsed/reference/reduce_spatial_bias.html"><code>reduce_spatial_bias()</code></a>
 </td>
-<td>Residual-kriging correction of spatially-structured prediction bias within the area of applicability</td>
+<td>Residual-kriging correction of spatial bias in predictions within the area of applicability</td>
 </tr>
 </tbody>
 </table>
@@ -145,8 +145,8 @@
 </h3>
 <table class="table">
 <colgroup>
-<col width="50%">
-<col width="50%">
+<col width="83%">
+<col width="16%">
 </colgroup>
 <thead><tr>
 <th>Function</th>
@@ -177,23 +177,23 @@
 <td>
 <a href="https://sagesteppe.github.io/lsed/reference/survey_surface.html"><code>survey_surface()</code></a>, <a href="https://sagesteppe.github.io/lsed/reference/survey_weights.html"><code>survey_weights()</code></a>, <a href="https://sagesteppe.github.io/lsed/reference/guess_record_type.html"><code>guess_record_type()</code></a>
 </td>
-<td>Survey-intensity (bias) surface - the S term</td>
+<td>Survey-effort surface (the S term)</td>
 </tr>
 <tr>
 <td><a href="https://sagesteppe.github.io/lsed/reference/geo_distance.html"><code>geo_distance()</code></a></td>
-<td>Geographic distance to known populations - the Dg term</td>
+<td>Geographic distance to known populations (the Dg term)</td>
 </tr>
 <tr>
 <td>
 <a href="https://sagesteppe.github.io/lsed/reference/build_resistance.html"><code>build_resistance()</code></a>, <a href="https://sagesteppe.github.io/lsed/reference/cost_distance.html"><code>cost_distance()</code></a>, <a href="https://sagesteppe.github.io/lsed/reference/tobler_friction.html"><code>tobler_friction()</code></a>, <a href="https://sagesteppe.github.io/lsed/reference/cluster_region_extents.html"><code>cluster_region_extents()</code></a>
 </td>
-<td>Isotropic cost-distance engine - Dr / A terms</td>
+<td>Isotropic cost-distance engine (Dr / A terms)</td>
 </tr>
 <tr>
 <td>
 <a href="https://sagesteppe.github.io/lsed/reference/build_network.html"><code>build_network()</code></a>, <a href="https://sagesteppe.github.io/lsed/reference/contract_network.html"><code>contract_network()</code></a>, <a href="https://sagesteppe.github.io/lsed/reference/accessibility.html"><code>accessibility()</code></a>, <a href="https://sagesteppe.github.io/lsed/reference/complementarity.html"><code>complementarity()</code></a>
 </td>
-<td>Network travel-time engine - A / C terms</td>
+<td>Network travel-time engine (A / C terms)</td>
 </tr>
 <tr>
 <td><a href="https://sagesteppe.github.io/lsed/reference/osm_speeds.html"><code>osm_speeds</code></a></td>
@@ -201,7 +201,7 @@
 </tr>
 <tr>
 <td><a href="https://sagesteppe.github.io/lsed/reference/cluster_patches.html"><code>cluster_patches()</code></a></td>
-<td>Group nearby patches into spatial clusters</td>
+<td>Group nearby units into spatial clusters</td>
 </tr>
 <tr>
 <td>
@@ -211,13 +211,12 @@
 </tr>
 </tbody>
 </table>
-<p>A vignette for these functions is located at <a href="https://sagesteppe.github.io/lsed/articles/prioritisation.html">Prioritising sites for survey (RankIndex)</a>. Where you will, hopefully, happily see you only <em>need</em> to run two of them.</p>
+<p>A vignette for these functions is located at <a href="https://sagesteppe.github.io/lsed/articles/prioritisation.html">Prioritising sites for survey (RankIndex)</a>. You will, hopefully, find that you only <em>need</em> to run two of them.</p>
 </div>
 </div>
 <div class="section level2">
 <h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
 </h2>
-<p>Benkendorf, R.C. 2026. lsed</p>
 <p>A BibTeX entry for LaTeX users is <a href="https://sagesteppe.github.io/lsed/authors.html#citation">here</a>.</p>
 <p>Or use R to display citations:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
