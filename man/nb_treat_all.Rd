@@ -18,3 +18,6 @@ Numeric vector of net benefit, one per element of \code{pt}.
 The decision-curve reference that acts on every unit. It is
 \code{pi - (1 - pi) * (pt / (1 - pt))}. Treat-none is identically 0.
 }
+\examples{
+nb_treat_all(pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2))
+}

@@ -55,7 +55,7 @@ NULL
 
 #' Build the survey-intensity surface in one call
 #'
-#' The package's front door for the \code{S} term. It weights the records
+#' Used to calculate the \code{S} term. It weights the records
 #' (\code{\link{survey_weights}}), assembles the continuous field
 #' (\code{\link{survey_field}}) and renders it to a raster view
 #' (\code{\link{survey_raster}}). The field is built once and never pre-binned. The
@@ -95,6 +95,18 @@ NULL
 #'   \code{invert = TRUE}).
 #' @seealso \code{\link{survey_weights}} for the per-species weights/floor,
 #'   \code{\link{guess_record_type}} for flagging plot datasets.
+#' @examples
+#' \donttest{
+#' set.seed(1)
+#' n <- 60
+#' coords <- cbind(x = runif(n, 0, 2000), y = runif(n, 0, 2000))
+#' species <- rep(c("sp_a", "sp_b"), each = n / 2)
+#' template <- terra::rast(
+#'   nrows = 40, ncols = 40, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
+#'   crs = "EPSG:32613"
+#' )
+#' S <- survey_surface(coords, species, template = template, sigma = 150)
+#' }
 #' @export
 survey_surface <- function(
   coords,
@@ -165,6 +177,10 @@ survey_surface <- function(
 #' survey. Flagging works by pattern-matching a free-text dataset, institution or origin
 #' field. It is a convenience for when the user has not labelled \code{record_type} by
 #' hand. Always eyeball the result, since origin strings are inconsistent.
+#' 
+#' PLEASE NOTE - this is tailored for use in the United States. Users from other regions
+#' are kindly asked to submit new matches for their regions, they will be readily approved in
+#' PR's or by comments on GitHub.
 #'
 #' @param origin Character (or factor) vector of dataset/origin labels, one per record.
 #' @param plot_patterns Case-insensitive regular expressions marking plot programmes.
@@ -176,6 +192,12 @@ survey_surface <- function(
 #' @return A character vector the length of \code{origin}, suitable to pass as
 #'   \code{record_type}.
 #' @seealso \code{\link{survey_surface}}, \code{\link{survey_field}}
+#' @examples
+#' origin <- c(
+#'   "FIA plot network", "iNaturalist casual grade",
+#'   "NEON vegetation structure", "herbarium specimen", NA
+#' )
+#' guess_record_type(origin) # "Plot" / "Opportunistic" (NA stays NA)
 #' @export
 guess_record_type <- function(
   origin,
@@ -229,6 +251,12 @@ guess_record_type <- function(
 #'   (\eqn{\varphi_j}), \code{freq} (\eqn{f_j = n_j/\varphi_j}) and \code{w} (the
 #'   weight). Row order follows \code{sort(unique(species))}.
 #' @seealso \code{\link{survey_field}}
+#' @examples
+#' set.seed(1)
+#' n <- 60
+#' coords <- cbind(x = runif(n, 0, 2000), y = runif(n, 0, 2000))
+#' species <- rep(c("sp_a", "sp_b"), each = n / 2)
+#' survey_weights(coords, species) # per-species inverse-frequency weights
 #' @export
 survey_weights <- function(
   coords,

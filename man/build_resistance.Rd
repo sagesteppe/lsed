@@ -46,9 +46,22 @@ with the same length as \code{terra::nlyr(addtl_r)}.}
 An integer \code{SpatRaster} of movement cost (minimum 1).
 }
 \description{
-Lifted from \pkg{safeHavens} \code{buildResistanceSurface()} (terra-only). It sums
+Borrowed from \pkg{safeHavens} (\url{https://sagesteppe.github.io/safeHavens/})
+\code{buildResistanceSurface()} (terra-only). It sums
 weighted, optional layers into a per-cell cost of movement. The layers are water
-features, terrain ruggedness, habitat and any extras. The cost is clamped to a floor
-of 1 and stored as integer. Feed the result to \code{\link{cost_distance}} for
-\strong{Dr}.
+features, terrain ruggedness, habitat and any extras. Feed the result to 
+\code{\link{cost_distance}} for \strong{Dr}.
+}
+\examples{
+\donttest{
+template <- terra::rast(
+  nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
+  crs = "EPSG:32613"
+)
+set.seed(1)
+suit <- terra::setValues(template, runif(terra::ncell(template)))
+tri  <- terra::setValues(template, runif(terra::ncell(template), 0, 50))
+# inverted suitability -> movement through good habitat is cheap
+res <- build_resistance(template, habitat = 1 - suit, tri = tri)
+}
 }

@@ -21,3 +21,9 @@ slope comes from \code{glm(truth ~ logit(prob))}. The intercept
 ("calibration-in-the-large") comes from \code{glm(truth ~ 1, offset = logit(prob))}.
 Separated or non-converging fits (|coef| >= 15) are dropped to \code{NA}.
 }
+\examples{
+truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
+prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
+           0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+cox_calibration(truth, prob)
+}

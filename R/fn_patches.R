@@ -274,31 +274,45 @@ snap_pieces <- function(piece, ei, ej, area, band, minac, npass = 3L) {
 
 #' Geometric k-means cap on a cell set
 #'
-#' Split a set of cells into \code{ceil(n / capn)} compact pieces, each at or below
-#' \code{capn} cells, by k-means on cell (col, row) positions. \code{k} is increased
-#' until no cluster exceeds the cap, because k-means targets equal sizes but does not
-#' bound them. Sets under the cap pass through as a single piece.
+#' Split a set of cells into \code{ceil(n / capn)} compact pieces of roughly
+#' \code{capn} cells, by k-means on cell (col, row) positions. As in
+#' \code{EqualAreaSample()} from \pkg{safeHavens}
+#' (\url{https://sagesteppe.github.io/safeHavens/}), the k-means centres are fitted on a bounded
+#' subsample of the cells, and every cell is then assigned to its nearest centre
+#' (a Voronoi partition). This keeps the cost near-linear in the number of cells
+#' rather than running k-means on all of them, and avoids refitting with larger
+#' \code{k}. Piece sizes are therefore approximately, not strictly, bounded by
+#' \code{capn}. Sets under the cap pass through as a single piece.
 #'
 #' @param gc Integer vector of global (1-based) cell indices.
-#' @param capn Maximum piece size in cells.
+#' @param capn Target maximum piece size in cells.
 #' @param nc Number of columns in the parent raster (to recover col/row from \code{gc}).
+#' @param max_pts Maximum number of cells used to fit the k-means centres.
 #' @return Integer cluster label per cell (all \code{1L} when \code{n <= capn}).
 #' @keywords internal
-kcap <- function(gc, capn, nc) {
+kcap <- function(gc, capn, nc, max_pts = 2000L) {
   n <- length(gc)
   if (n <= capn) {
     return(rep(1L, n))
   }
   xy <- cbind((gc - 1L) %% nc, (gc - 1L) %/% nc)
   k <- as.integer(ceiling(n / capn))
-  repeat {
-    km <- stats::kmeans(xy, centers = k, iter.max = 100)
-    if (max(tabulate(km$cluster)) <= capn) {
-      break
-    }
-    k <- k + 1L
+
+  # fit centres on a subsample, at least a few points per centre
+  m <- min(n, max(as.integer(max_pts), 10L * k))
+  fit <- if (m < n) xy[sample.int(n, m), , drop = FALSE] else xy
+  cen <- stats::kmeans(fit, centers = k, iter.max = 100)$centers
+
+  # Voronoi assignment of every cell to its nearest centre, in chunks
+  cn <- rowSums(cen^2)
+  lab <- integer(n)
+  step <- 20000L
+  for (s in seq(1L, n, by = step)) {
+    i <- s:min(n, s + step - 1L)
+    d <- matrix(cn, length(i), k, byrow = TRUE) - 2 * (xy[i, , drop = FALSE] %*% t(cen))
+    lab[i] <- max.col(-d, ties.method = "first")
   }
-  km$cluster
+  match(lab, sort(unique(lab))) # drop any empty centres
 }
 
 # ---------------------------------------------------------------------------
@@ -568,16 +582,22 @@ labels_to_raster <- function(template, cells, vals, name = "unit") {
 
 #' Majority-rule area-of-applicability fraction per region
 #'
-#' Fraction of each region's cells that are in-domain (dissimilarity index
-#' \code{<= aoa_thresh}). It is used with a 0.5 cut for a majority IN/OUT tag.
+#' Fraction of each region's cells that are in-domain. Domain membership comes from
+#' either the dissimilarity index (\code{di <= aoa_thresh}) or a binary AOA mask
+#' (\code{mask == 1}; \code{0} is out-of-domain, not in-domain). It is used with a
+#' 0.5 cut for a majority IN/OUT tag.
 #'
-#' @param di A \code{SpatRaster} of the AOA dissimilarity index.
+#' @param di A \code{SpatRaster} of the AOA dissimilarity index. Ignored if \code{mask}
+#'   is given.
 #' @param id_rast A \code{SpatRaster} of integer region ids.
 #' @param aoa_thresh In-domain threshold (DI normalised to 1 by default).
+#' @param mask Optional binary \code{SpatRaster} (1 = in the AOA, 0 = out). Takes
+#'   precedence over \code{di}.
 #' @return A data.frame \code{id, frac_in_aoa}.
 #' @keywords internal
-aoa_fraction <- function(di, id_rast, aoa_thresh = 1) {
-  fr <- terra::zonal(di <= aoa_thresh, id_rast, fun = "mean", na.rm = TRUE)
+aoa_fraction <- function(di = NULL, id_rast, aoa_thresh = 1, mask = NULL) {
+  inside <- if (!is.null(mask)) mask == 1 else di <= aoa_thresh
+  fr <- terra::zonal(inside, id_rast, fun = "mean", na.rm = TRUE)
   stats::setNames(fr, c("id", "frac_in_aoa"))
 }
 
@@ -669,6 +689,9 @@ polygonize_units <- function(id_rast, attrs) {
 #' @param max_area_ac K-means-lever cap in acres (see \code{\link{cap_subpatches}}).
 #' @param aoa_di Optional DI surface (\code{SpatRaster} or path) for the AOA tag. \code{NULL} skips it.
 #' @param aoa_thresh In-domain DI threshold.
+#' @param aoa_mask Optional binary AOA mask (\code{SpatRaster} or path; 1 = in, 0 = out)
+#'   for the AOA tag, used instead of \code{aoa_di} when the AOA is already thresholded.
+#'   Do not pass a mask as \code{aoa_di}: its 0s would be read as low DI, i.e. in-domain.
 #' @param work_dir Directory for the watershed intermediate rasters (defaults to a temp dir).
 #' @param cache_dir Optional directory to memoise the patch/unit rasters. \code{NULL} disables it.
 #' @param out_gpkg Optional path to write (and cache) the unit polygons.
@@ -681,6 +704,15 @@ polygonize_units <- function(id_rast, attrs) {
 #'   \code{patches} and \code{units} (per-patch and per-unit attribute tables),
 #'   \code{polygons} (unit \code{SpatVector}), and \code{summary} (one-row data.frame).
 #' @seealso \code{\link{delineate_patches}}, \code{\link{band_subpatches}}, \code{\link{cap_subpatches}}
+#' @examples
+#' \dontrun{
+#' # needs the WhiteboxTools binary (whitebox::install_whitebox())
+#' pr <- terra::rast("suitability.tif") # model probability surface
+#' occ <- terra::vect("known_occurrences.gpkg") # occurrence points, same CRS
+#' out <- survey_units(pr, occ, method = "band")
+#' out$summary # one-row run summary
+#' head(out$units) # per-unit attribute table
+#' }
 #' @export
 survey_units <- function(
   pr,
@@ -696,6 +728,7 @@ survey_units <- function(
   max_area_ac = 10,
   aoa_di = NULL,
   aoa_thresh = 1,
+  aoa_mask = NULL,
   work_dir = tempdir(),
   cache_dir = NULL,
   out_gpkg = NULL,
@@ -802,11 +835,15 @@ survey_units <- function(
   if (method == "band") {
     ap$band <- as.integer(cut(ap$prob_max, band_brks, right = FALSE))
   }
-  if (!is.null(aoa_di)) {
+  has_aoa <- !is.null(aoa_di) || !is.null(aoa_mask)
+  if (has_aoa) {
     if (is.character(aoa_di)) {
       aoa_di <- terra::rast(aoa_di)
     }
-    fr <- aoa_fraction(aoa_di, unit_rast, aoa_thresh)
+    if (is.character(aoa_mask)) {
+      aoa_mask <- terra::rast(aoa_mask)
+    }
+    fr <- aoa_fraction(aoa_di, unit_rast, aoa_thresh, mask = aoa_mask)
     ap$frac_in_aoa <- fr$frac_in_aoa[match(ap$unit, fr$id)]
     ap$in_aoa <- ap$frac_in_aoa > 0.5
   } else {
@@ -829,12 +866,35 @@ survey_units <- function(
   n_points_off <- sum(is.na(uhit)) # presences off every patch
 
   # --- Polygons (cached when out_gpkg is given) ------------------------------
+  # The polygons carry the unit attributes, so their cache signature must also cover
+  # the attribute inputs (AOA layer + threshold, occurrence points), not just the
+  # geometry that `usig` describes.
+  src_id <- function(x) {
+    if (is.null(x)) {
+      return("none")
+    }
+    p <- if (is.character(x)) x else terra::sources(x)[1]
+    if (length(p) && nzchar(p) && file.exists(p)) {
+      paste(basename(p), file.info(p)$size, file.info(p)$mtime, sep = ":")
+    } else {
+      "memory"
+    }
+  }
+  gsig <- paste(
+    usig,
+    src_id(aoa_di),
+    src_id(aoa_mask),
+    aoa_thresh,
+    nrow(occ_pts),
+    sum(terra::crds(occ_pts)),
+    sep = "|"
+  )
   gsigp <- if (!is.null(out_gpkg)) paste0(out_gpkg, ".sig") else NULL
   if (
     !is.null(out_gpkg) &&
       file.exists(out_gpkg) &&
       file.exists(gsigp) &&
-      identical(readLines(gsigp, warn = FALSE), usig)
+      identical(readLines(gsigp, warn = FALSE), gsig)
   ) {
     polys <- terra::vect(out_gpkg)
   } else {
@@ -842,7 +902,7 @@ survey_units <- function(
     polys <- polygonize_units(crop_to_cells(unit_rast, cells), ap)
     if (!is.null(out_gpkg)) {
       terra::writeVector(polys, out_gpkg, overwrite = TRUE)
-      writeLines(usig, gsigp)
+      writeLines(gsig, gsigp)
     }
   }
 
@@ -860,7 +920,7 @@ survey_units <- function(
     n_split = sum(table(ap$patch) > 1),
     max_acres = round(max(ap$acres), 1),
     n_high = if (method == "band") sum(ap$band >= 3L) else NA_integer_,
-    n_in_aoa = if (is.null(aoa_di)) {
+    n_in_aoa = if (!has_aoa) {
       NA_integer_
     } else {
       sum(ap$in_aoa, na.rm = TRUE)

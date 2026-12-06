@@ -58,12 +58,27 @@ A list. \code{patches} holds the input units plus \code{access_hr} and
 }
 \description{
 Finds the travel time from the \strong{origin} (field office / trailhead) to each
-unit. The route drives the roads, walks the trails, then makes an off-trail Tobler
-hop to the centroid. Each unit is joined to its \code{k} nearest
+survey unit. The route drives the roads, walks the trails, then transitions to the 
+raster for a Tobler rate to the unit centroid. Each unit is joined to its \code{k} nearest
 \strong{origin-reachable} nodes and takes the cheapest total route. A unit beside an
 isolated trail fragment therefore bushwhacks to the usable network, at a finite cost,
 instead of coming back \code{NA}. It can also enter via a connected trail it passes
 rather than a dead-end stub. The function returns the units with a rescaled score
 \emph{and} the augmented graph (with units as nodes), so
 \code{\link{complementarity}} runs on the same structure.
+}
+\examples{
+\dontrun{
+lines <- osm_access(c(-105.6, 39.0, -105.4, 39.2), crs = 32613)
+units <- sf::st_as_sf(
+  data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
+  coords = c("lon", "lat"), crs = 4326
+)
+office <- sf::st_as_sf(
+  data.frame(lon = -105.52, lat = 39.02),
+  coords = c("lon", "lat"), crs = 4326
+)
+acc <- accessibility(lines, units, origins = office)
+acc$patches[, c("access_hr", "A")]
+}
 }

@@ -19,6 +19,12 @@ Waits for the \code{\link{gbif_request}} job to finish preparing (usually alread
 done if you did other work in between), downloads the archive, imports it, and
 writes \pkg{sf} points.
 }
+\examples{
+\dontrun{
+key <- gbif_request(c(-105.6, 39.0, -105.4, 39.2))
+recs <- gbif_retrieve(key, path = tempfile(fileext = ".gpkg"), crs = 32613)
+}
+}
 \seealso{
 \code{\link{gbif_request}}
 }

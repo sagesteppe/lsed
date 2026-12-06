@@ -44,6 +44,13 @@ A \code{data.frame} with one row per species, for species clearing
 \description{
 Inverse-frequency species weights, corrected for domain clipping
 }
+\examples{
+set.seed(1)
+n <- 60
+coords <- cbind(x = runif(n, 0, 2000), y = runif(n, 0, 2000))
+species <- rep(c("sp_a", "sp_b"), each = n / 2)
+survey_weights(coords, species) # per-species inverse-frequency weights
+}
 \seealso{
 \code{\link{survey_field}}
 }

@@ -1,0 +1,611 @@
+Hmm ... looks like a package
+Converting parsed Rd's to LaTeX .......
+Creating pdf output from LaTeX ...
+Warning in texi2dvi(file = file, pdf = TRUE, clean = clean, quiet = quiet,  :
+  texi2dvi script/program not available, using emulation
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./Rd2.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+
+(/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2025/01/22 v1.4n Standard LaTeX document class
+(/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/bk10.clo)) (/usr/share/R/share/texmf/tex/latex/Rd.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/ifthen.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/tools/longtable.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/tools/bm.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/alltt.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/tools/verbatim.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/url/url.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/textcomp.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsfonts/eucal.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/fontenc.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/psnfss/times.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/inconsolata/zi4.sty `inconsolata-zi4' v1.12, 2019/05/17 Text macros for Inconsolata (msharpe) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/xkeyval/xkeyval.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/xkeyval/xkeyval.tex (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/xkeyval/xkvutils.tex (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/xkeyval/keyval.tex))))) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/graphics/color.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/hyperref/nameref.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/makeidx.sty)
+Writing index file Rd2.idx
+(/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/psnfss/t1ptm.fd) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+No file Rd2.aux.
+(/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/inconsolata/t1zi4.fd) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd)
+No file Rd2.toc.
+[1{/home/sagesteppe/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/home/sagesteppe/.TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}{/home/sagesteppe/.TinyTeX/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-0.enc}] (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/psnfss/ts1ptm.fd) [2] [3] [4]
+Overfull \hbox (48.19727pt too wide) in paragraph at lines 252--257
+[]\T1/ptm/m/n/10 Average pre-ci-sion im-plied by an equal-variance bi-nor-mal ROC with sep-a-ra-tion []\T1/zi4/m/n/10 mu []\T1/ptm/m/n/10 (so []\T1/zi4/m/n/10 TPR = pnorm(qnorm(FPR)
+[5] [6]
+Overfull \hbox (11.59702pt too wide) in paragraph at lines 334--338
+\T1/ptm/m/n/10 variance bi-nor-mal ROC that re-pro-duces it ([][][]\T1/zi4/m/n/10 ap_binormal[][][][]\T1/ptm/m/n/10 ). It then re-integrates pre-ci-sion at []\T1/zi4/m/n/10 pi_target[]\T1/ptm/m/n/10 .
+[7]
+Overfull \hbox (91.32793pt too wide) in paragraph at lines 402--404
+[]\T1/ptm/m/n/10 Integer vec-tor of the global cell in-dices of all suit-able cells (i.e. []\T1/zi4/m/n/10 which(!is.na(values(patch_id)))[]\T1/ptm/m/n/10 ). 
+[8]
+Overfull \hbox (13.50722pt too wide) in paragraph at lines 478--481
+[]\T1/ptm/m/n/10 Area-of-applicability re-strict-ing where the cor-rec-tion is pro-duced (a DI []\T1/zi4/m/n/10 SpatRaster
+
+Overfull \hbox (41.88857pt too wide) in paragraph at lines 489--493
+[]\T1/ptm/m/n/10 Worker pro-cesses for the re-sam-ple loop, capped at []\T1/zi4/m/n/10 n[]\T1/ptm/m/n/10 . De-faults to []\T1/zi4/m/n/10 getOption("mc.cores",
+[9]
+Overfull \hbox (16.56705pt too wide) in paragraph at lines 525--527
+[]\T1/ptm/b/n/10 sf \T1/ptm/m/n/10 LINESTRINGs in a pro-jected CRS (me-tres), with a []\T1/zi4/m/n/10 class []\T1/ptm/m/n/10 col-umn ("road"/"trail").
+[10]
+Overfull \hbox (46.1999pt too wide) in paragraph at lines 567--572
+[]\T1/ptm/m/n/10 Borrowed from \T1/ptm/b/n/10 safe-Havens \T1/ptm/m/n/10 ([][]$\T1/zi4/m/n/10 https : / / sagesteppe . github . io / safeHavens/$[][]\T1/ptm/m/n/10 ) []\T1/zi4/m/n/10 buildResistanceSurface()
+[11] [12] [13] [14]
+Overfull \hbox (2.28694pt too wide) in paragraph at lines 789--792
+[]\T1/ptm/m/n/10 Builds []\T1/zi4/m/n/10 k []\T1/ptm/m/n/10 kmeans clus-ters of the source points. It then re-cur-sively bi-sects any clus-ter whose bounding-
+[15] [16] [17]
+Overfull \hbox (43.71736pt too wide) in paragraph at lines 964--970
+\T1/ptm/m/n/10 degree-2 nodes. This hap-pens only within a sin-gle []\T1/zi4/m/n/10 require_equal []\T1/ptm/m/n/10 class, so mo-tor-way/primary/secondary/path
+[18]
+Overfull \hbox (77.83904pt too wide) in paragraph at lines 1033--1037
+[]\T1/zi4/m/n/10 build_resistance() []\T1/ptm/m/n/10 is lifted from \T1/ptm/b/n/10 safe-Havens \T1/ptm/m/n/10 ([]\T1/zi4/m/n/10 buildResistanceSurface[]\T1/ptm/m/n/10 ). The tiling ([][][]\T1/zi4/m/n/10 cluster_region_extents[][][][]\T1/ptm/m/n/10 ,
+[19]
+Overfull \hbox (24.35918pt too wide) in paragraph at lines 1078--1080
+[]\T1/ptm/m/n/10 Tiling con-trols, passed to [][][]\T1/zi4/m/n/10 cluster_region_extents[][][] []\T1/ptm/m/n/10 ([]\T1/zi4/m/n/10 res_m []\T1/ptm/m/n/10 is taken from []\T1/zi4/m/n/10 friction[]\T1/ptm/m/n/10 ). 
+
+Overfull \hbox (3.93825pt too wide) in paragraph at lines 1109--1113
+\T1/ptm/m/n/10 from []\T1/zi4/m/n/10 glm(truth ~ logit(prob))[]\T1/ptm/m/n/10 . The in-ter-cept ("calibration-in-the-large") comes from []\T1/zi4/m/n/10 glm(truth
+[20] [21] [22] [23]
+Overfull \hbox (24.49815pt too wide) in paragraph at lines 1287--1293
+\T1/ptm/m/n/10 the target-group records for \T1/ptm/b/n/10 S\T1/ptm/m/n/10 . The pull uses GBIF's server-side \T1/ptm/b/n/10 bulk down-load \T1/ptm/m/n/10 ([]\T1/zi4/m/n/10 rgbif::occ_download[]\T1/ptm/m/n/10 ).
+[24]
+Overfull \hbox (10.30952pt too wide) in paragraph at lines 1366--1371
+[]\T1/ptm/m/n/10 With []\T1/zi4/m/n/10 count_only[]\T1/ptm/m/n/10 , an in-te-ger. Oth-er-wise an \T1/ptm/b/n/10 sf \T1/ptm/m/n/10 of []\T1/zi4/m/n/10 POINT[]\T1/ptm/m/n/10 s with []\T1/zi4/m/n/10 speciesKey[]\T1/ptm/m/n/10 , []\T1/zi4/m/n/10 species[]\T1/ptm/m/n/10 , []\T1/zi4/m/n/10 basisOfRecord[]\T1/ptm/m/n/10 ,
+
+Overfull \hbox (0.5988pt too wide) in paragraph at lines 1366--1371
+[]\T1/zi4/m/n/10 coordinateUncertaintyInMeters []\T1/ptm/m/n/10 and []\T1/zi4/m/n/10 year[]\T1/ptm/m/n/10 . The at-tributes are []\T1/zi4/m/n/10 path []\T1/ptm/m/n/10 (file writ-ten) and []\T1/zi4/m/n/10 doi []\T1/ptm/m/n/10 (citable
+[25] [26] [27] [28]
+Overfull \hbox (2.92854pt too wide) in paragraph at lines 1565--1569
+\T1/ptm/m/n/10 and generic plot/releve/quadrat/inventory word-ing. Over-ride or ex-tend as needed. 
+
+Overfull \hbox (17.59857pt too wide) in paragraph at lines 1570--1572
+[]\T1/ptm/m/n/10 Labels re-turned for matches and non-matches (de-faults []\T1/zi4/m/n/10 "Plot" []\T1/ptm/m/n/10 / []\T1/zi4/m/n/10 "Opportunistic"[]\T1/ptm/m/n/10 ).
+[29] [30] [31] [32] [33] [34] [35]
+Overfull \hbox (2.84729pt too wide) in paragraph at lines 1952--1954
+[]\T1/ptm/m/n/10 Resample within out-come classes (de-fault []\T1/zi4/m/n/10 TRUE[]\T1/ptm/m/n/10 ) or over all ob-ser-va-tions ([]\T1/zi4/m/n/10 FALSE[]\T1/ptm/m/n/10 ). 
+(/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/inconsolata/ts1zi4.fd) [36{/home/sagesteppe/.TinyTeX/texmf-dist/fonts/enc/dvips/inconsolata/i4-ts1.enc}] [37]
+Overfull \hbox (9.75021pt too wide) in paragraph at lines 2070--2070
+ []  \T1/zi4/m/n/10 roads = c("motorway", "trunk", "primary", "secondary", "tertiary", "unclassified",[] 
+
+Overfull \hbox (43.07773pt too wide) in paragraph at lines 2099--2101
+[]\T1/ptm/m/n/10 File to write the merged net-work to (GeoPack-age). []\T1/zi4/m/n/10 NULL []\T1/ptm/m/n/10 (de-fault) writes []\T1/zi4/m/n/10 osm_access.gpkg
+
+Overfull \hbox (3.84789pt too wide) in paragraph at lines 2102--2106
+\T1/ptm/m/n/10 folder named af-ter []\T1/zi4/m/n/10 path []\T1/ptm/m/n/10 be-side it. Ex-ist-ing tiles here are reused un-less []\T1/zi4/m/n/10 overwrite
+[38] [39]
+Overfull \hbox (9.75021pt too wide) in paragraph at lines 2196--2196
+ []  \T1/zi4/m/n/10 roads = c("motorway", "trunk", "primary", "secondary", "tertiary", "unclassified",[] 
+
+Overfull \hbox (12.65862pt too wide) in paragraph at lines 2214--2216
+[]\T1/ptm/m/n/10 The trip ori-gin (field of-fice), as an \T1/ptm/b/n/10 sf \T1/ptm/m/n/10 point or a nu-meric []\T1/zi4/m/n/10 c(lon, lat) []\T1/ptm/m/n/10 in EPSG:4326. 
+
+Overfull \hbox (70.10892pt too wide) in paragraph at lines 2228--2233
+\T1/ptm/m/n/10 the clus-ters. The de-fault is the through-routes []\T1/zi4/m/n/10 motorway/trunk/primary/secondary/tertiary[]\T1/ptm/m/n/10 .
+[40] [41] [42]
+Overfull \hbox (26.22768pt too wide) in paragraph at lines 2383--2385
+[]\T1/ptm/m/n/10 A data.frame of per-id at-tributes whose first/key col-umn matches []\T1/zi4/m/n/10 names(id_rast)[1][]\T1/ptm/m/n/10 . 
+[43]
+Overfull \hbox (44.65797pt too wide) in paragraph at lines 2433--2436
+[][][]\T1/zi4/m/n/10 roc_auc[][][] []\T1/ptm/m/n/10 (the dis-crim-i-na-tion di-ag-nos-tic), [][][]\T1/zi4/m/n/10 ap_pointwise[][][] []\T1/ptm/m/n/10 (re-price to a tar-get preva-lence), [][][]\T1/zi4/m/n/10 ap_scalar_to_prev[][][][]\T1/ptm/m/n/10 ,
+[44] [45] [46]
+Overfull \hbox (18.01723pt too wide) in paragraph at lines 2582--2585
+[]\T1/ptm/m/n/10 Unit col-umn hold-ing the model suit-abil-ity to en-ter as a term []\T1/zi4/m/n/10 P []\T1/ptm/m/n/10 (de-fault []\T1/zi4/m/n/10 "prob_mean"[]\T1/ptm/m/n/10 ).
+
+Overfull \hbox (45.08946pt too wide) in paragraph at lines 2586--2589
+[]\T1/ptm/m/n/10 Term pa-ram-e-ters passed through to [][][]\T1/zi4/m/n/10 survey_surface[][][] []\T1/ptm/m/n/10 / [][][]\T1/zi4/m/n/10 complementarity[][][] []\T1/ptm/m/n/10 / [][][]\T1/zi4/m/n/10 accessibility[][][]
+
+Overfull \hbox (16.43886pt too wide) in paragraph at lines 2595--2597
+[]\T1/ptm/m/n/10 Fork work-ers for \T1/ptm/b/n/10 C\T1/ptm/m/n/10 's per-unit dis-tance loop (de-fault []\T1/zi4/m/n/10 1[]\T1/ptm/m/n/10 ). Passed to [][][]\T1/zi4/m/n/10 complementarity[][][][]\T1/ptm/m/n/10 . 
+[47] [48]
+Overfull \hbox (10.08879pt too wide) in paragraph at lines 2682--2684
+[]\T1/ptm/m/n/10 Trip ori-gin for ac-ces-si-bil-ity, as an \T1/ptm/b/n/10 sf \T1/ptm/m/n/10 point or []\T1/zi4/m/n/10 c(lon, lat) []\T1/ptm/m/n/10 (see [][][]\T1/zi4/m/n/10 osm_network_for[][][][]\T1/ptm/m/n/10 ). 
+
+Overfull \hbox (15.56006pt too wide) in paragraph at lines 2695--2697
+[]\T1/ptm/m/n/10 Further ar-gu-ments to [][][]\T1/zi4/m/n/10 osm_network_for[][][] []\T1/ptm/m/n/10 (e.g. []\T1/zi4/m/n/10 connect_roads[]\T1/ptm/m/n/10 , []\T1/zi4/m/n/10 endpoint[]\T1/ptm/m/n/10 , []\T1/zi4/m/n/10 contact[]\T1/ptm/m/n/10 ,
+[49] [50] [51]
+Overfull \hbox (15.81784pt too wide) in paragraph at lines 2883--2887
+[]\T1/ptm/m/n/10 Area of ap-pli-ca-bil-ity re-strict-ing where the cor-rec-tion is pro-duced. Use a []\T1/zi4/m/n/10 SpatRaster
+[52] [53]
+Overfull \hbox (15.81784pt too wide) in paragraph at lines 2983--2987
+[]\T1/ptm/m/n/10 Area of ap-pli-ca-bil-ity re-strict-ing where the cor-rec-tion is pro-duced. Use a []\T1/zi4/m/n/10 SpatRaster
+
+Overfull \hbox (18.03825pt too wide) in paragraph at lines 2983--2987
+[]\T1/ptm/m/n/10 dissimilarity-index sur-face (in-AOA where []\T1/zi4/m/n/10 di <= aoa_thresh[]\T1/ptm/m/n/10 ) or an []\T1/zi4/m/n/10 sf[]\T1/ptm/m/n/10 /[]\T1/zi4/m/n/10 SpatVector
+[54]
+Overfull \hbox (24.36862pt too wide) in paragraph at lines 3047--3053
+\T1/ptm/m/n/10 forces se-rial on Win-dows, be-cause [][][]\T1/zi4/m/n/10 mclapply[][][] []\T1/ptm/m/n/10 can-not fork there. It also hon-ours []\T1/zi4/m/n/10 _R_CHECK_LIMIT_CORES_[]\T1/ptm/m/n/10 ,
+[55]
+Overfull \hbox (41.93916pt too wide) in paragraph at lines 3108--3111
+[]\T1/ptm/m/n/10 The in-di-vid-ual stages are in-ter-nal and driven by []\T1/zi4/m/n/10 reduce_spatial_bias()[]\T1/ptm/m/n/10 . They are []\T1/zi4/m/n/10 residual_variogram()[]\T1/ptm/m/n/10 ,
+
+Overfull \hbox (3.67604pt too wide) in paragraph at lines 3122--3125
+[]\T1/ptm/m/n/10 The AOA fol-lows the pack-age con-ven-tion (see []\T1/zi4/m/n/10 aoa_fraction[]\T1/ptm/m/n/10 ). A raster []\T1/zi4/m/n/10 aoa []\T1/ptm/m/n/10 is a CAST dissimilarity-
+[56] [57] [58]
+Overfull \hbox (8.13882pt too wide) in paragraph at lines 3243--3245
+[]\T1/ptm/m/n/10 A data.frame with columns []\T1/zi4/m/n/10 patch, prob_min, prob_max, prob_mean, n, acres[]\T1/ptm/m/n/10 , one row per patch,
+[59]
+Overfull \hbox (12.22867pt too wide) in paragraph at lines 3293--3295
+[]\T1/ptm/m/n/10 Integer vec-tor (length = n cells) of band-piece la-bels []\T1/zi4/m/n/10 1..np []\T1/ptm/m/n/10 (e.g. from [][][]\T1/zi4/m/n/10 comp_labels[][][]
+[60] [61]
+Overfull \hbox (20.06795pt too wide) in paragraph at lines 3445--3447
+[]\T1/ptm/m/n/10 Labels in []\T1/zi4/m/n/10 record_type []\T1/ptm/m/n/10 that mark a plot (de-fault []\T1/zi4/m/n/10 "Plot"[]\T1/ptm/m/n/10 , matched case-insensitively). 
+[62]
+Overfull \hbox (69.24799pt too wide) in paragraph at lines 3455--3460
+[]\T1/ptm/m/n/10 Named mul-ti-pli-ers ap-plied per op-por-tunis-tic record by its []\T1/zi4/m/n/10 basis []\T1/ptm/m/n/10 (de-fault []\T1/zi4/m/n/10 c(PRESERVED_SPECIMEN
+
+Overfull \hbox (8.669pt too wide) in paragraph at lines 3461--3466
+[]\T1/ptm/m/n/10 Optional per-species weights. Give a []\T1/zi4/m/n/10 data.frame []\T1/ptm/m/n/10 as re-turned by [][][]\T1/zi4/m/n/10 survey_weights[][][]
+
+Overfull \hbox (6.88814pt too wide) in paragraph at lines 3477--3481
+[]\T1/ptm/m/n/10 An ob-ject of class []\T1/zi4/m/n/10 survey_field[]\T1/ptm/m/n/10 . It is a list with []\T1/zi4/m/n/10 coords[]\T1/ptm/m/n/10 , []\T1/zi4/m/n/10 species []\T1/ptm/m/n/10 (plot points la-belled []\T1/zi4/m/n/10 "__plot__"[]\T1/ptm/m/n/10 ),
+[63]
+Overfull \hbox (20.2201pt too wide) in paragraph at lines 3521--3526
+[]\T1/ptm/m/n/10 One of []\T1/zi4/m/n/10 "quantile"[]\T1/ptm/m/n/10 , []\T1/zi4/m/n/10 "max" []\T1/ptm/m/n/10 or []\T1/zi4/m/n/10 "none"[]\T1/ptm/m/n/10 , used to bring the view onto $\OT1/cmr/m/n/10 [0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 1]$\T1/ptm/m/n/10 . []\T1/zi4/m/n/10 "quantile"
+[64]
+Overfull \hbox (10.18929pt too wide) in paragraph at lines 3597--3600
+[]\T1/ptm/m/n/10 Study-domain poly-gon for the p95-box cor-rec-tion (\T1/ptm/b/n/10 sf \T1/ptm/m/n/10 / []\T1/zi4/m/n/10 SpatVector []\T1/ptm/m/n/10 / []\T1/zi4/m/n/10 SpatExtent[]\T1/ptm/m/n/10 ).
+
+Overfull \hbox (36.10857pt too wide) in paragraph at lines 3622--3624
+[]\T1/ptm/m/n/10 Optional pre-com-puted per-species weights (skips [][][]\T1/zi4/m/n/10 survey_weights[][][][]\T1/ptm/m/n/10 ). See [][][]\T1/zi4/m/n/10 survey_field[][][][]\T1/ptm/m/n/10 . 
+[65] [66]
+Overfull \hbox (11.88841pt too wide) in paragraph at lines 3729--3731
+[]\T1/ptm/m/n/10 Base ran-dom seed for the k-means steps (ap-plied per patch, see [][][]\T1/zi4/m/n/10 band_subpatches[][][][]\T1/ptm/m/n/10 ). 
+[67] [68] [69]
+No file Rd2.ind.
+[70] (./Rd2.aux)
+kpathsea: Running mktexpk --mfmode / --bdpi 600 --mag 1+0/600 --dpi 600 tctt0900
+mktexpk: Running mf-nowin -progname=mf \mode:=ljfour; mag:=1+0/600; nonstopmode; input tctt0900
+This is METAFONT, Version 2.71828182 (TeX Live 2025) (preloaded base=mf)
+
+(/home/sagesteppe/.TinyTeX/texmf-dist/fonts/source/jknappen/ec/tctt0900.mf (/home/sagesteppe/.TinyTeX/texmf-dist/fonts/source/jknappen/ec/exbase.mf) (/home/sagesteppe/.TinyTeX/texmf-dist/fonts/source/jknappen/ec/tctt.mf (/home/sagesteppe/.TinyTeX/texmf-dist/fonts/source/jknappen/ec/txsymb.mf
+ Ok (/home/sagesteppe/.TinyTeX/texmf-dist/fonts/source/jknappen/ec/exaccess.mf
+ Ok) (/home/sagesteppe/.TinyTeX/texmf-dist/fonts/source/jknappen/ec/txpseudo.mf
+ Ok) (/home/sagesteppe/.TinyTeX/texmf-dist/fonts/source/jknappen/ec/txaccent.mf
+ Ok [0] [1] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12] [27] [29]) (/home/sagesteppe/.TinyTeX/texmf-dist/fonts/source/jknappen/ec/txgen.mf
+ Ok [100] [109] [98] [99] [108]) (/home/sagesteppe/.TinyTeX/texmf-dist/fonts/source/jknappen/ec/txsymbol.mf
+ Ok [13] [18] [21] [22] [23] [24] [25] [26] [28] [31] [32] [36] [39] [44] [45] [46] [42] [47] [60] [61] [62] [77] [79] [87] [110] [91] [93] [94] [95] [96] [126] [127] [128] [129] [130] [131] [132] [133] [134] [135] [136] [137] [138] [139] [140] [141] [142] [143] [144] [145] [146] [147] [148] [149] [150] [151] [152] [153] [154] [155] [156] [157] [158] [159] [160] [161] [162] [163] [164] [165] [166] [167] [168] [169] [171] [172] [173] [174] [175] [177] [176] [180] [181] [182] [183] [184] [187] [191] [214] [246]) (/home/sagesteppe/.TinyTeX/texmf-dist/fonts/source/jknappen/ec/txromod.mf
+ Ok [48] [49] [50] [51] [52] [53] [54] [55] [56] [57]) (/home/sagesteppe/.TinyTeX/texmf-dist/fonts/source/jknappen/ec/txrsuper.mf
+ Ok [185] [178] [179] [170] [186]) (/home/sagesteppe/.TinyTeX/texmf-dist/fonts/source/jknappen/ec/txrfract.mf
+ Ok [188] [189] [190]) ) ) )
+Font metrics written on tctt0900.tfm.
+Output written on tctt0900.600gf (128 characters, 17564 bytes).
+Transcript written on tctt0900.log.
+mktexpk: /home/sagesteppe/.TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tctt0900.600pk: successfully generated.
+
+
+Package rerunfilecheck Warning: File `Rd2.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)
+pdfTeX warning (dest): name{Rfn.variogram} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Rfn.distance} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Rfn.costDist} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Rfn.components} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Rfn.qlogis} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Rfn.krige} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Rfn.mclapply} has been referenced but does not exist, replaced by a fixed one
+
+ </home/sagesteppe/.TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tctt0900.600pk></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on Rd2.pdf (70 pages, 307210 bytes).
+Transcript written on Rd2.log.
+This is makeindex, version 2.15 [TeX Live 2022/dev] (kpathsea + Thai support).
+Scanning input file Rd2.idx....done (306 entries accepted, 0 rejected).
+Sorting entries.....done (2752 comparisons).
+Generating output file Rd2.ind....done (254 lines written, 5 warnings).
+Output written in Rd2.ind.
+Transcript written in Rd2.ilg.
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./Rd2.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+
+(/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2025/01/22 v1.4n Standard LaTeX document class
+(/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/bk10.clo)) (/usr/share/R/share/texmf/tex/latex/Rd.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/ifthen.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/tools/longtable.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/tools/bm.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/alltt.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/tools/verbatim.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/url/url.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/textcomp.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsfonts/eucal.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/fontenc.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/psnfss/times.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/inconsolata/zi4.sty `inconsolata-zi4' v1.12, 2019/05/17 Text macros for Inconsolata (msharpe) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/xkeyval/xkeyval.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/xkeyval/xkeyval.tex (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/xkeyval/xkvutils.tex (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/xkeyval/keyval.tex))))) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/graphics/color.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/hyperref/nameref.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/makeidx.sty)
+Writing index file Rd2.idx
+(/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/psnfss/t1ptm.fd) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def) (./Rd2.aux) (./Rd2.out) (./Rd2.out) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/inconsolata/t1zi4.fd) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (./Rd2.toc [1{/home/sagesteppe/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/home/sagesteppe/.TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}{/home/sagesteppe/.TinyTeX/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-0.enc}] [2]) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/psnfss/ts1ptm.fd) [3] [4] [5] [6]
+Overfull \hbox (48.19727pt too wide) in paragraph at lines 252--257
+[]\T1/ptm/m/n/10 Average pre-ci-sion im-plied by an equal-variance bi-nor-mal ROC with sep-a-ra-tion []\T1/zi4/m/n/10 mu []\T1/ptm/m/n/10 (so []\T1/zi4/m/n/10 TPR = pnorm(qnorm(FPR)
+[7]
+Overfull \hbox (11.59702pt too wide) in paragraph at lines 334--338
+\T1/ptm/m/n/10 variance bi-nor-mal ROC that re-pro-duces it ([][][]\T1/zi4/m/n/10 ap_binormal[][][][]\T1/ptm/m/n/10 ). It then re-integrates pre-ci-sion at []\T1/zi4/m/n/10 pi_target[]\T1/ptm/m/n/10 .
+[8]
+Overfull \hbox (91.32793pt too wide) in paragraph at lines 402--404
+[]\T1/ptm/m/n/10 Integer vec-tor of the global cell in-dices of all suit-able cells (i.e. []\T1/zi4/m/n/10 which(!is.na(values(patch_id)))[]\T1/ptm/m/n/10 ). 
+[9]
+Overfull \hbox (13.50722pt too wide) in paragraph at lines 478--481
+[]\T1/ptm/m/n/10 Area-of-applicability re-strict-ing where the cor-rec-tion is pro-duced (a DI []\T1/zi4/m/n/10 SpatRaster
+[10]
+Overfull \hbox (41.88857pt too wide) in paragraph at lines 489--493
+[]\T1/ptm/m/n/10 Worker pro-cesses for the re-sam-ple loop, capped at []\T1/zi4/m/n/10 n[]\T1/ptm/m/n/10 . De-faults to []\T1/zi4/m/n/10 getOption("mc.cores",
+
+Overfull \hbox (16.56705pt too wide) in paragraph at lines 525--527
+[]\T1/ptm/b/n/10 sf \T1/ptm/m/n/10 LINESTRINGs in a pro-jected CRS (me-tres), with a []\T1/zi4/m/n/10 class []\T1/ptm/m/n/10 col-umn ("road"/"trail").
+[11]
+Overfull \hbox (46.1999pt too wide) in paragraph at lines 567--572
+[]\T1/ptm/m/n/10 Borrowed from \T1/ptm/b/n/10 safe-Havens \T1/ptm/m/n/10 ([][]$\T1/zi4/m/n/10 https : / / sagesteppe . github . io / safeHavens/$[][]\T1/ptm/m/n/10 ) []\T1/zi4/m/n/10 buildResistanceSurface()
+[12] [13] [14] [15]
+Overfull \hbox (2.28694pt too wide) in paragraph at lines 789--792
+[]\T1/ptm/m/n/10 Builds []\T1/zi4/m/n/10 k []\T1/ptm/m/n/10 kmeans clus-ters of the source points. It then re-cur-sively bi-sects any clus-ter whose bounding-
+[16] [17] [18]
+Overfull \hbox (43.71736pt too wide) in paragraph at lines 964--970
+\T1/ptm/m/n/10 degree-2 nodes. This hap-pens only within a sin-gle []\T1/zi4/m/n/10 require_equal []\T1/ptm/m/n/10 class, so mo-tor-way/primary/secondary/path
+[19]
+Overfull \hbox (77.83904pt too wide) in paragraph at lines 1033--1037
+[]\T1/zi4/m/n/10 build_resistance() []\T1/ptm/m/n/10 is lifted from \T1/ptm/b/n/10 safe-Havens \T1/ptm/m/n/10 ([]\T1/zi4/m/n/10 buildResistanceSurface[]\T1/ptm/m/n/10 ). The tiling ([][][]\T1/zi4/m/n/10 cluster_region_extents[][][][]\T1/ptm/m/n/10 ,
+[20]
+Overfull \hbox (24.35918pt too wide) in paragraph at lines 1078--1080
+[]\T1/ptm/m/n/10 Tiling con-trols, passed to [][][]\T1/zi4/m/n/10 cluster_region_extents[][][] []\T1/ptm/m/n/10 ([]\T1/zi4/m/n/10 res_m []\T1/ptm/m/n/10 is taken from []\T1/zi4/m/n/10 friction[]\T1/ptm/m/n/10 ). 
+
+Overfull \hbox (3.93825pt too wide) in paragraph at lines 1109--1113
+\T1/ptm/m/n/10 from []\T1/zi4/m/n/10 glm(truth ~ logit(prob))[]\T1/ptm/m/n/10 . The in-ter-cept ("calibration-in-the-large") comes from []\T1/zi4/m/n/10 glm(truth
+[21] [22] [23] [24]
+Overfull \hbox (24.49815pt too wide) in paragraph at lines 1287--1293
+\T1/ptm/m/n/10 the target-group records for \T1/ptm/b/n/10 S\T1/ptm/m/n/10 . The pull uses GBIF's server-side \T1/ptm/b/n/10 bulk down-load \T1/ptm/m/n/10 ([]\T1/zi4/m/n/10 rgbif::occ_download[]\T1/ptm/m/n/10 ).
+[25]
+Overfull \hbox (10.30952pt too wide) in paragraph at lines 1366--1371
+[]\T1/ptm/m/n/10 With []\T1/zi4/m/n/10 count_only[]\T1/ptm/m/n/10 , an in-te-ger. Oth-er-wise an \T1/ptm/b/n/10 sf \T1/ptm/m/n/10 of []\T1/zi4/m/n/10 POINT[]\T1/ptm/m/n/10 s with []\T1/zi4/m/n/10 speciesKey[]\T1/ptm/m/n/10 , []\T1/zi4/m/n/10 species[]\T1/ptm/m/n/10 , []\T1/zi4/m/n/10 basisOfRecord[]\T1/ptm/m/n/10 ,
+
+Overfull \hbox (0.5988pt too wide) in paragraph at lines 1366--1371
+[]\T1/zi4/m/n/10 coordinateUncertaintyInMeters []\T1/ptm/m/n/10 and []\T1/zi4/m/n/10 year[]\T1/ptm/m/n/10 . The at-tributes are []\T1/zi4/m/n/10 path []\T1/ptm/m/n/10 (file writ-ten) and []\T1/zi4/m/n/10 doi []\T1/ptm/m/n/10 (citable
+[26] [27] [28] [29]
+Overfull \hbox (2.92854pt too wide) in paragraph at lines 1565--1569
+\T1/ptm/m/n/10 and generic plot/releve/quadrat/inventory word-ing. Over-ride or ex-tend as needed. 
+
+Overfull \hbox (17.59857pt too wide) in paragraph at lines 1570--1572
+[]\T1/ptm/m/n/10 Labels re-turned for matches and non-matches (de-faults []\T1/zi4/m/n/10 "Plot" []\T1/ptm/m/n/10 / []\T1/zi4/m/n/10 "Opportunistic"[]\T1/ptm/m/n/10 ).
+[30] [31] [32] [33] [34] [35] [36]
+Overfull \hbox (2.84729pt too wide) in paragraph at lines 1952--1954
+[]\T1/ptm/m/n/10 Resample within out-come classes (de-fault []\T1/zi4/m/n/10 TRUE[]\T1/ptm/m/n/10 ) or over all ob-ser-va-tions ([]\T1/zi4/m/n/10 FALSE[]\T1/ptm/m/n/10 ). 
+(/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/inconsolata/ts1zi4.fd) [37{/home/sagesteppe/.TinyTeX/texmf-dist/fonts/enc/dvips/inconsolata/i4-ts1.enc}] [38]
+Overfull \hbox (9.75021pt too wide) in paragraph at lines 2070--2070
+ []  \T1/zi4/m/n/10 roads = c("motorway", "trunk", "primary", "secondary", "tertiary", "unclassified",[] 
+
+Overfull \hbox (43.07773pt too wide) in paragraph at lines 2099--2101
+[]\T1/ptm/m/n/10 File to write the merged net-work to (GeoPack-age). []\T1/zi4/m/n/10 NULL []\T1/ptm/m/n/10 (de-fault) writes []\T1/zi4/m/n/10 osm_access.gpkg
+
+Overfull \hbox (3.84789pt too wide) in paragraph at lines 2102--2106
+\T1/ptm/m/n/10 folder named af-ter []\T1/zi4/m/n/10 path []\T1/ptm/m/n/10 be-side it. Ex-ist-ing tiles here are reused un-less []\T1/zi4/m/n/10 overwrite
+[39] [40]
+Overfull \hbox (9.75021pt too wide) in paragraph at lines 2196--2196
+ []  \T1/zi4/m/n/10 roads = c("motorway", "trunk", "primary", "secondary", "tertiary", "unclassified",[] 
+
+Overfull \hbox (12.65862pt too wide) in paragraph at lines 2214--2216
+[]\T1/ptm/m/n/10 The trip ori-gin (field of-fice), as an \T1/ptm/b/n/10 sf \T1/ptm/m/n/10 point or a nu-meric []\T1/zi4/m/n/10 c(lon, lat) []\T1/ptm/m/n/10 in EPSG:4326. 
+
+Overfull \hbox (70.10892pt too wide) in paragraph at lines 2228--2233
+\T1/ptm/m/n/10 the clus-ters. The de-fault is the through-routes []\T1/zi4/m/n/10 motorway/trunk/primary/secondary/tertiary[]\T1/ptm/m/n/10 .
+[41] [42] [43]
+Overfull \hbox (26.22768pt too wide) in paragraph at lines 2383--2385
+[]\T1/ptm/m/n/10 A data.frame of per-id at-tributes whose first/key col-umn matches []\T1/zi4/m/n/10 names(id_rast)[1][]\T1/ptm/m/n/10 . 
+[44]
+Overfull \hbox (44.65797pt too wide) in paragraph at lines 2433--2436
+[][][]\T1/zi4/m/n/10 roc_auc[][][] []\T1/ptm/m/n/10 (the dis-crim-i-na-tion di-ag-nos-tic), [][][]\T1/zi4/m/n/10 ap_pointwise[][][] []\T1/ptm/m/n/10 (re-price to a tar-get preva-lence), [][][]\T1/zi4/m/n/10 ap_scalar_to_prev[][][][]\T1/ptm/m/n/10 ,
+[45] [46] [47]
+Overfull \hbox (18.01723pt too wide) in paragraph at lines 2582--2585
+[]\T1/ptm/m/n/10 Unit col-umn hold-ing the model suit-abil-ity to en-ter as a term []\T1/zi4/m/n/10 P []\T1/ptm/m/n/10 (de-fault []\T1/zi4/m/n/10 "prob_mean"[]\T1/ptm/m/n/10 ).
+
+Overfull \hbox (45.08946pt too wide) in paragraph at lines 2586--2589
+[]\T1/ptm/m/n/10 Term pa-ram-e-ters passed through to [][][]\T1/zi4/m/n/10 survey_surface[][][] []\T1/ptm/m/n/10 / [][][]\T1/zi4/m/n/10 complementarity[][][] []\T1/ptm/m/n/10 / [][][]\T1/zi4/m/n/10 accessibility[][][]
+
+Overfull \hbox (16.43886pt too wide) in paragraph at lines 2595--2597
+[]\T1/ptm/m/n/10 Fork work-ers for \T1/ptm/b/n/10 C\T1/ptm/m/n/10 's per-unit dis-tance loop (de-fault []\T1/zi4/m/n/10 1[]\T1/ptm/m/n/10 ). Passed to [][][]\T1/zi4/m/n/10 complementarity[][][][]\T1/ptm/m/n/10 . 
+[48] [49]
+Overfull \hbox (10.08879pt too wide) in paragraph at lines 2682--2684
+[]\T1/ptm/m/n/10 Trip ori-gin for ac-ces-si-bil-ity, as an \T1/ptm/b/n/10 sf \T1/ptm/m/n/10 point or []\T1/zi4/m/n/10 c(lon, lat) []\T1/ptm/m/n/10 (see [][][]\T1/zi4/m/n/10 osm_network_for[][][][]\T1/ptm/m/n/10 ). 
+
+Overfull \hbox (15.56006pt too wide) in paragraph at lines 2695--2697
+[]\T1/ptm/m/n/10 Further ar-gu-ments to [][][]\T1/zi4/m/n/10 osm_network_for[][][] []\T1/ptm/m/n/10 (e.g. []\T1/zi4/m/n/10 connect_roads[]\T1/ptm/m/n/10 , []\T1/zi4/m/n/10 endpoint[]\T1/ptm/m/n/10 , []\T1/zi4/m/n/10 contact[]\T1/ptm/m/n/10 ,
+[50] [51] [52]
+Overfull \hbox (15.81784pt too wide) in paragraph at lines 2883--2887
+[]\T1/ptm/m/n/10 Area of ap-pli-ca-bil-ity re-strict-ing where the cor-rec-tion is pro-duced. Use a []\T1/zi4/m/n/10 SpatRaster
+[53] [54]
+Overfull \hbox (15.81784pt too wide) in paragraph at lines 2983--2987
+[]\T1/ptm/m/n/10 Area of ap-pli-ca-bil-ity re-strict-ing where the cor-rec-tion is pro-duced. Use a []\T1/zi4/m/n/10 SpatRaster
+
+Overfull \hbox (18.03825pt too wide) in paragraph at lines 2983--2987
+[]\T1/ptm/m/n/10 dissimilarity-index sur-face (in-AOA where []\T1/zi4/m/n/10 di <= aoa_thresh[]\T1/ptm/m/n/10 ) or an []\T1/zi4/m/n/10 sf[]\T1/ptm/m/n/10 /[]\T1/zi4/m/n/10 SpatVector
+[55]
+Overfull \hbox (24.36862pt too wide) in paragraph at lines 3047--3053
+\T1/ptm/m/n/10 forces se-rial on Win-dows, be-cause [][][]\T1/zi4/m/n/10 mclapply[][][] []\T1/ptm/m/n/10 can-not fork there. It also hon-ours []\T1/zi4/m/n/10 _R_CHECK_LIMIT_CORES_[]\T1/ptm/m/n/10 ,
+[56]
+Overfull \hbox (41.93916pt too wide) in paragraph at lines 3108--3111
+[]\T1/ptm/m/n/10 The in-di-vid-ual stages are in-ter-nal and driven by []\T1/zi4/m/n/10 reduce_spatial_bias()[]\T1/ptm/m/n/10 . They are []\T1/zi4/m/n/10 residual_variogram()[]\T1/ptm/m/n/10 ,
+
+Overfull \hbox (3.67604pt too wide) in paragraph at lines 3122--3125
+[]\T1/ptm/m/n/10 The AOA fol-lows the pack-age con-ven-tion (see []\T1/zi4/m/n/10 aoa_fraction[]\T1/ptm/m/n/10 ). A raster []\T1/zi4/m/n/10 aoa []\T1/ptm/m/n/10 is a CAST dissimilarity-
+[57] [58] [59]
+Overfull \hbox (8.13882pt too wide) in paragraph at lines 3243--3245
+[]\T1/ptm/m/n/10 A data.frame with columns []\T1/zi4/m/n/10 patch, prob_min, prob_max, prob_mean, n, acres[]\T1/ptm/m/n/10 , one row per patch,
+[60]
+Overfull \hbox (12.22867pt too wide) in paragraph at lines 3293--3295
+[]\T1/ptm/m/n/10 Integer vec-tor (length = n cells) of band-piece la-bels []\T1/zi4/m/n/10 1..np []\T1/ptm/m/n/10 (e.g. from [][][]\T1/zi4/m/n/10 comp_labels[][][]
+[61] [62]
+Overfull \hbox (20.06795pt too wide) in paragraph at lines 3445--3447
+[]\T1/ptm/m/n/10 Labels in []\T1/zi4/m/n/10 record_type []\T1/ptm/m/n/10 that mark a plot (de-fault []\T1/zi4/m/n/10 "Plot"[]\T1/ptm/m/n/10 , matched case-insensitively). 
+[63]
+Overfull \hbox (69.24799pt too wide) in paragraph at lines 3455--3460
+[]\T1/ptm/m/n/10 Named mul-ti-pli-ers ap-plied per op-por-tunis-tic record by its []\T1/zi4/m/n/10 basis []\T1/ptm/m/n/10 (de-fault []\T1/zi4/m/n/10 c(PRESERVED_SPECIMEN
+
+Overfull \hbox (8.669pt too wide) in paragraph at lines 3461--3466
+[]\T1/ptm/m/n/10 Optional per-species weights. Give a []\T1/zi4/m/n/10 data.frame []\T1/ptm/m/n/10 as re-turned by [][][]\T1/zi4/m/n/10 survey_weights[][][]
+
+Overfull \hbox (6.88814pt too wide) in paragraph at lines 3477--3481
+[]\T1/ptm/m/n/10 An ob-ject of class []\T1/zi4/m/n/10 survey_field[]\T1/ptm/m/n/10 . It is a list with []\T1/zi4/m/n/10 coords[]\T1/ptm/m/n/10 , []\T1/zi4/m/n/10 species []\T1/ptm/m/n/10 (plot points la-belled []\T1/zi4/m/n/10 "__plot__"[]\T1/ptm/m/n/10 ),
+[64]
+Overfull \hbox (20.2201pt too wide) in paragraph at lines 3521--3526
+[]\T1/ptm/m/n/10 One of []\T1/zi4/m/n/10 "quantile"[]\T1/ptm/m/n/10 , []\T1/zi4/m/n/10 "max" []\T1/ptm/m/n/10 or []\T1/zi4/m/n/10 "none"[]\T1/ptm/m/n/10 , used to bring the view onto $\OT1/cmr/m/n/10 [0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 1]$\T1/ptm/m/n/10 . []\T1/zi4/m/n/10 "quantile"
+[65]
+Overfull \hbox (10.18929pt too wide) in paragraph at lines 3597--3600
+[]\T1/ptm/m/n/10 Study-domain poly-gon for the p95-box cor-rec-tion (\T1/ptm/b/n/10 sf \T1/ptm/m/n/10 / []\T1/zi4/m/n/10 SpatVector []\T1/ptm/m/n/10 / []\T1/zi4/m/n/10 SpatExtent[]\T1/ptm/m/n/10 ).
+
+Overfull \hbox (36.10857pt too wide) in paragraph at lines 3622--3624
+[]\T1/ptm/m/n/10 Optional pre-com-puted per-species weights (skips [][][]\T1/zi4/m/n/10 survey_weights[][][][]\T1/ptm/m/n/10 ). See [][][]\T1/zi4/m/n/10 survey_field[][][][]\T1/ptm/m/n/10 . 
+[66] [67]
+Overfull \hbox (11.88841pt too wide) in paragraph at lines 3729--3731
+[]\T1/ptm/m/n/10 Base ran-dom seed for the k-means steps (ap-plied per patch, see [][][]\T1/zi4/m/n/10 band_subpatches[][][][]\T1/ptm/m/n/10 ). 
+[68] [69] [70] (./Rd2.ind [71]
+
+LaTeX Font Warning: Font shape `T1/zi4/m/it' undefined
+(Font)              using `T1/zi4/m/n' instead on input line 142.
+
+[72] [73]) (./Rd2.aux)
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+
+Package rerunfilecheck Warning: File `Rd2.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)
+pdfTeX warning (dest): name{Rfn.variogram} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Rfn.distance} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Rfn.costDist} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Rfn.components} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Rfn.qlogis} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Rfn.krige} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Rfn.mclapply} has been referenced but does not exist, replaced by a fixed one
+
+ </home/sagesteppe/.TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tctt0900.600pk></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on Rd2.pdf (73 pages, 326583 bytes).
+Transcript written on Rd2.log.
+This is makeindex, version 2.15 [TeX Live 2022/dev] (kpathsea + Thai support).
+Scanning input file Rd2.idx....done (306 entries accepted, 0 rejected).
+Sorting entries.....done (2752 comparisons).
+Generating output file Rd2.ind....done (253 lines written, 5 warnings).
+Output written in Rd2.ind.
+Transcript written in Rd2.ilg.
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./Rd2.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+
+(/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2025/01/22 v1.4n Standard LaTeX document class
+(/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/bk10.clo)) (/usr/share/R/share/texmf/tex/latex/Rd.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/ifthen.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/tools/longtable.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/tools/bm.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/alltt.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/tools/verbatim.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/url/url.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/textcomp.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsfonts/eucal.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/fontenc.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/psnfss/times.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/inconsolata/zi4.sty `inconsolata-zi4' v1.12, 2019/05/17 Text macros for Inconsolata (msharpe) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/xkeyval/xkeyval.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/xkeyval/xkeyval.tex (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/xkeyval/xkvutils.tex (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/xkeyval/keyval.tex))))) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/graphics/color.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/hyperref/nameref.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (/home/sagesteppe/.TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/base/makeidx.sty)
+Writing index file Rd2.idx
+(/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/psnfss/t1ptm.fd) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def) (./Rd2.aux) (./Rd2.out) (./Rd2.out) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/inconsolata/t1zi4.fd) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (./Rd2.toc [1{/home/sagesteppe/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/home/sagesteppe/.TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}{/home/sagesteppe/.TinyTeX/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-0.enc}] [2]) (/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/psnfss/ts1ptm.fd) [3] [4] [5] [6]
+Overfull \hbox (48.19727pt too wide) in paragraph at lines 252--257
+[]\T1/ptm/m/n/10 Average pre-ci-sion im-plied by an equal-variance bi-nor-mal ROC with sep-a-ra-tion []\T1/zi4/m/n/10 mu []\T1/ptm/m/n/10 (so []\T1/zi4/m/n/10 TPR = pnorm(qnorm(FPR)
+[7]
+Overfull \hbox (11.59702pt too wide) in paragraph at lines 334--338
+\T1/ptm/m/n/10 variance bi-nor-mal ROC that re-pro-duces it ([][][]\T1/zi4/m/n/10 ap_binormal[][][][]\T1/ptm/m/n/10 ). It then re-integrates pre-ci-sion at []\T1/zi4/m/n/10 pi_target[]\T1/ptm/m/n/10 .
+[8]
+Overfull \hbox (91.32793pt too wide) in paragraph at lines 402--404
+[]\T1/ptm/m/n/10 Integer vec-tor of the global cell in-dices of all suit-able cells (i.e. []\T1/zi4/m/n/10 which(!is.na(values(patch_id)))[]\T1/ptm/m/n/10 ). 
+[9]
+Overfull \hbox (13.50722pt too wide) in paragraph at lines 478--481
+[]\T1/ptm/m/n/10 Area-of-applicability re-strict-ing where the cor-rec-tion is pro-duced (a DI []\T1/zi4/m/n/10 SpatRaster
+[10]
+Overfull \hbox (41.88857pt too wide) in paragraph at lines 489--493
+[]\T1/ptm/m/n/10 Worker pro-cesses for the re-sam-ple loop, capped at []\T1/zi4/m/n/10 n[]\T1/ptm/m/n/10 . De-faults to []\T1/zi4/m/n/10 getOption("mc.cores",
+
+Overfull \hbox (16.56705pt too wide) in paragraph at lines 525--527
+[]\T1/ptm/b/n/10 sf \T1/ptm/m/n/10 LINESTRINGs in a pro-jected CRS (me-tres), with a []\T1/zi4/m/n/10 class []\T1/ptm/m/n/10 col-umn ("road"/"trail").
+[11]
+Overfull \hbox (46.1999pt too wide) in paragraph at lines 567--572
+[]\T1/ptm/m/n/10 Borrowed from \T1/ptm/b/n/10 safe-Havens \T1/ptm/m/n/10 ([][]$\T1/zi4/m/n/10 https : / / sagesteppe . github . io / safeHavens/$[][]\T1/ptm/m/n/10 ) []\T1/zi4/m/n/10 buildResistanceSurface()
+[12] [13] [14] [15]
+Overfull \hbox (2.28694pt too wide) in paragraph at lines 789--792
+[]\T1/ptm/m/n/10 Builds []\T1/zi4/m/n/10 k []\T1/ptm/m/n/10 kmeans clus-ters of the source points. It then re-cur-sively bi-sects any clus-ter whose bounding-
+[16] [17] [18]
+Overfull \hbox (43.71736pt too wide) in paragraph at lines 964--970
+\T1/ptm/m/n/10 degree-2 nodes. This hap-pens only within a sin-gle []\T1/zi4/m/n/10 require_equal []\T1/ptm/m/n/10 class, so mo-tor-way/primary/secondary/path
+[19]
+Overfull \hbox (77.83904pt too wide) in paragraph at lines 1033--1037
+[]\T1/zi4/m/n/10 build_resistance() []\T1/ptm/m/n/10 is lifted from \T1/ptm/b/n/10 safe-Havens \T1/ptm/m/n/10 ([]\T1/zi4/m/n/10 buildResistanceSurface[]\T1/ptm/m/n/10 ). The tiling ([][][]\T1/zi4/m/n/10 cluster_region_extents[][][][]\T1/ptm/m/n/10 ,
+[20]
+Overfull \hbox (24.35918pt too wide) in paragraph at lines 1078--1080
+[]\T1/ptm/m/n/10 Tiling con-trols, passed to [][][]\T1/zi4/m/n/10 cluster_region_extents[][][] []\T1/ptm/m/n/10 ([]\T1/zi4/m/n/10 res_m []\T1/ptm/m/n/10 is taken from []\T1/zi4/m/n/10 friction[]\T1/ptm/m/n/10 ). 
+
+Overfull \hbox (3.93825pt too wide) in paragraph at lines 1109--1113
+\T1/ptm/m/n/10 from []\T1/zi4/m/n/10 glm(truth ~ logit(prob))[]\T1/ptm/m/n/10 . The in-ter-cept ("calibration-in-the-large") comes from []\T1/zi4/m/n/10 glm(truth
+[21] [22] [23] [24]
+Overfull \hbox (24.49815pt too wide) in paragraph at lines 1287--1293
+\T1/ptm/m/n/10 the target-group records for \T1/ptm/b/n/10 S\T1/ptm/m/n/10 . The pull uses GBIF's server-side \T1/ptm/b/n/10 bulk down-load \T1/ptm/m/n/10 ([]\T1/zi4/m/n/10 rgbif::occ_download[]\T1/ptm/m/n/10 ).
+[25]
+Overfull \hbox (10.30952pt too wide) in paragraph at lines 1366--1371
+[]\T1/ptm/m/n/10 With []\T1/zi4/m/n/10 count_only[]\T1/ptm/m/n/10 , an in-te-ger. Oth-er-wise an \T1/ptm/b/n/10 sf \T1/ptm/m/n/10 of []\T1/zi4/m/n/10 POINT[]\T1/ptm/m/n/10 s with []\T1/zi4/m/n/10 speciesKey[]\T1/ptm/m/n/10 , []\T1/zi4/m/n/10 species[]\T1/ptm/m/n/10 , []\T1/zi4/m/n/10 basisOfRecord[]\T1/ptm/m/n/10 ,
+
+Overfull \hbox (0.5988pt too wide) in paragraph at lines 1366--1371
+[]\T1/zi4/m/n/10 coordinateUncertaintyInMeters []\T1/ptm/m/n/10 and []\T1/zi4/m/n/10 year[]\T1/ptm/m/n/10 . The at-tributes are []\T1/zi4/m/n/10 path []\T1/ptm/m/n/10 (file writ-ten) and []\T1/zi4/m/n/10 doi []\T1/ptm/m/n/10 (citable
+[26] [27] [28] [29]
+Overfull \hbox (2.92854pt too wide) in paragraph at lines 1565--1569
+\T1/ptm/m/n/10 and generic plot/releve/quadrat/inventory word-ing. Over-ride or ex-tend as needed. 
+
+Overfull \hbox (17.59857pt too wide) in paragraph at lines 1570--1572
+[]\T1/ptm/m/n/10 Labels re-turned for matches and non-matches (de-faults []\T1/zi4/m/n/10 "Plot" []\T1/ptm/m/n/10 / []\T1/zi4/m/n/10 "Opportunistic"[]\T1/ptm/m/n/10 ).
+[30] [31] [32] [33] [34] [35] [36]
+Overfull \hbox (2.84729pt too wide) in paragraph at lines 1952--1954
+[]\T1/ptm/m/n/10 Resample within out-come classes (de-fault []\T1/zi4/m/n/10 TRUE[]\T1/ptm/m/n/10 ) or over all ob-ser-va-tions ([]\T1/zi4/m/n/10 FALSE[]\T1/ptm/m/n/10 ). 
+(/home/sagesteppe/.TinyTeX/texmf-dist/tex/latex/inconsolata/ts1zi4.fd) [37{/home/sagesteppe/.TinyTeX/texmf-dist/fonts/enc/dvips/inconsolata/i4-ts1.enc}] [38]
+Overfull \hbox (9.75021pt too wide) in paragraph at lines 2070--2070
+ []  \T1/zi4/m/n/10 roads = c("motorway", "trunk", "primary", "secondary", "tertiary", "unclassified",[] 
+
+Overfull \hbox (43.07773pt too wide) in paragraph at lines 2099--2101
+[]\T1/ptm/m/n/10 File to write the merged net-work to (GeoPack-age). []\T1/zi4/m/n/10 NULL []\T1/ptm/m/n/10 (de-fault) writes []\T1/zi4/m/n/10 osm_access.gpkg
+
+Overfull \hbox (3.84789pt too wide) in paragraph at lines 2102--2106
+\T1/ptm/m/n/10 folder named af-ter []\T1/zi4/m/n/10 path []\T1/ptm/m/n/10 be-side it. Ex-ist-ing tiles here are reused un-less []\T1/zi4/m/n/10 overwrite
+[39] [40]
+Overfull \hbox (9.75021pt too wide) in paragraph at lines 2196--2196
+ []  \T1/zi4/m/n/10 roads = c("motorway", "trunk", "primary", "secondary", "tertiary", "unclassified",[] 
+
+Overfull \hbox (12.65862pt too wide) in paragraph at lines 2214--2216
+[]\T1/ptm/m/n/10 The trip ori-gin (field of-fice), as an \T1/ptm/b/n/10 sf \T1/ptm/m/n/10 point or a nu-meric []\T1/zi4/m/n/10 c(lon, lat) []\T1/ptm/m/n/10 in EPSG:4326. 
+
+Overfull \hbox (70.10892pt too wide) in paragraph at lines 2228--2233
+\T1/ptm/m/n/10 the clus-ters. The de-fault is the through-routes []\T1/zi4/m/n/10 motorway/trunk/primary/secondary/tertiary[]\T1/ptm/m/n/10 .
+[41] [42] [43]
+Overfull \hbox (26.22768pt too wide) in paragraph at lines 2383--2385
+[]\T1/ptm/m/n/10 A data.frame of per-id at-tributes whose first/key col-umn matches []\T1/zi4/m/n/10 names(id_rast)[1][]\T1/ptm/m/n/10 . 
+[44]
+Overfull \hbox (44.65797pt too wide) in paragraph at lines 2433--2436
+[][][]\T1/zi4/m/n/10 roc_auc[][][] []\T1/ptm/m/n/10 (the dis-crim-i-na-tion di-ag-nos-tic), [][][]\T1/zi4/m/n/10 ap_pointwise[][][] []\T1/ptm/m/n/10 (re-price to a tar-get preva-lence), [][][]\T1/zi4/m/n/10 ap_scalar_to_prev[][][][]\T1/ptm/m/n/10 ,
+[45] [46] [47]
+Overfull \hbox (18.01723pt too wide) in paragraph at lines 2582--2585
+[]\T1/ptm/m/n/10 Unit col-umn hold-ing the model suit-abil-ity to en-ter as a term []\T1/zi4/m/n/10 P []\T1/ptm/m/n/10 (de-fault []\T1/zi4/m/n/10 "prob_mean"[]\T1/ptm/m/n/10 ).
+
+Overfull \hbox (45.08946pt too wide) in paragraph at lines 2586--2589
+[]\T1/ptm/m/n/10 Term pa-ram-e-ters passed through to [][][]\T1/zi4/m/n/10 survey_surface[][][] []\T1/ptm/m/n/10 / [][][]\T1/zi4/m/n/10 complementarity[][][] []\T1/ptm/m/n/10 / [][][]\T1/zi4/m/n/10 accessibility[][][]
+
+Overfull \hbox (16.43886pt too wide) in paragraph at lines 2595--2597
+[]\T1/ptm/m/n/10 Fork work-ers for \T1/ptm/b/n/10 C\T1/ptm/m/n/10 's per-unit dis-tance loop (de-fault []\T1/zi4/m/n/10 1[]\T1/ptm/m/n/10 ). Passed to [][][]\T1/zi4/m/n/10 complementarity[][][][]\T1/ptm/m/n/10 . 
+[48] [49]
+Overfull \hbox (10.08879pt too wide) in paragraph at lines 2682--2684
+[]\T1/ptm/m/n/10 Trip ori-gin for ac-ces-si-bil-ity, as an \T1/ptm/b/n/10 sf \T1/ptm/m/n/10 point or []\T1/zi4/m/n/10 c(lon, lat) []\T1/ptm/m/n/10 (see [][][]\T1/zi4/m/n/10 osm_network_for[][][][]\T1/ptm/m/n/10 ). 
+
+Overfull \hbox (15.56006pt too wide) in paragraph at lines 2695--2697
+[]\T1/ptm/m/n/10 Further ar-gu-ments to [][][]\T1/zi4/m/n/10 osm_network_for[][][] []\T1/ptm/m/n/10 (e.g. []\T1/zi4/m/n/10 connect_roads[]\T1/ptm/m/n/10 , []\T1/zi4/m/n/10 endpoint[]\T1/ptm/m/n/10 , []\T1/zi4/m/n/10 contact[]\T1/ptm/m/n/10 ,
+[50] [51] [52]
+Overfull \hbox (15.81784pt too wide) in paragraph at lines 2883--2887
+[]\T1/ptm/m/n/10 Area of ap-pli-ca-bil-ity re-strict-ing where the cor-rec-tion is pro-duced. Use a []\T1/zi4/m/n/10 SpatRaster
+[53] [54]
+Overfull \hbox (15.81784pt too wide) in paragraph at lines 2983--2987
+[]\T1/ptm/m/n/10 Area of ap-pli-ca-bil-ity re-strict-ing where the cor-rec-tion is pro-duced. Use a []\T1/zi4/m/n/10 SpatRaster
+
+Overfull \hbox (18.03825pt too wide) in paragraph at lines 2983--2987
+[]\T1/ptm/m/n/10 dissimilarity-index sur-face (in-AOA where []\T1/zi4/m/n/10 di <= aoa_thresh[]\T1/ptm/m/n/10 ) or an []\T1/zi4/m/n/10 sf[]\T1/ptm/m/n/10 /[]\T1/zi4/m/n/10 SpatVector
+[55]
+Overfull \hbox (24.36862pt too wide) in paragraph at lines 3047--3053
+\T1/ptm/m/n/10 forces se-rial on Win-dows, be-cause [][][]\T1/zi4/m/n/10 mclapply[][][] []\T1/ptm/m/n/10 can-not fork there. It also hon-ours []\T1/zi4/m/n/10 _R_CHECK_LIMIT_CORES_[]\T1/ptm/m/n/10 ,
+[56]
+Overfull \hbox (41.93916pt too wide) in paragraph at lines 3108--3111
+[]\T1/ptm/m/n/10 The in-di-vid-ual stages are in-ter-nal and driven by []\T1/zi4/m/n/10 reduce_spatial_bias()[]\T1/ptm/m/n/10 . They are []\T1/zi4/m/n/10 residual_variogram()[]\T1/ptm/m/n/10 ,
+
+Overfull \hbox (3.67604pt too wide) in paragraph at lines 3122--3125
+[]\T1/ptm/m/n/10 The AOA fol-lows the pack-age con-ven-tion (see []\T1/zi4/m/n/10 aoa_fraction[]\T1/ptm/m/n/10 ). A raster []\T1/zi4/m/n/10 aoa []\T1/ptm/m/n/10 is a CAST dissimilarity-
+[57] [58] [59]
+Overfull \hbox (8.13882pt too wide) in paragraph at lines 3243--3245
+[]\T1/ptm/m/n/10 A data.frame with columns []\T1/zi4/m/n/10 patch, prob_min, prob_max, prob_mean, n, acres[]\T1/ptm/m/n/10 , one row per patch,
+[60]
+Overfull \hbox (12.22867pt too wide) in paragraph at lines 3293--3295
+[]\T1/ptm/m/n/10 Integer vec-tor (length = n cells) of band-piece la-bels []\T1/zi4/m/n/10 1..np []\T1/ptm/m/n/10 (e.g. from [][][]\T1/zi4/m/n/10 comp_labels[][][]
+[61] [62]
+Overfull \hbox (20.06795pt too wide) in paragraph at lines 3445--3447
+[]\T1/ptm/m/n/10 Labels in []\T1/zi4/m/n/10 record_type []\T1/ptm/m/n/10 that mark a plot (de-fault []\T1/zi4/m/n/10 "Plot"[]\T1/ptm/m/n/10 , matched case-insensitively). 
+[63]
+Overfull \hbox (69.24799pt too wide) in paragraph at lines 3455--3460
+[]\T1/ptm/m/n/10 Named mul-ti-pli-ers ap-plied per op-por-tunis-tic record by its []\T1/zi4/m/n/10 basis []\T1/ptm/m/n/10 (de-fault []\T1/zi4/m/n/10 c(PRESERVED_SPECIMEN
+
+Overfull \hbox (8.669pt too wide) in paragraph at lines 3461--3466
+[]\T1/ptm/m/n/10 Optional per-species weights. Give a []\T1/zi4/m/n/10 data.frame []\T1/ptm/m/n/10 as re-turned by [][][]\T1/zi4/m/n/10 survey_weights[][][]
+
+Overfull \hbox (6.88814pt too wide) in paragraph at lines 3477--3481
+[]\T1/ptm/m/n/10 An ob-ject of class []\T1/zi4/m/n/10 survey_field[]\T1/ptm/m/n/10 . It is a list with []\T1/zi4/m/n/10 coords[]\T1/ptm/m/n/10 , []\T1/zi4/m/n/10 species []\T1/ptm/m/n/10 (plot points la-belled []\T1/zi4/m/n/10 "__plot__"[]\T1/ptm/m/n/10 ),
+[64]
+Overfull \hbox (20.2201pt too wide) in paragraph at lines 3521--3526
+[]\T1/ptm/m/n/10 One of []\T1/zi4/m/n/10 "quantile"[]\T1/ptm/m/n/10 , []\T1/zi4/m/n/10 "max" []\T1/ptm/m/n/10 or []\T1/zi4/m/n/10 "none"[]\T1/ptm/m/n/10 , used to bring the view onto $\OT1/cmr/m/n/10 [0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 1]$\T1/ptm/m/n/10 . []\T1/zi4/m/n/10 "quantile"
+[65]
+Overfull \hbox (10.18929pt too wide) in paragraph at lines 3597--3600
+[]\T1/ptm/m/n/10 Study-domain poly-gon for the p95-box cor-rec-tion (\T1/ptm/b/n/10 sf \T1/ptm/m/n/10 / []\T1/zi4/m/n/10 SpatVector []\T1/ptm/m/n/10 / []\T1/zi4/m/n/10 SpatExtent[]\T1/ptm/m/n/10 ).
+
+Overfull \hbox (36.10857pt too wide) in paragraph at lines 3622--3624
+[]\T1/ptm/m/n/10 Optional pre-com-puted per-species weights (skips [][][]\T1/zi4/m/n/10 survey_weights[][][][]\T1/ptm/m/n/10 ). See [][][]\T1/zi4/m/n/10 survey_field[][][][]\T1/ptm/m/n/10 . 
+[66] [67]
+Overfull \hbox (11.88841pt too wide) in paragraph at lines 3729--3731
+[]\T1/ptm/m/n/10 Base ran-dom seed for the k-means steps (ap-plied per patch, see [][][]\T1/zi4/m/n/10 band_subpatches[][][][]\T1/ptm/m/n/10 ). 
+[68] [69] [70] (./Rd2.ind [71]
+
+LaTeX Font Warning: Font shape `T1/zi4/m/it' undefined
+(Font)              using `T1/zi4/m/n' instead on input line 141.
+
+[72] [73]) (./Rd2.aux)
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+ )
+(see the transcript file for additional information)
+pdfTeX warning (dest): name{Rfn.variogram} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Rfn.distance} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Rfn.costDist} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Rfn.components} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Rfn.qlogis} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Rfn.krige} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Rfn.mclapply} has been referenced but does not exist, replaced by a fixed one
+
+ </home/sagesteppe/.TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tctt0900.600pk></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></home/sagesteppe/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on Rd2.pdf (73 pages, 326897 bytes).
+Transcript written on Rd2.log.
+Saving output to ‘lsed-manual.pdf’ ...
+Done
+You may want to clean up by 'rm -Rf /tmp/RtmpxTdhCw/Rd2pdf56ad5b94a0fc'

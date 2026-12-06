@@ -19,12 +19,17 @@ The contracted \pkg{sf} lines (one feature per junction-to-junction run),
   \code{\link{accessibility}}.
 }
 \description{
-Collapses the raw OSM lines into one edge per junction-to-junction run, so the
-downstream graph is small and every distance query is fast. Every way vertex is a
-potential node in the raw lines, which is ~30x more than needed. It uses
-\pkg{sfnetworks}. The lines are subdivided at interior junctions, and then
+Collapses raw OSM lines into one edge per junction-to-junction run, for calculation speed.
+It uses \pkg{sfnetworks}. The lines are subdivided at interior junctions, and then
 \code{to_spatial_smooth} drops degree-2 nodes. This happens only within a single
 \code{require_equal} class, so motorway/primary/secondary/path boundaries survive and
 can carry different speeds later. The contraction is distance-preserving, because a
 smoothed edge's length is the sum of the run it replaces.
+}
+\examples{
+\dontrun{
+# roads + trails pulled from OSM, collapsed to junction-to-junction edges
+lines <- osm_access(c(-105.6, 39.0, -105.4, 39.2), crs = 32613)
+edges <- contract_network(lines)
+}
 }

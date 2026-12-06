@@ -20,8 +20,12 @@ List with \code{ap_target} (PR-AUC at \code{pi_target}), the fitted
   \code{mu}, and the \code{implied_roc_auc} = \code{pnorm(mu / sqrt(2))}.
 }
 \description{
-Given a reported PR-AUC measured at design prevalence \code{pi0}, this recovers the
+Given a reported PR-AUC (`scalar`) measured at design prevalence \code{pi0}, this recovers the
 equal-variance binormal ROC that reproduces it (\code{\link{ap_binormal}}). It then
 re-integrates precision at \code{pi_target}. Use it when only a summary PR-AUC and
 the prevalence it was measured at are available.
+}
+\examples{
+# re-price a reported PR-AUC of 0.60 (measured at 40\% prevalence) to 5\%
+ap_scalar_to_prev(pr_auc = 0.60, pi0 = 0.40, pi_target = 0.05)
 }

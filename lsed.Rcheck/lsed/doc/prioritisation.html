@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Prioritising sites for survey (RankIndex)</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+<script>// Hide empty <a> tag within highlighted CodeBlock for screen reader accessibility (see https://github.com/jgm/pandoc/issues/6352#issuecomment-626106786) -->
+// v0.0.1
+// Written by JooYoung Seo (jooyoung@psu.edu) and Atsushi Yasumoto on June 1st, 2020.
+
+document.addEventListener('DOMContentLoaded', function() {
+  const codeList = document.getElementsByClassName("sourceCode");
+  for (var i = 0; i < codeList.length; i++) {
+    var linkList = codeList[i].getElementsByTagName('a');
+    for (var j = 0; j < linkList.length; j++) {
+      if (linkList[j].innerHTML === "") {
+        linkList[j].setAttribute('aria-hidden', 'true');
+      }
+    }
+  }
+});
+</script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+<style type="text/css">
+  code {
+    white-space: pre;
+  }
+  .sourceCode {
+    overflow: visible;
+  }
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Prioritising sites for survey (RankIndex)</h1>
+
+
+
+<p><code>lsed</code> turns a species-distribution prediction into an operational survey plan. Given candidate patches (mapped survey units, or any polygons/points) it scores each one with a <strong>RankIndex</strong>, a weighted mean of rescaled terms, so a land manager can more quickly prioritise survey work.</p>
+<p><span class="math display">\[\mathrm{Rank}(x) = D_g + D_r + S + A + C \;(+\,P)\]</span></p>
+<table>
+<colgroup>
+<col width="33%"></col>
+<col width="33%"></col>
+<col width="33%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Dg</strong></td>
+<td>geographic distance to a known population</td>
+<td><code>geo_distance()</code></td>
+</tr>
+<tr class="even">
+<td><strong>Dr</strong></td>
+<td>resistance (cost) distance over a friction surface</td>
+<td><code>build_resistance()</code>, <code>cost_distance()</code></td>
+</tr>
+<tr class="odd">
+<td><strong>S</strong></td>
+<td>survey intensity (effort already spent nearby)</td>
+<td><code>survey_surface()</code></td>
+</tr>
+<tr class="even">
+<td><strong>A</strong></td>
+<td>accessibility: travel time from the field office</td>
+<td><code>accessibility()</code></td>
+</tr>
+<tr class="odd">
+<td><strong>C</strong></td>
+<td>complementarity: can a day’s work be assembled nearby</td>
+<td><code>complementarity()</code></td>
+</tr>
+<tr class="even">
+<td><strong>P</strong></td>
+<td>the patch’s own predicted suitability</td>
+<td>from SDM outputs</td>
+</tr>
+</tbody>
+</table>
+<p>Each term is rescaled from <code>[0, 1]</code>, and oriented, then combined by <code>rank_index()</code> so higher scores are the <em>higher priority</em> sites.<br />
+You can compute the terms yourself, or let <code>rank_calculate()</code> assemble all of them from a handful of inputs.</p>
+<p>DCA provides a framework for considering the utility of a statistical model in decision making. However, it does not offer full guidance on <em>how</em> to go about implementing a model across the landscape. Here we formalise a framework for prioritising site visits and ground truthing, based on biogeography, landscale ecology, and operational considerations.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true"></a><span class="kw">library</span>(lsed)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true"></a><span class="kw">library</span>(terra) <span class="co">## raster surfaces</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true"></a><span class="kw">library</span>(sf)    <span class="co">## vector geometries</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true"></a><span class="kw">set.seed</span>(<span class="dv">1</span>)    <span class="co">## reproducibility</span></span></code></pre></div>
+<div id="a-toy-landscape" class="section level2">
+<h2>A toy landscape</h2>
+<p>We fabricate the inputs a real run would read from disk: a predicted suitability surface, a few candidate patches (with an area column for <strong>C</strong> and a suitability column for <strong>P</strong>), and the known populations that anchor <strong>Dg</strong> / <strong>Dr</strong>.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true"></a>crs &lt;-<span class="st"> &quot;EPSG:3857&quot;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true"></a>mk &lt;-<span class="st"> </span><span class="cf">function</span>(x, y, <span class="dt">s =</span> <span class="dv">60</span>) {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true"></a>  sf<span class="op">::</span><span class="kw">st_polygon</span>(<span class="kw">list</span>(<span class="kw">rbind</span>(<span class="kw">c</span>(x, y), <span class="kw">c</span>(x <span class="op">+</span><span class="st"> </span>s, y), <span class="kw">c</span>(x <span class="op">+</span><span class="st"> </span>s, y <span class="op">+</span><span class="st"> </span>s),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true"></a>                            <span class="kw">c</span>(x, y <span class="op">+</span><span class="st"> </span>s), <span class="kw">c</span>(x, y))))</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true"></a>}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true"></a>suitability &lt;-<span class="st"> </span>terra<span class="op">::</span><span class="kw">rast</span>(terra<span class="op">::</span><span class="kw">ext</span>(<span class="dv">0</span>, <span class="dv">1000</span>, <span class="dv">0</span>, <span class="dv">1000</span>), <span class="dt">resolution =</span> <span class="dv">50</span>, <span class="dt">crs =</span> crs)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true"></a>terra<span class="op">::</span><span class="kw">values</span>(suitability) &lt;-<span class="st"> </span><span class="kw">runif</span>(terra<span class="op">::</span><span class="kw">ncell</span>(suitability))</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true"></a>patches &lt;-<span class="st"> </span>sf<span class="op">::</span><span class="kw">st_sf</span>(</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true"></a>  <span class="dt">acres     =</span> <span class="kw">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>),</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true"></a>  <span class="dt">prob_mean =</span> <span class="kw">c</span>(<span class="fl">0.2</span>, <span class="fl">0.4</span>, <span class="fl">0.6</span>, <span class="fl">0.8</span>),</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true"></a>  <span class="dt">geometry  =</span> sf<span class="op">::</span><span class="kw">st_sfc</span>(<span class="kw">mk</span>(<span class="dv">100</span>, <span class="dv">100</span>), <span class="kw">mk</span>(<span class="dv">300</span>, <span class="dv">300</span>), <span class="kw">mk</span>(<span class="dv">600</span>, <span class="dv">600</span>), <span class="kw">mk</span>(<span class="dv">800</span>, <span class="dv">200</span>),</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true"></a>                         <span class="dt">crs =</span> crs))</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true"></a>occ &lt;-<span class="st"> </span>sf<span class="op">::</span><span class="kw">st_sf</span>(<span class="dt">geometry =</span> sf<span class="op">::</span><span class="kw">st_sfc</span>(sf<span class="op">::</span><span class="kw">st_point</span>(<span class="kw">c</span>(<span class="dv">150</span>, <span class="dv">150</span>)),</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true"></a>                                       sf<span class="op">::</span><span class="kw">st_point</span>(<span class="kw">c</span>(<span class="dv">850</span>, <span class="dv">850</span>)), <span class="dt">crs =</span> crs))</span></code></pre></div>
+<!-- TODO: swap in survey_units() output (delineated from `suitability`) as `patches`. -->
+<p>Models predict on pixels. Crews run on patches. Using the <code>patches</code> function we define reasonably sized patches for survey work. It has multiple tunable parameters; with delta and max area giving the largest effects. These can be swapped for other units you utilise for decisions.</p>
+</div>
+<div id="the-one-call-route-rank_calculate" class="section level2">
+<h2>The one-call route: <code>rank_calculate()</code></h2>
+<p><code>rank_calculate()</code> computes every term it has the inputs for and combines them. Supply only <code>patches</code>, <code>occ</code> and <code>suitability</code> and you get <strong>Dg</strong>, <strong>Dr</strong> and <strong>P</strong>; add a road/trail <code>network</code> and an <code>origin</code> for <strong>A</strong> / <strong>C</strong>; add <code>records</code> for <strong>S</strong>.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true"></a><span class="co"># a minimal road + trail network and a field-office origin</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true"></a>network &lt;-<span class="st"> </span>sf<span class="op">::</span><span class="kw">st_sf</span>(</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true"></a>  <span class="dt">class =</span> <span class="kw">c</span>(<span class="st">&quot;road&quot;</span>, <span class="st">&quot;trail&quot;</span>), <span class="dt">highway =</span> <span class="kw">c</span>(<span class="st">&quot;primary&quot;</span>, <span class="st">&quot;path&quot;</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true"></a>  <span class="dt">geometry =</span> sf<span class="op">::</span><span class="kw">st_sfc</span>(</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true"></a>    sf<span class="op">::</span><span class="kw">st_linestring</span>(<span class="kw">rbind</span>(<span class="kw">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="kw">c</span>(<span class="dv">1000</span>, <span class="dv">0</span>))),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true"></a>    sf<span class="op">::</span><span class="kw">st_linestring</span>(<span class="kw">rbind</span>(<span class="kw">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="kw">c</span>(<span class="dv">900</span>, <span class="dv">900</span>))), <span class="dt">crs =</span> crs))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true"></a>origin &lt;-<span class="st"> </span>sf<span class="op">::</span><span class="kw">st_sf</span>(<span class="dt">geometry =</span> sf<span class="op">::</span><span class="kw">st_sfc</span>(sf<span class="op">::</span><span class="kw">st_point</span>(<span class="kw">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)), <span class="dt">crs =</span> crs))</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true"></a>ranked &lt;-<span class="st"> </span><span class="kw">rank_calculate</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true"></a>  patches, <span class="dt">occ =</span> occ, <span class="dt">suitability =</span> suitability,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true"></a>  <span class="dt">network =</span> network, <span class="dt">origin =</span> origin,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true"></a>  <span class="dt">agg =</span> <span class="dv">1</span>, <span class="dt">area_col =</span> <span class="st">&quot;acres&quot;</span>, <span class="dt">prob_col =</span> <span class="st">&quot;prob_mean&quot;</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true"></a>sf<span class="op">::</span><span class="kw">st_drop_geometry</span>(ranked)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true"></a>  acres prob_mean        Dg        Dr         A         C         P     index</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true"></a><span class="dv">1</span>    <span class="dv">10</span>       <span class="fl">0.2</span> <span class="fl">1.0000000</span> <span class="fl">1.0000000</span> <span class="fl">1.0000000</span> <span class="fl">1.0000000</span> <span class="fl">0.0000000</span> <span class="fl">0.8000000</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true"></a><span class="dv">2</span>    <span class="dv">20</span>       <span class="fl">0.4</span> <span class="fl">0.6405422</span> <span class="fl">0.6759573</span> <span class="fl">0.6000000</span> <span class="fl">0.4789095</span> <span class="fl">0.3333333</span> <span class="fl">0.5457485</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true"></a><span class="dv">3</span>    <span class="dv">30</span>       <span class="fl">0.6</span> <span class="fl">0.5207229</span> <span class="fl">0.6539313</span> <span class="fl">0.0000000</span> <span class="fl">0.0000000</span> <span class="fl">0.6666667</span> <span class="fl">0.3682642</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true"></a><span class="dv">4</span>    <span class="dv">40</span>       <span class="fl">0.8</span> <span class="fl">0.0000000</span> <span class="fl">0.0000000</span> <span class="fl">0.6724953</span> <span class="fl">1.0000000</span> <span class="fl">1.0000000</span> <span class="fl">0.5344991</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true"></a>  rank</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true"></a><span class="dv">1</span>    <span class="dv">1</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true"></a><span class="dv">2</span>    <span class="dv">2</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true"></a><span class="dv">3</span>    <span class="dv">4</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true"></a><span class="dv">4</span>    <span class="dv">3</span></span></code></pre></div>
+<!-- TODO: a map of `patches` coloured by `index`, highest-priority on top. -->
+</div>
+<div id="the-terms-one-at-a-time" class="section level2">
+<h2>The terms one at a time</h2>
+<p>When you want to inspect or re-weight a single term, build it directly. Each returns a surface (sample it at the patch centroids) or a per-patch vector.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true"></a><span class="co"># Dg: geographic distance (near = high)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true"></a>dg &lt;-<span class="st"> </span><span class="kw">geo_distance</span>(occ, suitability, <span class="dt">invert =</span> <span class="ot">TRUE</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true"></a><span class="co"># Dr: resistance distance over an inverted-suitability friction</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true"></a>fric &lt;-<span class="st"> </span><span class="kw">build_resistance</span>(suitability, <span class="dt">habitat =</span> <span class="dv">1</span> <span class="op">-</span><span class="st"> </span>suitability)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true"></a>dr   &lt;-<span class="st"> </span><span class="kw">cost_distance</span>(fric, occ, <span class="dt">template =</span> suitability, <span class="dt">invert =</span> <span class="ot">TRUE</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true"></a><span class="co"># A / C: travel on the network, patches become graph nodes</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true"></a>acc  &lt;-<span class="st"> </span><span class="kw">accessibility</span>(network, patches, <span class="dt">origins =</span> origin)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true"></a>comp &lt;-<span class="st"> </span><span class="kw">complementarity</span>(acc<span class="op">$</span>net, acc<span class="op">$</span>patch_nodes, <span class="dt">areas =</span> patches<span class="op">$</span>acres)</span></code></pre></div>
+<!-- TODO: show sampling a raster term at centroids, and survey_surface() for S. -->
+</div>
+<div id="combining-and-re-weighting" class="section level2">
+<h2>Combining and re-weighting</h2>
+<p><code>rank_index()</code> takes named per-patch term vectors (equal length, same order) and returns the rescaled columns plus <code>index</code> and <code>rank</code>. Pass <code>weights</code> to emphasise a term.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true"></a><span class="kw">rank_index</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true"></a>  <span class="dt">Dg =</span> <span class="kw">c</span>(<span class="fl">0.1</span>, <span class="fl">0.4</span>, <span class="fl">0.8</span>, <span class="fl">0.5</span>),</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true"></a>  <span class="dt">A  =</span> <span class="kw">c</span>(<span class="fl">0.9</span>, <span class="fl">0.6</span>, <span class="fl">0.2</span>, <span class="fl">0.7</span>),</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true"></a>  <span class="dt">weights =</span> <span class="kw">c</span>(<span class="dt">A =</span> <span class="dv">2</span>)        <span class="co"># accessibility counts double</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true"></a>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true"></a>         Dg         A     index rank</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true"></a><span class="dv">1</span> <span class="fl">0.0000000</span> <span class="fl">1.0000000</span> <span class="fl">0.6666667</span>    <span class="dv">1</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true"></a><span class="dv">2</span> <span class="fl">0.4285714</span> <span class="fl">0.5714286</span> <span class="fl">0.5238095</span>    <span class="dv">3</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true"></a><span class="dv">3</span> <span class="fl">1.0000000</span> <span class="fl">0.0000000</span> <span class="fl">0.3333333</span>    <span class="dv">4</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true"></a><span class="dv">4</span> <span class="fl">0.5714286</span> <span class="fl">0.7142857</span> <span class="fl">0.6666667</span>    <span class="dv">1</span></span></code></pre></div>
+</div>
+<div id="acquiring-the-inputs-gbif-osm" class="section level2">
+<h2>Acquiring the inputs (GBIF + OSM)</h2>
+<p>In practice the records and road+trail network come from external APIs. <code>rank_download()</code> requests the GBIF bulk download, fetches the OSM network while GBIF prepares it, then collects the finished GBIF archive. These need a GBIF account and a network connection, so they are shown but not run here.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true"></a>inputs &lt;-<span class="st"> </span><span class="kw">rank_download</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true"></a>  patches, <span class="dt">origin =</span> <span class="kw">c</span>(<span class="op">-</span><span class="fl">105.3</span>, <span class="fl">40.0</span>),   <span class="co"># lon/lat field office</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true"></a>  <span class="dt">taxon_key =</span> <span class="dv">7707728</span>,                 <span class="co"># Tracheophyta</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true"></a>  <span class="dt">gbif_path =</span> <span class="st">&quot;data/gbif_records.gpkg&quot;</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true"></a>  <span class="dt">osm_path  =</span> <span class="st">&quot;data/osm_network.gpkg&quot;</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true"></a>ranked &lt;-<span class="st"> </span><span class="kw">rank_calculate</span>(</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true"></a>  patches, <span class="dt">occ =</span> occ, <span class="dt">suitability =</span> suitability,</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true"></a>  <span class="dt">records =</span> inputs<span class="op">$</span>records, <span class="dt">network =</span> inputs<span class="op">$</span>network, <span class="dt">origin =</span> inputs<span class="op">$</span>origin)</span></code></pre></div>
+<p>Calculating the survey intensity term requires a GBIF account, and is accessed via rgbif. See <a href="https://docs.ropensci.org/rgbif/articles/rgbif.html">here</a> for details on setting up a gbif account (it’s about a five minute process).</p>
+<p>Our OSM access function is hand rolled in this package. We endeavoured to make it as light on their server as possible. Please carefully consider your landscape, and needs before download.</p>
+<p>By default we persist all OSM data to disk. Please do not delete it and re-download (reduce, reuse, recyle).</p>
+</div>
+<div id="see-also" class="section level2">
+<h2>See also</h2>
+<ul>
+<li><code>vignette(&quot;lsed&quot;)</code> for the prevalence-corrected evaluation (DCA) side of the package.</li>
+</ul>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

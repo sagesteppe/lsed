@@ -19,3 +19,14 @@ distance is \eqn{1/W}. The function is symmetric (it uses \eqn{|S|}), which suit
 access because a visit is a round trip. Feed it to \code{\link{cost_distance}} from
 roads/trails.
 }
+\examples{
+\donttest{
+dem <- terra::rast(
+  nrows = 30, ncols = 30, xmin = 0, xmax = 3000, ymin = 0, ymax = 3000,
+  crs = "EPSG:32613"
+)
+set.seed(1)
+terra::values(dem) <- 1000 + 200 * runif(terra::ncell(dem))
+fric <- tobler_friction(dem) # 1 / Tobler walking speed
+}
+}

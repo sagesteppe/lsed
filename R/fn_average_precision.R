@@ -1,10 +1,9 @@
 #' Exact per-point average precision (PR-AUC) at a target prevalence
 #'
-#' Average precision computed directly from point-level predictions, case-weighted to a
-#' target landscape prevalence with \code{\link{reweight}}. Recall is
-#' prevalence-invariant. Precision is not, so re-pricing the weights re-prices the PR
-#' curve. This is the exact route, used whenever the full \code{(truth, prob)} pairs are
-#' available.
+#' Average precision computed directly from predictions on evaluation data, case-weighted to a
+#' target landscape prevalence with \code{\link{reweight}}. While recall is
+#' prevalence-invariant, precision is not. Here the weights re-price the PR
+#' curve. This is the exact route, used whenever the evaluation set is available.
 #'
 #' @param truth Outcomes coded 1 (presence) / 0 (absence).
 #' @param prob Predicted probabilities (or any score), same length as \code{truth}.
@@ -12,6 +11,12 @@
 #'
 #' @return Scalar average precision, or \code{NA_real_} if a class is absent.
 #' @seealso \code{\link{ap_binormal}} for the summary-metric counterpart.
+#' @examples
+#' truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
+#' prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
+#'            0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+#' # average precision re-priced to a 5% landscape prevalence
+#' ap_pointwise(truth, prob, pi = 0.05)
 #' @export
 ap_pointwise <- function(truth, prob, pi) {
   n1 <- sum(truth == 1)
@@ -32,7 +37,7 @@ ap_pointwise <- function(truth, prob, pi) {
 
 #' Reported precision-recall AUC (average precision) at the sample prevalence
 #'
-#' Average precision computed at the evaluation sample's own prevalence. This is the
+#' Average precision computed at the evaluation sample's native prevalence. This is the
 #' ordinary (unweighted) PR-AUC a model reports from its evaluation set. It is the
 #' precision-side sibling of the prevalence-invariant \code{\link{roc_auc}}. It equals
 #' \code{\link{ap_pointwise}} evaluated at \code{pi = mean(truth == 1)}, where the
@@ -55,6 +60,11 @@ ap_pointwise <- function(truth, prob, pi) {
 #' @seealso \code{\link{roc_auc}} (the discrimination diagnostic),
 #'   \code{\link{ap_pointwise}} (re-price to a target prevalence),
 #'   \code{\link{ap_scalar_to_prev}}, \code{\link{nb_binormal_band}}.
+#' @examples
+#' truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
+#' prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
+#'            0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+#' pr_auc(truth, prob)   # average precision at the sample's own prevalence
 #' @export
 pr_auc <- function(truth, prob) {
   n1 <- sum(truth == 1)
@@ -79,6 +89,9 @@ pr_auc <- function(truth, prob) {
 #'
 #' @return Scalar average precision.
 #' @seealso \code{\link{ap_pointwise}}, \code{\link{ap_scalar_to_prev}}.
+#' @examples
+#' # average precision implied by a binormal ROC (separation mu = 1.5) at 5% prevalence
+#' ap_binormal(mu = 1.5, pi = 0.05)
 #' @export
 ap_binormal <- function(mu, pi, grid = 4000) {
   f <- seq(1e-6, 1 - 1e-6, length.out = grid) # FPR ascending -> recall ascending
@@ -91,7 +104,7 @@ ap_binormal <- function(mu, pi, grid = 4000) {
 
 #' Correct a scalar PR-AUC from its design prevalence to a target prevalence
 #'
-#' Given a reported PR-AUC measured at design prevalence \code{pi0}, this recovers the
+#' Given a reported PR-AUC (`scalar`) measured at design prevalence \code{pi0}, this recovers the
 #' equal-variance binormal ROC that reproduces it (\code{\link{ap_binormal}}). It then
 #' re-integrates precision at \code{pi_target}. Use it when only a summary PR-AUC and
 #' the prevalence it was measured at are available.
@@ -103,6 +116,9 @@ ap_binormal <- function(mu, pi, grid = 4000) {
 #'
 #' @return List with \code{ap_target} (PR-AUC at \code{pi_target}), the fitted
 #'   \code{mu}, and the \code{implied_roc_auc} = \code{pnorm(mu / sqrt(2))}.
+#' @examples
+#' # re-price a reported PR-AUC of 0.60 (measured at 40% prevalence) to 5%
+#' ap_scalar_to_prev(pr_auc = 0.60, pi0 = 0.40, pi_target = 0.05)
 #' @export
 ap_scalar_to_prev <- function(pr_auc, pi0, pi_target, grid = 20000) {
   mu <- uniroot(
@@ -128,6 +144,11 @@ ap_scalar_to_prev <- function(pr_auc, pi0, pi_target, grid = 20000) {
 #'
 #' @return \code{data.frame} with columns \code{recall} and \code{precision},
 #'   ordered by descending score.
+#' @examples
+#' truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
+#' prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
+#'            0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+#' head(pr_curve_exact(truth, prob, pi = 0.05))
 #' @export
 pr_curve_exact <- function(truth, prob, pi) {
   w <- reweight(truth, pi)
@@ -150,6 +171,8 @@ pr_curve_exact <- function(truth, prob, pi) {
 #' @param grid Number of recall points on the curve.
 #'
 #' @return \code{data.frame} with columns \code{recall} and \code{precision}.
+#' @examples
+#' head(pr_curve_binormal(mu = 1.5, pi = 0.05))
 #' @export
 pr_curve_binormal <- function(mu, pi, grid = 400) {
   r <- seq(1e-3, 1 - 1e-3, length.out = grid)

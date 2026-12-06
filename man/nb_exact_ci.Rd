@@ -70,6 +70,12 @@ which forks on Unix-alikes and falls back to serial execution on Windows. For
 reproducible parallel runs set \code{RNGkind("L'Ecuyer-CMRG")} and a seed
 before calling.
 }
+\examples{
+truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
+prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
+           0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+nb_exact_ci(truth, prob, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2), B = 199)
+}
 \references{
 Vickers AJ, Cronin AM, Elkin EB, Gonen M (2008). Extensions to
   decision curve analysis, a novel method for evaluating diagnostic tests,

@@ -17,6 +17,11 @@
 #'   \code{\link{ap_scalar_to_prev}} or \code{\link{nb_binormal_band}}.
 #' @seealso \code{\link{pr_auc}} (the precision diagnostic),
 #'   \code{\link{ap_scalar_to_prev}}, \code{\link{nb_binormal_band}}.
+#' @examples
+#' truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
+#' prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
+#'            0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+#' roc_auc(truth, prob)
 #' @export
 roc_auc <- function(truth, prob) {
   if (length(unique(truth)) < 2) {

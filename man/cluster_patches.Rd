@@ -22,3 +22,16 @@ Groups unit centroids that lie within \code{eps_km} of one another (a within-dis
 graph, connected components). This way OSM can be fetched only where units actually
 are, rather than across the empty country between them.
 }
+\examples{
+\donttest{
+pts <- sf::st_as_sf(
+  data.frame(
+    lon = c(-105.55, -105.54, -105.20),
+    lat = c(39.05, 39.06, 39.30)
+  ),
+  coords = c("lon", "lat"), crs = 4326
+)
+# the two nearby points share a cluster; the far one is its own
+cluster_patches(pts, eps_km = 5, crs = 32613)
+}
+}

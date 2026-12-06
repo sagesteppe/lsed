@@ -22,3 +22,9 @@ Full PR curve from point-level predictions, case-weighted to prevalence
 \code{pi} with \code{\link{reweight}}. The point-level analogue of
 \code{\link{ap_pointwise}} (which integrates this curve).
 }
+\examples{
+truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
+prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
+           0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+head(pr_curve_exact(truth, prob, pi = 0.05))
+}

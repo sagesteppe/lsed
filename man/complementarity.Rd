@@ -57,15 +57,23 @@ An isolation penalty, scaled by \strong{area} rather than count so a knot of
 fragments does not out-rank a real unit. For each unit, walk outward over the network
 (cheapest travel first), accumulating neighbouring unit \emph{acreage} until a
 \code{target_area} day's worth is gathered. The travel cost that bundle required is
-the isolation measure. A dense cluster assembles the target cheaply. A lone fragment
-must range far, or cannot gather it at all. The score is flipped so well-connected
+the isolation measure. The score is inverted so well-connected
 units are high and isolated ones are penalised. It makes no day-length assumption,
-only the area target.
+only a surveyable unit area target; i.e. daily total area to survey.
 }
 \details{
 Run on the augmented graph returned by \code{\link{accessibility}} (units are
-already nodes there). Distances are computed one source at a time, so memory stays
-O(n) for large unit sets.
+already nodes there).
+}
+\examples{
+\dontrun{
+acc <- accessibility(lines, units, origins = office)
+complementarity(
+  net = acc$net,
+  patch_nodes = acc$patch_nodes,
+  areas = c(40, 60) # unit areas in acres
+)
+}
 }
 \seealso{
 \code{\link{accessibility}}

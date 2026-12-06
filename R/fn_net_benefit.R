@@ -16,6 +16,11 @@
 #' @return Numeric vector of net benefit, one per element of \code{pt}.
 #' @seealso \code{\link{nb_binormal}} (best-achievable from an ROC),
 #'   \code{\link{nb_treat_all}} (the treat-all reference).
+#' @examples
+#' truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
+#' prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
+#'            0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+#' nb_exact(truth, prob, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2))
 #' @export
 nb_exact <- function(truth, prob, pi, pt) {
   w <- reweight(truth, pi)
@@ -78,6 +83,11 @@ nb_exact <- function(truth, prob, pi, pt) {
 #'   prediction models and molecular markers. \emph{BMC Med Inform Decis Mak}
 #'   8:53.
 #' @seealso \code{\link{nb_exact}}
+#' @examples
+#' truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
+#' prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
+#'            0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+#' nb_exact_ci(truth, prob, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2), B = 199)
 #' @export
 nb_exact_ci <- function(
   truth,
@@ -144,7 +154,7 @@ nb_exact_ci <- function(
 #'
 #' Net benefit read off an equal-variance binormal ROC (separation \code{mu}) at the
 #' operating point whose slope equals the cost ratio
-#' \code{((1 - pi) / pi) * (pt / (1 - pt))}. Because it always uses the optimal cutoff,
+#' \code{((1 - pi) / pi) * (pt / (1 - pt))}. Because it uses the optimal cutoff,
 #' this is the calibration-\emph{independent}, best-achievable net benefit for that ROC.
 #' It is the summary-metric counterpart of \code{\link{nb_exact}}.
 #'
@@ -153,6 +163,9 @@ nb_exact_ci <- function(
 #' @param pt Numeric vector of threshold probabilities.
 #'
 #' @return Numeric vector of net benefit, one per element of \code{pt}.
+#' @examples
+#' # best-achievable net benefit of a binormal ROC (mu = 1.5) at 5% prevalence
+#' nb_binormal(mu = 1.5, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2))
 #' @export
 nb_binormal <- function(mu, pi, pt) {
   vapply(
@@ -184,10 +197,8 @@ nb_binormal <- function(mu, pi, pt) {
 #' PR-AUC endpoints map straight to the band edges.
 #'
 #' This is a \emph{plausibility} band (a sensitivity analysis over an assumed PR-AUC
-#' spread), not a confidence interval. With only a reported PR-AUC there is no sampling
-#' distribution. Calibrate \code{spread} from replicate models when you have them. See
-#' \code{\link{nb_exact_ci}} for the model-free sampling band when raw predictions are
-#' available.
+#' spread), not a confidence interval. See \code{\link{nb_exact_ci}} for the model-free 
+#' sampling band when raw predictions are available.
 #'
 #' Only a \emph{lower} band is returned by default, matching \code{\link{nb_exact_ci}}.
 #' In decision-curve analysis the decision-relevant uncertainty is the downside, meaning
@@ -213,6 +224,10 @@ nb_binormal <- function(mu, pi, pt) {
 #'   \code{"mu"}, named \code{central}, \code{lower}, and \code{upper} when two-sided.
 #' @seealso \code{\link{nb_binormal}}, \code{\link{nb_exact_ci}},
 #'   \code{\link{ap_scalar_to_prev}}
+#' @examples
+#' # band from a reported PR-AUC of 0.60 +/- 0.04, measured and re-priced to 5%
+#' nb_binormal_band(pr_auc = 0.60, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2),
+#'                  spread = 0.04)
 #' @export
 nb_binormal_band <- function(
   pr_auc,
@@ -254,6 +269,8 @@ nb_binormal_band <- function(
 #' @param pt Numeric vector of threshold probabilities.
 #'
 #' @return Numeric vector of net benefit, one per element of \code{pt}.
+#' @examples
+#' nb_treat_all(pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2))
 #' @export
 nb_treat_all <- function(pi, pt) {
   pi - (1 - pi) * (pt / (1 - pt))

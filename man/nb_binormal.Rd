@@ -19,7 +19,11 @@ Numeric vector of net benefit, one per element of \code{pt}.
 \description{
 Net benefit read off an equal-variance binormal ROC (separation \code{mu}) at the
 operating point whose slope equals the cost ratio
-\code{((1 - pi) / pi) * (pt / (1 - pt))}. Because it always uses the optimal cutoff,
+\code{((1 - pi) / pi) * (pt / (1 - pt))}. Because it uses the optimal cutoff,
 this is the calibration-\emph{independent}, best-achievable net benefit for that ROC.
 It is the summary-metric counterpart of \code{\link{nb_exact}}.
+}
+\examples{
+# best-achievable net benefit of a binormal ROC (mu = 1.5) at 5\% prevalence
+nb_binormal(mu = 1.5, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2))
 }

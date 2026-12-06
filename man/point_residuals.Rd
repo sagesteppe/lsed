@@ -27,3 +27,15 @@ scale, so it can be kriged and added straight back onto a prediction (see
 \code{apply_residual_correction}). A POSITIVE residual is a site the model
 UNDER-rates (observed exceeds predicted).
 }
+\examples{
+set.seed(1)
+pts <- sf::st_as_sf(
+  data.frame(
+    lon = runif(20, -105.6, -105.5), lat = runif(20, 39.0, 39.1),
+    observed = rbinom(20, 1, 0.3), p = runif(20)
+  ),
+  coords = c("lon", "lat"), crs = 4326
+)
+# `predicted` here is a column; it can also be a SpatRaster or a numeric vector
+head(point_residuals(pts, observed = "observed", predicted = "p"))
+}

@@ -53,16 +53,19 @@ finished GBIF archive. The GBIF prep time is therefore spent fetching OSM, not
 idling.
 }
 \details{
-\preformatted{
-  gbif_request()  --->  (GBIF prepares server-side)  ---.
-                                                         |
-  osm_network_for()  (runs during the wait)             |
-                                                         v
-                                                  gbif_retrieve()
-}
-
 Needs a GBIF account (see \code{\link{gbif_request}}). Everything is written to disk
 (GeoPackages), so a later \code{rank} calculation reads files, not live APIs.
+}
+\examples{
+\dontrun{
+pts <- sf::st_as_sf(
+  data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
+  coords = c("lon", "lat"), crs = 4326
+)
+office <- c(-105.52, 39.02) # trip origin (lon, lat)
+# pulls GBIF records + the OSM network in parallel; writes both GeoPackages
+inputs <- rank_download(pts, office, crs = 32613)
+}
 }
 \seealso{
 \code{\link{gbif_request}}, \code{\link{osm_network_for}},

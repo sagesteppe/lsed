@@ -35,11 +35,11 @@ NULL
 
 #' Build an isotropic resistance (friction) surface
 #'
-#' Lifted from \pkg{safeHavens} \code{buildResistanceSurface()} (terra-only). It sums
+#' Borrowed from \pkg{safeHavens} (\url{https://sagesteppe.github.io/safeHavens/})
+#' \code{buildResistanceSurface()} (terra-only). It sums
 #' weighted, optional layers into a per-cell cost of movement. The layers are water
-#' features, terrain ruggedness, habitat and any extras. The cost is clamped to a floor
-#' of 1 and stored as integer. Feed the result to \code{\link{cost_distance}} for
-#' \strong{Dr}.
+#' features, terrain ruggedness, habitat and any extras. Feed the result to 
+#' \code{\link{cost_distance}} for \strong{Dr}.
 #'
 #' @param base_raster \code{SpatRaster} giving template geometry/resolution.
 #' @param resistance_surface Optional precomputed resistance. If given, the builder
@@ -54,6 +54,18 @@ NULL
 #'   with the same length as \code{terra::nlyr(addtl_r)}.
 #' @param addtl_w See \code{addtl_r}.
 #' @return An integer \code{SpatRaster} of movement cost (minimum 1).
+#' @examples
+#' \donttest{
+#' template <- terra::rast(
+#'   nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
+#'   crs = "EPSG:32613"
+#' )
+#' set.seed(1)
+#' suit <- terra::setValues(template, runif(terra::ncell(template)))
+#' tri  <- terra::setValues(template, runif(terra::ncell(template), 0, 50))
+#' # inverted suitability -> movement through good habitat is cheap
+#' res <- build_resistance(template, habitat = 1 - suit, tri = tri)
+#' }
 #' @export
 build_resistance <- function(
   base_raster,
@@ -121,6 +133,16 @@ build_resistance <- function(
 #'
 #' @param dem Elevation \code{SpatRaster} (projected, metres).
 #' @return A \code{SpatRaster} of relative travel cost (higher = slower going).
+#' @examples
+#' \donttest{
+#' dem <- terra::rast(
+#'   nrows = 30, ncols = 30, xmin = 0, xmax = 3000, ymin = 0, ymax = 3000,
+#'   crs = "EPSG:32613"
+#' )
+#' set.seed(1)
+#' terra::values(dem) <- 1000 + 200 * runif(terra::ncell(dem))
+#' fric <- tobler_friction(dem) # 1 / Tobler walking speed
+#' }
 #' @export
 tobler_friction <- function(dem) {
   slope <- terra::terrain(dem, v = "slope", unit = "radians")
@@ -137,13 +159,26 @@ tobler_friction <- function(dem) {
 
 #' Geographic distance from known populations (Dg)
 #'
-#' Straight-line distance to the nearest source, rescaled to \eqn{[0, 1]}.
+#' Straight-line distance to the nearest source, rescaled to \eqn{[0, 1]}. 
+#' Just a rescaling wrapper around terra::distance.
 #'
 #' @param sources Source features (\pkg{sf} or \code{SpatVector}), as points, lines or
 #'   polygons.
 #' @param template \code{SpatRaster} giving the output grid.
 #' @param invert If \code{TRUE}, return \eqn{1 - \tilde d} (near = high), the index form.
 #' @return A single-layer \code{SpatRaster} on \eqn{[0, 1]}.
+#' @examples
+#' \donttest{
+#' template <- terra::rast(
+#'   nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
+#'   crs = "EPSG:32613"
+#' )
+#' pops <- sf::st_as_sf(
+#'   data.frame(x = c(500, 1500), y = c(500, 1500)),
+#'   coords = c("x", "y"), crs = 32613
+#' )
+#' Dg <- geo_distance(pops, template, invert = TRUE) # near a population = high
+#' }
 #' @export
 geo_distance <- function(sources, template, invert = FALSE) {
   d <- terra::distance(template, .as_vect(sources))
@@ -170,6 +205,20 @@ geo_distance <- function(sources, template, invert = FALSE) {
 #'   \code{\link{cluster_region_extents}} (\code{res_m} is taken from \code{friction}).
 #' @param invert If \code{TRUE}, return \eqn{1 - \tilde d} (near/accessible = high).
 #' @return A single-layer \code{SpatRaster} on \eqn{[0, 1]}.
+#' @examples
+#' \donttest{
+#' template <- terra::rast(
+#'   nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
+#'   crs = "EPSG:32613"
+#' )
+#' set.seed(1)
+#' friction <- terra::setValues(template, runif(terra::ncell(template), 1, 10))
+#' pops <- sf::st_as_sf(
+#'   data.frame(x = c(500, 1500), y = c(500, 1500)),
+#'   coords = c("x", "y"), crs = 32613
+#' )
+#' Dr <- cost_distance(friction, pops, invert = TRUE) # accessible = high
+#' }
 #' @export
 cost_distance <- function(
   friction,
@@ -246,10 +295,9 @@ cost_distance <- function(
 
 #' Cluster sources into buffered, cell-capped regions for tiled cost distance
 #'
-#' Lifted from the \code{Ecoloradense} cost-distance script. Builds \code{k} kmeans
-#' clusters of the source points. It then recursively bisects any cluster whose
-#' bounding-box+buffer exceeds \code{max_cells}, and returns one \code{SpatExtent} per
-#' leaf. \code{seed} fixes the kmeans so splits are reproducible.
+#' Builds \code{k} kmeans clusters of the source points. It then recursively bisects 
+#' any cluster whose bounding-box+buffer exceeds \code{max_cells}, and returns one 
+#' \code{SpatExtent} per leaf. \code{seed} fixes the kmeans so splits are reproducible.
 #'
 #' @param pts \pkg{sf} points.
 #' @param k Initial kmeans clusters.
@@ -259,6 +307,15 @@ cost_distance <- function(
 #' @param res_m Raster resolution (metres/cell). Required when \code{max_cells} is set.
 #' @param seed Kmeans seed. \code{NULL} leaves the RNG untouched.
 #' @return A list of \code{SpatExtent}.
+#' @examples
+#' \donttest{
+#' set.seed(1)
+#' pts <- sf::st_as_sf(
+#'   data.frame(x = runif(20, 0, 5000), y = runif(20, 0, 5000)),
+#'   coords = c("x", "y"), crs = 32613
+#' )
+#' cluster_region_extents(pts, k = 2, buffer_m = 500) # one SpatExtent per cluster
+#' }
 #' @keywords internal
 #' @export
 cluster_region_extents <- function(

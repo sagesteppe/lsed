@@ -80,11 +80,24 @@ A single-layer \code{SpatRaster} of \eqn{S} (or \eqn{1 - \tilde S} when
   \code{invert = TRUE}).
 }
 \description{
-The package's front door for the \code{S} term. It weights the records
+Used to calculate the \code{S} term. It weights the records
 (\code{\link{survey_weights}}), assembles the continuous field
 (\code{\link{survey_field}}) and renders it to a raster view
 (\code{\link{survey_raster}}). The field is built once and never pre-binned. The
 raster is only a view at the resolution of \code{template}/\code{res}.
+}
+\examples{
+\donttest{
+set.seed(1)
+n <- 60
+coords <- cbind(x = runif(n, 0, 2000), y = runif(n, 0, 2000))
+species <- rep(c("sp_a", "sp_b"), each = n / 2)
+template <- terra::rast(
+  nrows = 40, ncols = 40, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
+  crs = "EPSG:32613"
+)
+S <- survey_surface(coords, species, template = template, sigma = 150)
+}
 }
 \seealso{
 \code{\link{survey_weights}} for the per-species weights/floor,

@@ -46,3 +46,14 @@ data.frame of the rescaled components plus the combined \code{index} and its
     is \code{NA}.
 }
 }
+\examples{
+set.seed(1)
+P  <- runif(6) # model suitability
+Dg <- runif(6) # geographic-distance term
+A  <- runif(6) # accessibility term
+rank_index(P = P, Dg = Dg, A = A) # equal-weight combined priority
+
+# up-weight accessibility; a unit missing a term is scored on the rest
+Dg[2] <- NA
+rank_index(P = P, Dg = Dg, A = A, weights = c(A = 2))
+}

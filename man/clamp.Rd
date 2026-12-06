@@ -18,3 +18,6 @@ Numeric vector the same length as \code{p}.
 Bound probabilities into \code{[eps, 1 - eps]} so that logit transforms stay
 finite. Used by the calibration helpers before \code{\link[stats]{qlogis}}.
 }
+\examples{
+clamp(c(0, 0.5, 1))   # the 0 and 1 are nudged inside (0, 1)
+}

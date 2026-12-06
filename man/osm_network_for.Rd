@@ -77,3 +77,13 @@ connected network to every cluster, without fetching the empty country between t
 (the hard part of a scattered domain). It reuses \code{\link{osm_access}} for every
 sub-pull, so caching, throttling and back-off all apply.
 }
+\examples{
+\dontrun{
+pts <- sf::st_as_sf(
+  data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
+  coords = c("lon", "lat"), crs = 4326
+)
+office <- c(-105.52, 39.02) # trip origin (lon, lat)
+net <- osm_network_for(pts, office, crs = 32613)
+}
+}

@@ -172,24 +172,23 @@ test_that("kcap returns a single cluster when at or below the cap", {
   expect_equal(lsed:::kcap(1:3, capn = 10, nc = 10), rep(1L, 3))
 })
 
-test_that("kcap bounds every cluster at the cap and keeps all cells", {
+test_that("kcap makes ceil(n / capn) compact pieces and keeps all cells", {
   set.seed(1)
   gc <- cell_of(rep(0:9, each = 10), rep(0:9, times = 10), nc = 20) # 100 cells
   cl <- lsed:::kcap(gc, capn = 25, nc = 20)
   expect_length(cl, 100)
-  expect_lte(max(tabulate(cl)), 25)
-  expect_gte(length(unique(cl)), ceiling(100 / 25))
+  expect_lte(length(unique(cl)), ceiling(100 / 25))
+  expect_equal(sort(unique(cl)), seq_along(unique(cl))) # labels are consecutive
+  expect_lte(max(tabulate(cl)), 25 * 1.5) # roughly, not strictly, bounded
 })
 
-test_that("kcap bumps k past the equal-size target to honour the cap", {
+test_that("kcap fits centres on a subsample but still labels every cell", {
   set.seed(1)
-  # a dense 3x6 block plus two far outliers: the initial k = ceil(20/8) = 3 leaves an
-  # over-cap cluster, so kcap increments k until every cluster fits.
-  block <- as.integer(outer(0:2, 0:5, function(r, c) r * 100 + c + 1L))
-  gc <- c(block, 5000L, 9000L)
-  cl <- lsed:::kcap(gc, capn = 8, nc = 100)
-  expect_lte(max(tabulate(cl)), 8)
-  expect_gt(length(unique(cl)), ceiling(length(gc) / 8)) # k was bumped above the target
+  gc <- cell_of(rep(0:49, each = 40), rep(0:39, times = 50), nc = 60) # 2000 cells
+  cl <- lsed:::kcap(gc, capn = 200, nc = 60, max_pts = 100)
+  expect_length(cl, 2000)
+  expect_false(anyNA(cl))
+  expect_lte(max(tabulate(cl)), 200 * 2)
 })
 
 # ---------------------------------------------------------------------------
@@ -450,6 +449,19 @@ test_that("aoa_fraction reports the in-domain cell fraction per region", {
   expect_named(fr, c("id", "frac_in_aoa"))
   expect_equal(fr$frac_in_aoa[fr$id == 1], 0.5)
   expect_equal(fr$frac_in_aoa[fr$id == 2], 1)
+})
+
+test_that("aoa_fraction reads a binary mask as 1 = in, 0 = out", {
+  skip_if_not_installed("terra")
+  id <- terra::rast(nrows = 1, ncols = 4, xmin = 0, xmax = 4, ymin = 0, ymax = 1)
+  terra::values(id) <- c(1, 1, 2, 2)
+  m <- terra::rast(id)
+  terra::values(m) <- c(1, 0, 0, 0) # region 1: 1 of 2 in; region 2: none in
+  fr <- lsed:::aoa_fraction(id_rast = id, mask = m)
+  expect_equal(fr$frac_in_aoa[fr$id == 1], 0.5)
+  expect_equal(fr$frac_in_aoa[fr$id == 2], 0)
+  # the same raster passed as DI would wrongly call every cell in-domain
+  expect_equal(lsed:::aoa_fraction(m, id)$frac_in_aoa, c(1, 1))
 })
 
 test_that("crop_to_cells shrinks to localised data but leaves spread data alone", {

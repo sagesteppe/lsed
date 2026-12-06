@@ -4,22 +4,29 @@
 \alias{kcap}
 \title{Geometric k-means cap on a cell set}
 \usage{
-kcap(gc, capn, nc)
+kcap(gc, capn, nc, max_pts = 2000L)
 }
 \arguments{
 \item{gc}{Integer vector of global (1-based) cell indices.}
 
-\item{capn}{Maximum piece size in cells.}
+\item{capn}{Target maximum piece size in cells.}
 
 \item{nc}{Number of columns in the parent raster (to recover col/row from \code{gc}).}
+
+\item{max_pts}{Maximum number of cells used to fit the k-means centres.}
 }
 \value{
 Integer cluster label per cell (all \code{1L} when \code{n <= capn}).
 }
 \description{
-Split a set of cells into \code{ceil(n / capn)} compact pieces, each at or below
-\code{capn} cells, by k-means on cell (col, row) positions. \code{k} is increased
-until no cluster exceeds the cap, because k-means targets equal sizes but does not
-bound them. Sets under the cap pass through as a single piece.
+Split a set of cells into \code{ceil(n / capn)} compact pieces of roughly
+\code{capn} cells, by k-means on cell (col, row) positions. As in
+\code{EqualAreaSample()} from \pkg{safeHavens}
+(\url{https://sagesteppe.github.io/safeHavens/}), the k-means centres are fitted on a bounded
+subsample of the cells, and every cell is then assigned to its nearest centre
+(a Voronoi partition). This keeps the cost near-linear in the number of cells
+rather than running k-means on all of them, and avoids refitting with larger
+\code{k}. Piece sizes are therefore approximately, not strictly, bounded by
+\code{capn}. Sets under the cap pass through as a single piece.
 }
 \keyword{internal}

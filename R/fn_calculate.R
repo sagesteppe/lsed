@@ -1,13 +1,13 @@
 #' Score units from the downloaded inputs (calculate module)
 #'
-#' The calculation half of the unit ranking. Given the data acquired by
-#' \code{\link{rank_download}} plus the on-disk surfaces, it computes every
+#' The calculations for unit ranking. Using the data acquired by
+#' \code{\link{rank_download}} and the prediciton surfaces, it computes every
 #' \code{RankIndex} term, samples the raster terms at the unit centroids, and combines
-#' them with \code{\link{rank_index}}. It makes no network calls. It reads the files the
-#' download module wrote, so it is fast to re-run while tuning weights.
+#' them with \code{\link{rank_index}}. It reads the files the
+#' download module wrote, making it fast to re-run while tuning weights.
 #'
-#' Terms are computed only when their inputs are supplied, so the ranking degrades
-#' gracefully. Omit \code{records} to drop \strong{S}. Omit \code{network} and
+#' Terms are computed only when their inputs are supplied.
+#' Omit \code{records} to drop \strong{S}. Omit \code{network} and
 #' \code{origin} to drop \strong{A} and \strong{C}. \strong{Dg} and \strong{Dr} need
 #' only \code{occ} and \code{suitability}.
 #'
@@ -53,6 +53,20 @@
 #' @return \code{patches} with the rescaled term columns, \code{index} and \code{rank}
 #'   appended (an \pkg{sf}).
 #' @seealso \code{\link{rank_download}}, \code{\link{rank_index}}
+#' @examples
+#' \dontrun{
+#' # inputs acquired by the download module
+#' inputs <- rank_download(patches, office, crs = 32613)
+#' scored <- rank_calculate(
+#'   patches = patches,
+#'   occ = known_populations,
+#'   suitability = suitability_rast,
+#'   records = inputs$records,
+#'   network = inputs$network,
+#'   origin = inputs$origin
+#' )
+#' head(scored[order(scored$rank), ])
+#' }
 #' @export
 rank_calculate <- function(
   patches,

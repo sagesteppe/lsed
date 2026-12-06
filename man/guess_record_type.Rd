@@ -35,6 +35,18 @@ survey. Flagging works by pattern-matching a free-text dataset, institution or o
 field. It is a convenience for when the user has not labelled \code{record_type} by
 hand. Always eyeball the result, since origin strings are inconsistent.
 }
+\details{
+PLEASE NOTE - this is tailored for use in the United States. Users from other regions
+are kindly asked to submit new matches for their regions, they will be readily approved in
+PR's or by comments on GitHub.
+}
+\examples{
+origin <- c(
+  "FIA plot network", "iNaturalist casual grade",
+  "NEON vegetation structure", "herbarium specimen", NA
+)
+guess_record_type(origin) # "Plot" / "Opportunistic" (NA stays NA)
+}
 \seealso{
 \code{\link{survey_surface}}, \code{\link{survey_field}}
 }

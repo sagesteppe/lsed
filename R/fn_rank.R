@@ -32,6 +32,16 @@
 #' @return A data.frame with one column per (rescaled) term, an \code{index} column (the
 #'   weighted-mean priority on \eqn{[0,1]}) and an integer \code{rank} (1 = highest
 #'   priority). The weights used are on attribute \code{weights}.
+#' @examples
+#' set.seed(1)
+#' P  <- runif(6) # model suitability
+#' Dg <- runif(6) # geographic-distance term
+#' A  <- runif(6) # accessibility term
+#' rank_index(P = P, Dg = Dg, A = A) # equal-weight combined priority
+#'
+#' # up-weight accessibility; a unit missing a term is scored on the rest
+#' Dg[2] <- NA
+#' rank_index(P = P, Dg = Dg, A = A, weights = c(A = 2))
 #' @export
 rank_index <- function(..., weights = NULL, rescale = TRUE) {
   terms <- list(...)

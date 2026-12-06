@@ -79,6 +79,27 @@ the resulting correction surface back onto \code{pred}. When the residuals show 
 spatial structure (a pure-nugget variogram), there is nothing to interpolate. The
 function then warns and returns \code{pred} unchanged.
 }
+\examples{
+\donttest{
+# Kriging needs metric distances, so work in a planar projected CRS (UTM 13N,
+# metres) rather than lon/lat. Points carry a spatially-structured residual
+# (as produced by point_residuals), here on a 1 km grid.
+g <- expand.grid(x = seq(0, 900, 100), y = seq(0, 900, 100))
+d <- as.matrix(dist(g))
+set.seed(1)
+g$resid <- as.numeric(
+  t(chol(exp(-d / 250) + diag(0.02, nrow(g)))) \%*\% rnorm(nrow(g))
+)
+pts <- sf::st_as_sf(g, coords = c("x", "y"), crs = 32613)
+
+# a coarse prediction raster to correct, in the same planar CRS
+pred <- terra::rast(terra::ext(0, 900, 0, 900), resolution = 150, crs = "EPSG:32613")
+terra::values(pred) <- 0.5
+
+res <- reduce_spatial_bias(pts, newdata = pred)
+res$corrected
+}
+}
 \seealso{
 \code{\link{point_residuals}}
 }

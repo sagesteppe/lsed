@@ -101,3 +101,10 @@ Data is \eqn{\copyright} OpenStreetMap contributors, under the \strong{ODbL}.
 Attribute it. Snapshot the result (the \code{timestamp} attribute records the OSM
 base time) so analyses stay reproducible as OSM changes.
 }
+\examples{
+\dontrun{
+# roads + trails for a small lon/lat bbox, reprojected to UTM 13N
+net <- osm_access(c(-105.6, 39.0, -105.4, 39.2), crs = 32613)
+table(net$class)
+}
+}

@@ -52,10 +52,8 @@ osm_speeds <- c(
 
 #' Contract an OSM network to junction-to-junction edges
 #'
-#' Collapses the raw OSM lines into one edge per junction-to-junction run, so the
-#' downstream graph is small and every distance query is fast. Every way vertex is a
-#' potential node in the raw lines, which is ~30x more than needed. It uses
-#' \pkg{sfnetworks}. The lines are subdivided at interior junctions, and then
+#' Collapses raw OSM lines into one edge per junction-to-junction run, for calculation speed.
+#' It uses \pkg{sfnetworks}. The lines are subdivided at interior junctions, and then
 #' \code{to_spatial_smooth} drops degree-2 nodes. This happens only within a single
 #' \code{require_equal} class, so motorway/primary/secondary/path boundaries survive and
 #' can carry different speeds later. The contraction is distance-preserving, because a
@@ -68,6 +66,12 @@ osm_speeds <- c(
 #' @return The contracted \pkg{sf} lines (one feature per junction-to-junction run),
 #'   with \code{highway}/\code{class} preserved. Write this to disk and feed it to
 #'   \code{\link{accessibility}}.
+#' @examples
+#' \dontrun{
+#' # roads + trails pulled from OSM, collapsed to junction-to-junction edges
+#' lines <- osm_access(c(-105.6, 39.0, -105.4, 39.2), crs = 32613)
+#' edges <- contract_network(lines)
+#' }
 #' @export
 contract_network <- function(lines, require_equal = "highway") {
   net <- sfnetworks::as_sfnetwork(lines, directed = FALSE)
@@ -110,6 +114,11 @@ contract_network <- function(lines, require_equal = "highway") {
 #'   hours, edge \code{class} (road, trail or connect) and vertex coords
 #'   \code{x}/\code{y}. \code{nodes} is a data.frame of node \code{name}, \code{x} and
 #'   \code{y}.
+#' @examples
+#' \dontrun{
+#' lines <- osm_access(c(-105.6, 39.0, -105.4, 39.2), crs = 32613)
+#' net <- build_network(lines) # undirected igraph, edge weights in hours
+#' }
 #' @keywords internal
 #' @export
 build_network <- function(
@@ -234,8 +243,8 @@ build_network <- function(
 #' Accessibility of units over the network (A)
 #'
 #' Finds the travel time from the \strong{origin} (field office / trailhead) to each
-#' unit. The route drives the roads, walks the trails, then makes an off-trail Tobler
-#' hop to the centroid. Each unit is joined to its \code{k} nearest
+#' survey unit. The route drives the roads, walks the trails, then transitions to the 
+#' raster for a Tobler rate to the unit centroid. Each unit is joined to its \code{k} nearest
 #' \strong{origin-reachable} nodes and takes the cheapest total route. A unit beside an
 #' isolated trail fragment therefore bushwhacks to the usable network, at a finite cost,
 #' instead of coming back \code{NA}. It can also enter via a connected trail it passes
@@ -267,6 +276,20 @@ build_network <- function(
 #' @return A list. \code{patches} holds the input units plus \code{access_hr} and
 #'   \code{A}. \code{net} is the augmented \code{build_network} list. \code{patch_nodes}
 #'   holds the unit vertex names, for reuse by \code{\link{complementarity}}.
+#' @examples
+#' \dontrun{
+#' lines <- osm_access(c(-105.6, 39.0, -105.4, 39.2), crs = 32613)
+#' units <- sf::st_as_sf(
+#'   data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
+#'   coords = c("lon", "lat"), crs = 4326
+#' )
+#' office <- sf::st_as_sf(
+#'   data.frame(lon = -105.52, lat = 39.02),
+#'   coords = c("lon", "lat"), crs = 4326
+#' )
+#' acc <- accessibility(lines, units, origins = office)
+#' acc$patches[, c("access_hr", "A")]
+#' }
 #' @export
 accessibility <- function(
   lines,
@@ -429,14 +452,12 @@ accessibility <- function(
 #' fragments does not out-rank a real unit. For each unit, walk outward over the network
 #' (cheapest travel first), accumulating neighbouring unit \emph{acreage} until a
 #' \code{target_area} day's worth is gathered. The travel cost that bundle required is
-#' the isolation measure. A dense cluster assembles the target cheaply. A lone fragment
-#' must range far, or cannot gather it at all. The score is flipped so well-connected
+#' the isolation measure. The score is inverted so well-connected
 #' units are high and isolated ones are penalised. It makes no day-length assumption,
-#' only the area target.
+#' only a surveyable unit area target; i.e. daily total area to survey.
 #'
 #' Run on the augmented graph returned by \code{\link{accessibility}} (units are
-#' already nodes there). Distances are computed one source at a time, so memory stays
-#' O(n) for large unit sets.
+#' already nodes there).
 #'
 #' @param net The \code{net} element from \code{\link{accessibility}} (its \code{graph}
 #'   holds the unit nodes).
@@ -467,6 +488,15 @@ accessibility <- function(
 #'   to gather \code{target_area}, clamped at the \code{cap_q} quantile. Units that
 #'   never total it take that capped worst value.
 #' @seealso \code{\link{accessibility}}
+#' @examples
+#' \dontrun{
+#' acc <- accessibility(lines, units, origins = office)
+#' complementarity(
+#'   net = acc$net,
+#'   patch_nodes = acc$patch_nodes,
+#'   areas = c(40, 60) # unit areas in acres
+#' )
+#' }
 #' @export
 complementarity <- function(
   net,

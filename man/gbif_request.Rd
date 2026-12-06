@@ -43,6 +43,13 @@ Submits the download predicate to GBIF and returns immediately with the job key,
 the OSM pull) while GBIF builds it, then collect with \code{\link{gbif_retrieve}}.
 Arguments mirror \code{\link{gbif_records}}.
 }
+\examples{
+\dontrun{
+bb <- c(-105.6, 39.0, -105.4, 39.2)
+key <- gbif_request(bb, year_from = 2000) # non-blocking; returns a job key
+recs <- gbif_retrieve(key, crs = 32613) # stage 2: wait + download
+}
+}
 \seealso{
 \code{\link{gbif_retrieve}}, \code{\link{gbif_records}}
 }

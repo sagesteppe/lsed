@@ -8,13 +8,6 @@
 #' finished GBIF archive. The GBIF prep time is therefore spent fetching OSM, not
 #' idling.
 #'
-#' \preformatted{
-#'   gbif_request()  --->  (GBIF prepares server-side)  ---.
-#'                                                          |
-#'   osm_network_for()  (runs during the wait)             |
-#'                                                          v
-#'                                                   gbif_retrieve()
-#' }
 #'
 #' Needs a GBIF account (see \code{\link{gbif_request}}). Everything is written to disk
 #' (GeoPackages), so a later \code{rank} calculation reads files, not live APIs.
@@ -35,6 +28,16 @@
 #'   the calculation step needs.
 #' @seealso \code{\link{gbif_request}}, \code{\link{osm_network_for}},
 #'   \code{\link{rank_index}}
+#' @examples
+#' \dontrun{
+#' pts <- sf::st_as_sf(
+#'   data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
+#'   coords = c("lon", "lat"), crs = 4326
+#' )
+#' office <- c(-105.52, 39.02) # trip origin (lon, lat)
+#' # pulls GBIF records + the OSM network in parallel; writes both GeoPackages
+#' inputs <- rank_download(pts, office, crs = 32613)
+#' }
 #' @export
 rank_download <- function(
   patches,
@@ -139,6 +142,17 @@ rank_download <- function(
 #'   \code{path} (file written) and \code{doi} (citable download). Pass its coords and
 #'   \code{speciesKey} to \code{\link{survey_surface}}.
 #' @seealso \code{\link{survey_surface}}
+#' @examples
+#' \dontrun{
+#' # lon/lat bounding box (xmin, ymin, xmax, ymax) over the Colorado Front Range
+#' bb <- c(-105.6, 39.0, -105.4, 39.2)
+#'
+#' # cheap preview: filtered record count, no GBIF account needed
+#' gbif_records(bb, count_only = TRUE)
+#'
+#' # full pull (needs GBIF_USER / GBIF_PWD / GBIF_EMAIL) to an sf of points
+#' recs <- gbif_records(bb, year_from = 2000, crs = 32613)
+#' }
 #' @export
 gbif_records <- function(
   bbox,
@@ -219,6 +233,12 @@ gbif_records <- function(
 #' @inheritParams gbif_records
 #' @return The \code{occ_download} job key (pass to \code{\link{gbif_retrieve}}).
 #' @seealso \code{\link{gbif_retrieve}}, \code{\link{gbif_records}}
+#' @examples
+#' \dontrun{
+#' bb <- c(-105.6, 39.0, -105.4, 39.2)
+#' key <- gbif_request(bb, year_from = 2000) # non-blocking; returns a job key
+#' recs <- gbif_retrieve(key, crs = 32613) # stage 2: wait + download
+#' }
 #' @export
 gbif_request <- function(
   bbox,
@@ -281,6 +301,11 @@ gbif_request <- function(
 #' @param path,download_dir,crs,poll As in \code{\link{gbif_records}}.
 #' @return An \pkg{sf} of points. The attributes are \code{path} and \code{doi}.
 #' @seealso \code{\link{gbif_request}}
+#' @examples
+#' \dontrun{
+#' key <- gbif_request(c(-105.6, 39.0, -105.4, 39.2))
+#' recs <- gbif_retrieve(key, path = tempfile(fileext = ".gpkg"), crs = 32613)
+#' }
 #' @export
 gbif_retrieve <- function(
   key,
@@ -333,6 +358,18 @@ gbif_retrieve <- function(
 #'   (default \code{5}).
 #' @param crs Planar CRS (metres) for the distance test. Defaults to the units' CRS.
 #' @return The unit centroids as \pkg{sf} points with a \code{cluster} id column.
+#' @examples
+#' \donttest{
+#' pts <- sf::st_as_sf(
+#'   data.frame(
+#'     lon = c(-105.55, -105.54, -105.20),
+#'     lat = c(39.05, 39.06, 39.30)
+#'   ),
+#'   coords = c("lon", "lat"), crs = 4326
+#' )
+#' # the two nearby points share a cluster; the far one is its own
+#' cluster_patches(pts, eps_km = 5, crs = 32613)
+#' }
 #' @export
 cluster_patches <- function(patches, eps_km = 5, crs = NULL) {
   if (!is.null(crs)) {
@@ -408,6 +445,12 @@ cluster_patches <- function(patches, eps_km = 5, crs = NULL) {
 #'   and \code{class} columns, in \code{crs}. The attributes are \code{timestamp} (OSM
 #'   base time) and \code{path} (where it was written). Pass it straight to
 #'   \code{\link{cost_distance}} as \code{sources}.
+#' @examples
+#' \dontrun{
+#' # roads + trails for a small lon/lat bbox, reprojected to UTM 13N
+#' net <- osm_access(c(-105.6, 39.0, -105.4, 39.2), crs = 32613)
+#' table(net$class)
+#' }
 #' @export
 osm_access <- function(
   bbox,
@@ -691,6 +734,15 @@ osm_access <- function(
 #'   (\pkg{sf} point in \code{crs}) and \code{clusters} (centroids with \code{cluster}
 #'   ids). The attribute \code{path} is where the network was written. Feed
 #'   \code{network} and \code{origin} to \code{\link{accessibility}}.
+#' @examples
+#' \dontrun{
+#' pts <- sf::st_as_sf(
+#'   data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
+#'   coords = c("lon", "lat"), crs = 4326
+#' )
+#' office <- c(-105.52, 39.02) # trip origin (lon, lat)
+#' net <- osm_network_for(pts, office, crs = 32613)
+#' }
 #' @export
 osm_network_for <- function(
   patches,

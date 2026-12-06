@@ -21,3 +21,6 @@ PR curve implied by an equal-variance binormal ROC (separation \code{mu}) at
 prevalence \code{pi}. The point-level analogue of \code{\link{ap_binormal}} and
 the summary-metric counterpart of \code{\link{pr_curve_exact}}.
 }
+\examples{
+head(pr_curve_binormal(mu = 1.5, pi = 0.05))
+}

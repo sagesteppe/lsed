@@ -58,15 +58,18 @@ prevalence. Because \code{nb_binormal} is monotone increasing in \code{mu}, the
 PR-AUC endpoints map straight to the band edges.
 
 This is a \emph{plausibility} band (a sensitivity analysis over an assumed PR-AUC
-spread), not a confidence interval. With only a reported PR-AUC there is no sampling
-distribution. Calibrate \code{spread} from replicate models when you have them. See
-\code{\link{nb_exact_ci}} for the model-free sampling band when raw predictions are
-available.
+spread), not a confidence interval. See \code{\link{nb_exact_ci}} for the model-free 
+sampling band when raw predictions are available.
 
 Only a \emph{lower} band is returned by default, matching \code{\link{nb_exact_ci}}.
 In decision-curve analysis the decision-relevant uncertainty is the downside, meaning
 whether the model could be worse than a default strategy. Use \code{side = "both"}
 for upper and lower edges.
+}
+\examples{
+# band from a reported PR-AUC of 0.60 +/- 0.04, measured and re-priced to 5\%
+nb_binormal_band(pr_auc = 0.60, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2),
+                 spread = 0.04)
 }
 \seealso{
 \code{\link{nb_binormal}}, \code{\link{nb_exact_ci}},

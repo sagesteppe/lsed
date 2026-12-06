@@ -16,7 +16,7 @@ Scalar average precision at the sample prevalence, or \code{NA_real_}
   if a class is absent.
 }
 \description{
-Average precision computed at the evaluation sample's own prevalence. This is the
+Average precision computed at the evaluation sample's native prevalence. This is the
 ordinary (unweighted) PR-AUC a model reports from its evaluation set. It is the
 precision-side sibling of the prevalence-invariant \code{\link{roc_auc}}. It equals
 \code{\link{ap_pointwise}} evaluated at \code{pi = mean(truth == 1)}, where the
@@ -32,6 +32,12 @@ Unlike \code{\link{roc_auc}}, average precision does not count true negatives,
   prevalence-corrected decision curve, pass the reported value and the prevalence it
   was measured at to \code{\link{ap_scalar_to_prev}} or
   \code{\link{nb_binormal_band}}.
+}
+\examples{
+truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
+prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
+           0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+pr_auc(truth, prob)   # average precision at the sample's own prevalence
 }
 \seealso{
 \code{\link{roc_auc}} (the discrimination diagnostic),

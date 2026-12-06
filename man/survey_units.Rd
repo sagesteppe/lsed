@@ -18,6 +18,7 @@ survey_units(
   max_area_ac = 10,
   aoa_di = NULL,
   aoa_thresh = 1,
+  aoa_mask = NULL,
   work_dir = tempdir(),
   cache_dir = NULL,
   out_gpkg = NULL,
@@ -43,6 +44,10 @@ as \code{pr}).}
 \item{aoa_di}{Optional DI surface (\code{SpatRaster} or path) for the AOA tag. \code{NULL} skips it.}
 
 \item{aoa_thresh}{In-domain DI threshold.}
+
+\item{aoa_mask}{Optional binary AOA mask (\code{SpatRaster} or path; 1 = in, 0 = out)
+for the AOA tag, used instead of \code{aoa_di} when the AOA is already thresholded.
+Do not pass a mask as \code{aoa_di}: its 0s would be read as low DI, i.e. in-domain.}
 
 \item{work_dir}{Directory for the watershed intermediate rasters (defaults to a temp dir).}
 
@@ -79,6 +84,16 @@ not the landscape.
 Heavy steps are memoised when \code{cache_dir} is set. The patch raster, the unit
 raster, and (when \code{out_gpkg} is given) the polygons are reused unless a
 signature of the inputs changes.
+}
+\examples{
+\dontrun{
+# needs the WhiteboxTools binary (whitebox::install_whitebox())
+pr <- terra::rast("suitability.tif") # model probability surface
+occ <- terra::vect("known_occurrences.gpkg") # occurrence points, same CRS
+out <- survey_units(pr, occ, method = "band")
+out$summary # one-row run summary
+head(out$units) # per-unit attribute table
+}
 }
 \seealso{
 \code{\link{delineate_patches}}, \code{\link{band_subpatches}}, \code{\link{cap_subpatches}}

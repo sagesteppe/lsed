@@ -76,6 +76,17 @@ restrict_to_aoa <- function(newdata, aoa, aoa_thresh = 1, crs = sf::st_crs(newda
 #'   (default the first).
 #'
 #' @return \code{points} with added columns \code{pred} and \code{resid}.
+#' @examples
+#' set.seed(1)
+#' pts <- sf::st_as_sf(
+#'   data.frame(
+#'     lon = runif(20, -105.6, -105.5), lat = runif(20, 39.0, 39.1),
+#'     observed = rbinom(20, 1, 0.3), p = runif(20)
+#'   ),
+#'   coords = c("lon", "lat"), crs = 4326
+#' )
+#' # `predicted` here is a column; it can also be a SpatRaster or a numeric vector
+#' head(point_residuals(pts, observed = "observed", predicted = "p"))
 #' @export
 point_residuals <- function(points, observed, predicted, layer = 1) {
   y <- if (is.character(observed)) points[[observed]] else observed
@@ -323,6 +334,26 @@ apply_residual_correction <- function(pred, correction, clamp = c(0, 1),
 #'   \code{correction} (the kriged correction surface, or \code{NULL} when pure
 #'   nugget) and \code{variogram} (the fitted-variogram diagnostics).
 #' @seealso \code{\link{point_residuals}}
+#' @examples
+#' \donttest{
+#' # Kriging needs metric distances, so work in a planar projected CRS (UTM 13N,
+#' # metres) rather than lon/lat. Points carry a spatially-structured residual
+#' # (as produced by point_residuals), here on a 1 km grid.
+#' g <- expand.grid(x = seq(0, 900, 100), y = seq(0, 900, 100))
+#' d <- as.matrix(dist(g))
+#' set.seed(1)
+#' g$resid <- as.numeric(
+#'   t(chol(exp(-d / 250) + diag(0.02, nrow(g)))) %*% rnorm(nrow(g))
+#' )
+#' pts <- sf::st_as_sf(g, coords = c("x", "y"), crs = 32613)
+#'
+#' # a coarse prediction raster to correct, in the same planar CRS
+#' pred <- terra::rast(terra::ext(0, 900, 0, 900), resolution = 150, crs = "EPSG:32613")
+#' terra::values(pred) <- 0.5
+#'
+#' res <- reduce_spatial_bias(pts, newdata = pred)
+#' res$corrected
+#' }
 #' @export
 reduce_spatial_bias <- function(points, newdata, pred = newdata, resid = "resid",
                                 aoa = NULL, aoa_thresh = 1, bootstrap = FALSE,

@@ -44,4 +44,10 @@ A list. \code{graph} is an undirected \pkg{igraph} with edge \code{weight} in
 \description{
 Build a travel-time graph from road/trail linestrings
 }
+\examples{
+\dontrun{
+lines <- osm_access(c(-105.6, 39.0, -105.4, 39.2), crs = 32613)
+net <- build_network(lines) # undirected igraph, edge weights in hours
+}
+}
 \keyword{internal}

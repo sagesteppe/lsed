@@ -1,0 +1,75 @@
+accessibility           Accessibility of units over the network (A)
+ap_binormal             Average precision of an equal-variance binormal
+                        ROC at a prevalence
+ap_pointwise            Exact per-point average precision (PR-AUC) at a
+                        target prevalence
+ap_scalar_to_prev       Correct a scalar PR-AUC from its design
+                        prevalence to a target prevalence
+build_resistance        Build an isotropic resistance (friction)
+                        surface
+clamp                   Clamp probabilities away from 0 and 1
+cluster_patches         Cluster units into spatial groups
+complementarity         Complementarity of units: can a day's work be
+                        assembled nearby? (C)
+contract_network        Contract an OSM network to junction-to-junction
+                        edges
+cost                    Dispersal and accessibility terms (Dg, Dr, A)
+                        by isotropic cost distance
+cost_distance           Resistance / accessibility distance by
+                        isotropic cost distance (Dr, A)
+cox_calibration         Cox calibration intercept and slope on
+                        evaluation set predictions
+gbif_records            Fetch target-group occurrence records from GBIF
+                        for the survey-intensity term
+gbif_request            Request a GBIF download (non-blocking), stage 1
+                        of 2
+gbif_retrieve           Retrieve a requested GBIF download, stage 2 of
+                        2
+geo_distance            Geographic distance from known populations (Dg)
+guess_record_type       Guess record type from a dataset / origin
+                        column
+nb_binormal             Best-achievable net benefit from an
+                        equal-variance binormal ROC
+nb_binormal_band        Plausibility band for a binormal net-benefit
+                        curve from PR-AUC uncertainty
+nb_exact                Net benefit of thresholded predictions at a
+                        target prevalence
+nb_exact_ci             Bootstrap confidence band for the exact
+                        net-benefit curve
+nb_treat_all            Net benefit of the treat-all reference strategy
+network                 Accessibility (A) and complementarity (C) on a
+                        road/trail network graph
+osm_access              Fetch the OSM access network (roads + trails)
+                        for a domain
+osm_network_for         Fetch an OSM network scoped to unit clusters,
+                        connected to an origin
+osm_speeds              Default per-'highway' travel speeds (km/h)
+point_residuals         Signed residuals between observed occurrence
+                        and predicted suitability
+pr_auc                  Reported precision-recall AUC (average
+                        precision) at the sample prevalence
+pr_curve_binormal       Reconstructed precision-recall curve from a
+                        binormal ROC at a prevalence
+pr_curve_exact          Exact precision-recall curve at a target
+                        prevalence
+rank_calculate          Score units from the downloaded inputs
+                        (calculate module)
+rank_download           Acquire every external input for the unit
+                        ranking (download module)
+rank_index              Combine the RankIndex terms into a priority
+                        score
+recalibrate_to_prevalence
+                        Recalibrate predicted probabilities to a target
+                        prevalence (logit shift)
+reduce_spatial_bias     Residual-kriging bias correction of a
+                        prediction raster, end to end
+reweight                Prevalence case weights
+roc_auc                 ROC-AUC via the rank (Mann-Whitney) identity
+survey                  Survey-intensity surface (the 'S' term) as a
+                        continuous Gaussian field
+survey_surface          Build the survey-intensity surface in one call
+survey_units            Delineate survey units end to end
+survey_weights          Inverse-frequency species weights, corrected
+                        for domain clipping
+tobler_friction         Tobler walking-cost friction for accessibility
+                        (A)
