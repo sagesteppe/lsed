@@ -423,8 +423,8 @@ accessibility <- function(
   d_b <- d0[n_b]
   d_a[is.na(d_a) | !ok_a] <- Inf
   d_b[is.na(d_b) | !ok_b] <- Inf
-  # origin -> junction -> along -> hop
-  acc <- pmin(d_a + w_a, d_b + w_b) 
+  # origin -to> junction -to> along -to> hop
+  acc <- pmin(d_a + w_a, d_b + w_b)
   acc[!is.finite(acc)] <- NA
 
   # Patches as nodes, each wired to its edge's (existing) endpoints for

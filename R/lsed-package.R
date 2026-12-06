@@ -8,7 +8,6 @@
 #' predictions.
 #'
 #' @keywords internal
-#' @importFrom stats glm binomial coef qlogis plogis pnorm qnorm uniroot
-#'   setNames
+#' @importFrom stats glm binomial coef qlogis plogis pnorm qnorm uniroot setNames
 #' @importFrom utils head tail
 "_PACKAGE"
