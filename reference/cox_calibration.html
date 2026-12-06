@@ -5,13 +5,15 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Cox calibration intercept and slope on evaluation set predictions — cox_calibration"><meta name="description" content="Cox (logistic) calibration of predicted probabilities against observed outcomes. The
-slope comes from glm(truth ~ logit(prob)). The intercept
-(&quot;calibration-in-the-large&quot;) comes from glm(truth ~ 1, offset = logit(prob)).
-Separated or non-converging fits (|coef| &amp;gt;= 15) are dropped to NA."><meta property="og:description" content="Cox (logistic) calibration of predicted probabilities against observed outcomes. The
-slope comes from glm(truth ~ logit(prob)). The intercept
-(&quot;calibration-in-the-large&quot;) comes from glm(truth ~ 1, offset = logit(prob)).
-Separated or non-converging fits (|coef| &amp;gt;= 15) are dropped to NA."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Cox calibration intercept and slope on evaluation set predictions — cox_calibration"><meta name="description" content="Cox (logistic) calibration of predicted probabilities against observed
+outcomes. The slope comes from glm(truth ~ logit(prob)). The intercept
+(&quot;calibration-in-the-large&quot;) comes from
+glm(truth ~ 1, offset = logit(prob)). Separated or non-converging fits
+(|coef| &amp;gt;= 15) are dropped to NA."><meta property="og:description" content="Cox (logistic) calibration of predicted probabilities against observed
+outcomes. The slope comes from glm(truth ~ logit(prob)). The intercept
+(&quot;calibration-in-the-large&quot;) comes from
+glm(truth ~ 1, offset = logit(prob)). Separated or non-converging fits
+(|coef| &amp;gt;= 15) are dropped to NA."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -49,10 +51,11 @@ Separated or non-converging fits (|coef| &amp;gt;= 15) are dropped to NA."><meta
     </div>
 
     <div class="ref-description section level2">
-    <p>Cox (logistic) calibration of predicted probabilities against observed outcomes. The
-slope comes from <code>glm(truth ~ logit(prob))</code>. The intercept
-("calibration-in-the-large") comes from <code>glm(truth ~ 1, offset = logit(prob))</code>.
-Separated or non-converging fits (|coef| &gt;= 15) are dropped to <code>NA</code>.</p>
+    <p>Cox (logistic) calibration of predicted probabilities against observed
+outcomes. The slope comes from <code>glm(truth ~ logit(prob))</code>. The intercept
+("calibration-in-the-large") comes from
+<code>glm(truth ~ 1, offset = logit(prob))</code>. Separated or non-converging fits
+(|coef| &gt;= 15) are dropped to <code>NA</code>.</p>
     </div>
 
     <div class="section level2">
@@ -82,7 +85,7 @@ Separated or non-converging fits (|coef| &gt;= 15) are dropped to <code>NA</code
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">truth</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">prob</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.62</span>, <span class="fl">0.30</span>, <span class="fl">0.55</span>, <span class="fl">0.52</span>, <span class="fl">0.22</span>, <span class="fl">0.78</span>, <span class="fl">0.45</span>, <span class="fl">0.48</span>, <span class="fl">0.18</span>, <span class="fl">0.58</span>,</span></span>
-<span class="r-in"><span>           <span class="fl">0.71</span>, <span class="fl">0.35</span>, <span class="fl">0.40</span>, <span class="fl">0.12</span>, <span class="fl">0.49</span>, <span class="fl">0.66</span>, <span class="fl">0.28</span>, <span class="fl">0.15</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fl">0.71</span>, <span class="fl">0.35</span>, <span class="fl">0.40</span>, <span class="fl">0.12</span>, <span class="fl">0.49</span>, <span class="fl">0.66</span>, <span class="fl">0.28</span>, <span class="fl">0.15</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">cox_calibration</span><span class="op">(</span><span class="va">truth</span>, <span class="va">prob</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> cox_intercept     cox_slope </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    -0.2262676     3.0866973 </span>

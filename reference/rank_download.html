@@ -6,18 +6,18 @@
     }
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Acquire every external input for the unit ranking (download module) — rank_download"><meta name="description" content="The data-acquisition half of the unit ranking. It is kept separate from the
-calculation, so the slow, network-bound, API-dependent work runs once and its outputs
-can be re-used. It overlaps the two large downloads. GBIF's bulk download is
-requested first and prepared server-side while we wait. The OSM road/trail
-network is fetched in that window. Only then do we come back to collect the
-finished GBIF archive. The GBIF prep time is therefore spent fetching OSM, not
-idling."><meta property="og:description" content="The data-acquisition half of the unit ranking. It is kept separate from the
-calculation, so the slow, network-bound, API-dependent work runs once and its outputs
-can be re-used. It overlaps the two large downloads. GBIF's bulk download is
-requested first and prepared server-side while we wait. The OSM road/trail
-network is fetched in that window. Only then do we come back to collect the
-finished GBIF archive. The GBIF prep time is therefore spent fetching OSM, not
-idling."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+calculation, so the slow, network-bound, API-dependent work runs once and its
+outputs can be re-used. It overlaps the two large downloads. GBIF's bulk
+download is requested first and prepared server-side while we wait.
+The OSM road/trail network is fetched in that window. Only then do we come
+back to collect the finished GBIF archive. The GBIF prep time is
+therefore spent fetching OSM, not idling."><meta property="og:description" content="The data-acquisition half of the unit ranking. It is kept separate from the
+calculation, so the slow, network-bound, API-dependent work runs once and its
+outputs can be re-used. It overlaps the two large downloads. GBIF's bulk
+download is requested first and prepared server-side while we wait.
+The OSM road/trail network is fetched in that window. Only then do we come
+back to collect the finished GBIF archive. The GBIF prep time is
+therefore spent fetching OSM, not idling."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -56,12 +56,12 @@ idling."><meta property="og:image" content="https://sagesteppe.github.io/lsed/lo
 
     <div class="ref-description section level2">
     <p>The data-acquisition half of the unit ranking. It is kept separate from the
-calculation, so the slow, network-bound, API-dependent work runs once and its outputs
-can be re-used. It overlaps the two large downloads. GBIF's bulk download is
-<strong>requested</strong> first and prepared server-side while we wait. The OSM road/trail
-network is fetched in that window. Only then do we come <strong>back</strong> to collect the
-finished GBIF archive. The GBIF prep time is therefore spent fetching OSM, not
-idling.</p>
+calculation, so the slow, network-bound, API-dependent work runs once and its
+outputs can be re-used. It overlaps the two large downloads. GBIF's bulk
+download is <strong>requested</strong> first and prepared server-side while we wait.
+The OSM road/trail network is fetched in that window. Only then do we come
+<strong>back</strong> to collect the finished GBIF archive. The GBIF prep time is
+therefore spent fetching OSM, not idling.</p>
     </div>
 
     <div class="section level2">
@@ -120,14 +120,15 @@ idling.</p>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A list with <code>records</code> (GBIF <span class="pkg">sf</span>), <code>network</code> (OSM <span class="pkg">sf</span>),
-  <code>origin</code> (<span class="pkg">sf</span> point), <code>clusters</code>, and <code>doi</code>. This is everything
-  the calculation step needs.</p>
+    <p>A list with <code>records</code> (GBIF <span class="pkg">sf</span>), <code>network</code> (OSM
+  <span class="pkg">sf</span>), <code>origin</code> (<span class="pkg">sf</span> point), <code>clusters</code>, and <code>doi</code>.
+  This is everything the calculation step needs.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Needs a GBIF account (see <code><a href="gbif_request.html">gbif_request</a></code>). Everything is written to disk
-(GeoPackages), so a later <code>rank</code> calculation reads files, not live APIs.</p>
+    <p>Needs a GBIF account (see <code><a href="gbif_request.html">gbif_request</a></code>). Everything is written
+to disk (GeoPackages), so a later <code>rank</code> calculation reads files, not
+live APIs.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -139,8 +140,8 @@ idling.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="va">pts</span> <span class="op">&lt;-</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_as_sf.html" class="external-link">st_as_sf</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>lon <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">105.55</span>, <span class="op">-</span><span class="fl">105.50</span><span class="op">)</span>, lat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">39.05</span>, <span class="fl">39.10</span><span class="op">)</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lon"</span>, <span class="st">"lat"</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">4326</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>lon <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">105.55</span>, <span class="op">-</span><span class="fl">105.50</span><span class="op">)</span>, lat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">39.05</span>, <span class="fl">39.10</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lon"</span>, <span class="st">"lat"</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">4326</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">office</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">105.52</span>, <span class="fl">39.02</span><span class="op">)</span> <span class="co"># trip origin (lon, lat)</span></span></span>
 <span class="r-in"><span><span class="co"># pulls GBIF records + the OSM network in parallel; writes both GeoPackages</span></span></span>

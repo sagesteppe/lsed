@@ -6,12 +6,12 @@
     }
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Drop patches below a minimum area — drop_slivers"><meta name="description" content="Remove patches whose total area (cell count times cell area) is at or below
-min_area m^2, as un-surveyable slivers. The surviving patch ids keep their
-original values (ids are not renumbered), so an id-space built upstream
-stays valid."><meta property="og:description" content="Remove patches whose total area (cell count times cell area) is at or below
-min_area m^2, as un-surveyable slivers. The surviving patch ids keep their
-original values (ids are not renumbered), so an id-space built upstream
-stays valid."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+min_area m^2, as un-surveyable slivers. The surviving patch ids keep
+their original values (ids are not renumbered), so an id-space built
+upstream stays valid."><meta property="og:description" content="Remove patches whose total area (cell count times cell area) is at or below
+min_area m^2, as un-surveyable slivers. The surviving patch ids keep
+their original values (ids are not renumbered), so an id-space built
+upstream stays valid."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -50,9 +50,9 @@ stays valid."><meta property="og:image" content="https://sagesteppe.github.io/ls
 
     <div class="ref-description section level2">
     <p>Remove patches whose total area (cell count times cell area) is at or below
-<code>min_area</code> m^2, as un-surveyable slivers. The surviving patch ids keep their
-original values (ids are <em>not</em> renumbered), so an id-space built upstream
-stays valid.</p>
+<code>min_area</code> m^2, as un-surveyable slivers. The surviving patch ids keep
+their original values (ids are <em>not</em> renumbered), so an id-space built
+upstream stays valid.</p>
     </div>
 
     <div class="section level2">
@@ -65,7 +65,8 @@ stays valid.</p>
 
 
 <dl><dt id="arg-patch-id">patch_id<a class="anchor" aria-label="anchor" href="#arg-patch-id"></a></dt>
-<dd><p>A <code>SpatRaster</code> of integer patch ids (<code>NA</code> off-patch).</p></dd>
+<dd><p>A <code>SpatRaster</code> of integer patch ids (<code>NA</code>
+off-patch).</p></dd>
 
 
 <dt id="arg-min-area">min_area<a class="anchor" aria-label="anchor" href="#arg-min-area"></a></dt>

@@ -6,16 +6,18 @@
     }
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Crop a raster to the bounding box of a cell set — crop_to_cells"><meta name="description" content="terra::as.polygons scans the whole grid, so its cost tracks the raster
-extent, not the number of data cells. When the data is spatially localised,
-cropping to its bounding box first is a large speed-up. When it spans the whole
-extent, cropping only adds overhead. The bounding box is computed arithmetically from
-cells (no raster scan). The crop is skipped unless the box is smaller than
-frac of the full extent, so it never hurts."><meta property="og:description" content="terra::as.polygons scans the whole grid, so its cost tracks the raster
-extent, not the number of data cells. When the data is spatially localised,
-cropping to its bounding box first is a large speed-up. When it spans the whole
-extent, cropping only adds overhead. The bounding box is computed arithmetically from
-cells (no raster scan). The crop is skipped unless the box is smaller than
-frac of the full extent, so it never hurts."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+extent, not the number of data cells. When the data is spatially
+localised, cropping to its bounding box first is a large speed-up. When it
+spans the whole extent, cropping only adds overhead. The bounding box is
+computed arithmetically from cells (no raster scan). The crop is
+skipped unless the box is smaller than frac of the full extent, so it
+never hurts."><meta property="og:description" content="terra::as.polygons scans the whole grid, so its cost tracks the raster
+extent, not the number of data cells. When the data is spatially
+localised, cropping to its bounding box first is a large speed-up. When it
+spans the whole extent, cropping only adds overhead. The bounding box is
+computed arithmetically from cells (no raster scan). The crop is
+skipped unless the box is smaller than frac of the full extent, so it
+never hurts."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -54,11 +56,12 @@ frac of the full extent, so it never hurts."><meta property="og:image" content="
 
     <div class="ref-description section level2">
     <p><code><a href="https://rspatial.github.io/terra/reference/as.polygons.html" class="external-link">terra::as.polygons</a></code> scans the whole grid, so its cost tracks the raster
-<em>extent</em>, not the number of data cells. When the data is spatially localised,
-cropping to its bounding box first is a large speed-up. When it spans the whole
-extent, cropping only adds overhead. The bounding box is computed arithmetically from
-<code>cells</code> (no raster scan). The crop is skipped unless the box is smaller than
-<code>frac</code> of the full extent, so it never hurts.</p>
+<em>extent</em>, not the number of data cells. When the data is spatially
+localised, cropping to its bounding box first is a large speed-up. When it
+spans the whole extent, cropping only adds overhead. The bounding box is
+computed arithmetically from <code>cells</code> (no raster scan). The crop is
+skipped unless the box is smaller than <code>frac</code> of the full extent, so it
+never hurts.</p>
     </div>
 
     <div class="section level2">
@@ -79,8 +82,8 @@ extent, cropping only adds overhead. The bounding box is computed arithmetically
 
 
 <dt id="arg-frac">frac<a class="anchor" aria-label="anchor" href="#arg-frac"></a></dt>
-<dd><p>Crop only when the data bounding box is below this fraction of the
-full extent (default 0.5).</p></dd>
+<dd><p>Crop only when the data bounding box is below this fraction of
+the full extent (default 0.5).</p></dd>
 
 </dl></div>
     <div class="section level2">

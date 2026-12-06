@@ -41,7 +41,7 @@ for the summary-metric counterpart.
 ``` r
 truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-           0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 # average precision re-priced to a 5% landscape prevalence
 ap_pointwise(truth, prob, pi = 0.05)
 #> [1] 0.6515608

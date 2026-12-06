@@ -63,12 +63,13 @@
 
 
 <dl><dt id="arg-coords">coords<a class="anchor" aria-label="anchor" href="#arg-coords"></a></dt>
-<dd><p>Two-column matrix/data.frame of record coordinates (x, y) in the
-domain's planar CRS (metres).</p></dd>
+<dd><p>Two-column matrix/data.frame of record coordinates (x, y) in
+the domain's planar CRS (metres).</p></dd>
 
 
 <dt id="arg-species">species<a class="anchor" aria-label="anchor" href="#arg-species"></a></dt>
-<dd><p>Vector of species labels, one per record (length <code>nrow(coords)</code>).</p></dd>
+<dd><p>Vector of species labels, one per record (length
+<code>nrow(coords)</code>).</p></dd>
 
 
 <dt id="arg-domain">domain<a class="anchor" aria-label="anchor" href="#arg-domain"></a></dt>
@@ -78,29 +79,30 @@ domain's planar CRS (metres).</p></dd>
 
 
 <dt id="arg-min-records">min_records<a class="anchor" aria-label="anchor" href="#arg-min-records"></a></dt>
-<dd><p>Minimum records a species needs to be included (default <code>5</code>).
-Taxa below the floor are dropped entirely, not merely down-weighted. They have too
-few collections to carry a reliable range box or effort signal.</p></dd>
+<dd><p>Minimum records a species needs to be included (default
+<code>5</code>). Taxa below the floor are dropped entirely, not merely
+down-weighted. They have too few collections to carry a reliable range box
+or effort signal.</p></dd>
 
 
 <dt id="arg-p">p<a class="anchor" aria-label="anchor" href="#arg-p"></a></dt>
 <dd><p>Inner mass kept by the robust bounding box, as a central probability
-(default <code>0.95</code>). The box spans the <code>(1-p)/2</code> and <code>1-(1-p)/2</code>
-quantiles of x and y, which trims outlier records.</p></dd>
+(default <code>0.95</code>). The box spans the <code>(1-p)/2</code> and
+<code>1-(1-p)/2</code> quantiles of x and y, which trims outlier records.</p></dd>
 
 
 <dt id="arg-damp">damp<a class="anchor" aria-label="anchor" href="#arg-damp"></a></dt>
-<dd><p>Power applied to the raw weight \(\varphi_j/n_j\) (default <code>1</code>). A
-value of <code>0.5</code> softens the down-weighting of common taxa, and <code>0</code> makes
-every species equal.</p></dd>
+<dd><p>Power applied to the raw weight \(\varphi_j/n_j\) (default
+<code>1</code>). A value of <code>0.5</code> softens the down-weighting of common taxa,
+and <code>0</code> makes every species equal.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <code>data.frame</code> with one row per species, for species clearing
-  <code>min_records</code>. Its columns are <code>species</code>, <code>n</code> (records), <code>phi</code>
-  (\(\varphi_j\)), <code>freq</code> (\(f_j = n_j/\varphi_j\)) and <code>w</code> (the
-  weight). Row order follows <code>sort(unique(species))</code>.</p>
+  <code>min_records</code>. Its columns are <code>species</code>, <code>n</code> (records),
+  <code>phi</code> (\(\varphi_j\)), <code>freq</code> (\(f_j = n_j/\varphi_j\)) and
+  <code>w</code> (the weight). Row order follows <code>sort(unique(species))</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

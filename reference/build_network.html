@@ -63,42 +63,44 @@
 
 
 <dl><dt id="arg-lines">lines<a class="anchor" aria-label="anchor" href="#arg-lines"></a></dt>
-<dd><p><span class="pkg">sf</span> LINESTRINGs in a projected CRS (metres), with a <code>class</code>
-column ("road"/"trail"). <code><a href="osm_access.html">osm_access</a></code> output fits directly.</p></dd>
+<dd><p><span class="pkg">sf</span> LINESTRINGs in a projected CRS (metres), with a
+<code>class</code> column ("road"/"trail"). <code><a href="osm_access.html">osm_access</a></code> output fits
+directly.</p></dd>
 
 
 <dt id="arg-road-speed-trail-speed">road_speed, trail_speed<a class="anchor" aria-label="anchor" href="#arg-road-speed-trail-speed"></a></dt>
-<dd><p>Fallback class speeds in km/h (defaults 30, 4) for a
-<code>highway</code> tag not listed in <code>speeds</code>.</p></dd>
+<dd><p>Fallback class speeds in km/h (defaults 30, 4)
+for a <code>highway</code> tag not listed in <code>speeds</code>.</p></dd>
 
 
 <dt id="arg-snap">snap<a class="anchor" aria-label="anchor" href="#arg-snap"></a></dt>
-<dd><p>Tight grid (metres) that segment endpoints snap to when forming nodes
-(default 1). This is within-class noding, so parallel switchbacks/lanes are not
-fused.</p></dd>
+<dd><p>Tight grid (metres) that segment endpoints snap to when forming
+nodes (default 1). This is within-class noding, so parallel
+switchbacks/lanes are not fused.</p></dd>
 
 
 <dt id="arg-connect">connect<a class="anchor" aria-label="anchor" href="#arg-connect"></a></dt>
 <dd><p>Liberal tolerance (metres, default 50) for bridging a
-<strong>stub end</strong> of one class to the nearest node of the <em>other</em> class. This
-closes trailhead gaps where a trail dead-ends near a road (or a road near a trail)
-without a shared OSM node. Set <code>0</code> to disable. Only degree-1 ends are bridged,
-so it never fuses same-class features.</p></dd>
+<strong>stub end</strong> of one class to the nearest node of the <em>other</em>
+class. This closes trailhead gaps where a trail dead-ends near a road (or a
+road near a trail) without a shared OSM node. Set <code>0</code> to disable. Only
+degree-1 ends are bridged, so it never fuses same-class features.</p></dd>
 
 
 <dt id="arg-speeds">speeds<a class="anchor" aria-label="anchor" href="#arg-speeds"></a></dt>
 <dd><p>Named per-<code>highway</code> speed lookup in km/h (default
-<code><a href="osm_speeds.html">osm_speeds</a></code>). Each contracted edge is single-<code>highway</code>, so one
-speed applies. Edge weight is <code>length / speed</code>. Change <code>speeds</code> and
-rebuild (cheap) to re-time without re-pulling or re-contracting.</p></dd>
+<code><a href="osm_speeds.html">osm_speeds</a></code>). Each contracted edge is single-<code>highway</code>,
+so one speed applies. Edge weight is <code>length / speed</code>. Change
+<code>speeds</code> and rebuild (cheap) to re-time without re-pulling or
+re-contracting.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A list. <code>graph</code> is an undirected <span class="pkg">igraph</span> with edge <code>weight</code> in
-  hours, edge <code>class</code> (road, trail or connect) and vertex coords
-  <code>x</code>/<code>y</code>. <code>nodes</code> is a data.frame of node <code>name</code>, <code>x</code> and
-  <code>y</code>.</p>
+    <p>A list. <code>graph</code> is an undirected <span class="pkg">igraph</span> with edge
+  <code>weight</code> in hours, edge <code>class</code> (road, trail or connect) and
+  vertex coords <code>x</code>/<code>y</code>. <code>nodes</code> is a data.frame of node
+  <code>name</code>, <code>x</code> and <code>y</code>.</p>
     </div>
 
     <div class="section level2">

@@ -5,13 +5,13 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Request a GBIF download (non-blocking), stage 1 of 2 — gbif_request"><meta name="description" content="Submits the download predicate to GBIF and returns immediately with the job key,
-without waiting for the server to prepare the archive. Do other work (e.g.
-the OSM pull) while GBIF builds it, then collect with gbif_retrieve.
-Arguments mirror gbif_records."><meta property="og:description" content="Submits the download predicate to GBIF and returns immediately with the job key,
-without waiting for the server to prepare the archive. Do other work (e.g.
-the OSM pull) while GBIF builds it, then collect with gbif_retrieve.
-Arguments mirror gbif_records."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Request a GBIF download (non-blocking), stage 1 of 2 — gbif_request"><meta name="description" content="Submits the download predicate to GBIF and returns immediately with the job
+key, without waiting for the server to prepare the archive. Do other
+work (e.g. the OSM pull) while GBIF builds it, then collect with
+gbif_retrieve. Arguments mirror gbif_records."><meta property="og:description" content="Submits the download predicate to GBIF and returns immediately with the job
+key, without waiting for the server to prepare the archive. Do other
+work (e.g. the OSM pull) while GBIF builds it, then collect with
+gbif_retrieve. Arguments mirror gbif_records."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -49,10 +49,10 @@ Arguments mirror gbif_records."><meta property="og:image" content="https://sages
     </div>
 
     <div class="ref-description section level2">
-    <p>Submits the download predicate to GBIF and returns immediately with the job key,
-<strong>without</strong> waiting for the server to prepare the archive. Do other work (e.g.
-the OSM pull) while GBIF builds it, then collect with <code><a href="gbif_retrieve.html">gbif_retrieve</a></code>.
-Arguments mirror <code><a href="gbif_records.html">gbif_records</a></code>.</p>
+    <p>Submits the download predicate to GBIF and returns immediately with the job
+key, <strong>without</strong> waiting for the server to prepare the archive. Do other
+work (e.g. the OSM pull) while GBIF builds it, then collect with
+<code><a href="gbif_retrieve.html">gbif_retrieve</a></code>. Arguments mirror <code><a href="gbif_records.html">gbif_records</a></code>.</p>
     </div>
 
     <div class="section level2">
@@ -74,8 +74,8 @@ Arguments mirror <code><a href="gbif_records.html">gbif_records</a></code>.</p>
 
 
 <dl><dt id="arg-bbox">bbox<a class="anchor" aria-label="anchor" href="#arg-bbox"></a></dt>
-<dd><p>The area, as an <span class="pkg">sf</span>/<span class="pkg">terra</span> object (extent used) or numeric
-<code>c(xmin, ymin, xmax, ymax)</code> in lon/lat.</p></dd>
+<dd><p>The area, as an <span class="pkg">sf</span>/<span class="pkg">terra</span> object (extent used) or
+numeric <code>c(xmin, ymin, xmax, ymax)</code> in lon/lat.</p></dd>
 
 
 <dt id="arg-taxon-key">taxon_key<a class="anchor" aria-label="anchor" href="#arg-taxon-key"></a></dt>
@@ -84,28 +84,30 @@ Tracheophyta / vascular plants).</p></dd>
 
 
 <dt id="arg-basis">basis<a class="anchor" aria-label="anchor" href="#arg-basis"></a></dt>
-<dd><p><code>basisOfRecord</code> values to keep (default preserved specimens +
-human observations).</p></dd>
+<dd><p><code>basisOfRecord</code> values to keep (default preserved specimens
++ human observations).</p></dd>
 
 
 <dt id="arg-year-from">year_from<a class="anchor" aria-label="anchor" href="#arg-year-from"></a></dt>
-<dd><p>Earliest year to keep (default <code>1990</code>). <code>NA</code> disables.</p></dd>
+<dd><p>Earliest year to keep (default <code>1990</code>). <code>NA</code>
+disables.</p></dd>
 
 
 <dt id="arg-coord-uncertainty-max">coord_uncertainty_max<a class="anchor" aria-label="anchor" href="#arg-coord-uncertainty-max"></a></dt>
-<dd><p>Max coordinate uncertainty in metres (default <code>NA</code>,
-which is off, since the field is rarely populated). A number also drops records
-lacking the field.</p></dd>
+<dd><p>Max coordinate uncertainty in metres (default
+<code>NA</code>, which is off, since the field is rarely populated). A number
+also drops records lacking the field.</p></dd>
 
 
 <dt id="arg-user-pwd-email">user, pwd, email<a class="anchor" aria-label="anchor" href="#arg-user-pwd-email"></a></dt>
-<dd><p>GBIF credentials (default the <code>GBIF_USER</code>/<code>GBIF_PWD</code>/
-<code>GBIF_EMAIL</code> environment variables).</p></dd>
+<dd><p>GBIF credentials (default the
+<code>GBIF_USER</code>/<code>GBIF_PWD</code>/ <code>GBIF_EMAIL</code> environment variables).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>The <code>occ_download</code> job key (pass to <code><a href="gbif_retrieve.html">gbif_retrieve</a></code>).</p>
+    <p>The <code>occ_download</code> job key (pass to
+  <code><a href="gbif_retrieve.html">gbif_retrieve</a></code>).</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

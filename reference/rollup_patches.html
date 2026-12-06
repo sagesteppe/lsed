@@ -5,15 +5,17 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Roll per-unit stats up to their parent patch — rollup_patches"><meta name="description" content="Aggregate the per-unit attribute table to one row per parent patch. Patch stats are
-exact aggregates of their units' stats. They are the min of the mins, the max of the
-maxes, the n-weighted mean of the means, and the summed cell count. An un-split patch
-(a single unit) is therefore a straight copy, and no patch is re-reduced from the
-cell values a second time. Acreage is recomputed from the summed cell count."><meta property="og:description" content="Aggregate the per-unit attribute table to one row per parent patch. Patch stats are
-exact aggregates of their units' stats. They are the min of the mins, the max of the
-maxes, the n-weighted mean of the means, and the summed cell count. An un-split patch
-(a single unit) is therefore a straight copy, and no patch is re-reduced from the
-cell values a second time. Acreage is recomputed from the summed cell count."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Roll per-unit stats up to their parent patch — rollup_patches"><meta name="description" content="Aggregate the per-unit attribute table to one row per parent patch. Patch
+stats are exact aggregates of their units' stats. They are the min of the
+mins, the max of the maxes, the n-weighted mean of the means, and the summed
+cell count. An un-split patch (a single unit) is therefore a straight copy,
+and no patch is re-reduced from the cell values a second time. Acreage is
+recomputed from the summed cell count."><meta property="og:description" content="Aggregate the per-unit attribute table to one row per parent patch. Patch
+stats are exact aggregates of their units' stats. They are the min of the
+mins, the max of the maxes, the n-weighted mean of the means, and the summed
+cell count. An un-split patch (a single unit) is therefore a straight copy,
+and no patch is re-reduced from the cell values a second time. Acreage is
+recomputed from the summed cell count."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -51,11 +53,12 @@ cell values a second time. Acreage is recomputed from the summed cell count."><m
     </div>
 
     <div class="ref-description section level2">
-    <p>Aggregate the per-unit attribute table to one row per parent patch. Patch stats are
-exact aggregates of their units' stats. They are the min of the mins, the max of the
-maxes, the n-weighted mean of the means, and the summed cell count. An un-split patch
-(a single unit) is therefore a straight copy, and no patch is re-reduced from the
-cell values a second time. Acreage is recomputed from the summed cell count.</p>
+    <p>Aggregate the per-unit attribute table to one row per parent patch. Patch
+stats are exact aggregates of their units' stats. They are the min of the
+mins, the max of the maxes, the n-weighted mean of the means, and the summed
+cell count. An un-split patch (a single unit) is therefore a straight copy,
+and no patch is re-reduced from the cell values a second time. Acreage is
+recomputed from the summed cell count.</p>
     </div>
 
     <div class="section level2">
@@ -68,9 +71,9 @@ cell values a second time. Acreage is recomputed from the summed cell count.</p>
 
 
 <dl><dt id="arg-ap">ap<a class="anchor" aria-label="anchor" href="#arg-ap"></a></dt>
-<dd><p>A per-unit data.frame with (at least) columns <code>patch</code>, <code>n</code>,
-<code>prob_min</code>, <code>prob_max</code>, <code>prob_mean</code> (e.g. the units table built
-in <code><a href="survey_units.html">survey_units</a></code>).</p></dd>
+<dd><p>A per-unit data.frame with (at least) columns <code>patch</code>,
+<code>n</code>, <code>prob_min</code>, <code>prob_max</code>, <code>prob_mean</code> (e.g. the
+units table built in <code><a href="survey_units.html">survey_units</a></code>).</p></dd>
 
 
 <dt id="arg-cell-area">cell_area<a class="anchor" aria-label="anchor" href="#arg-cell-area"></a></dt>
@@ -79,8 +82,9 @@ in <code><a href="survey_units.html">survey_units</a></code>).</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A data.frame with columns <code>patch, prob_min, prob_max, prob_mean, n,
-  acres</code>, one row per patch, ordered by ascending patch id.</p>
+    <p>A data.frame with columns
+  <code>patch, prob_min, prob_max, prob_mean, n, acres</code>, one row per patch,
+  ordered by ascending patch id.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -58,8 +58,8 @@ they will be readily approved in PR's or by comments on GitHub.
 
 ``` r
 origin <- c(
-  "FIA plot network", "iNaturalist casual grade",
-  "NEON vegetation structure", "herbarium specimen", NA
+"FIA plot network", "iNaturalist casual grade",
+"NEON vegetation structure", "herbarium specimen", NA
 )
 guess_record_type(origin) # "Plot" / "Opportunistic" (NA stays NA)
 #> [1] "Plot"          "Opportunistic" "Plot"          "Opportunistic"

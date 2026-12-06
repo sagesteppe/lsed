@@ -5,21 +5,23 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Accessibility of units over the network (A) — accessibility"><meta name="description" content="Finds the travel time from the origin (field office / trailhead) to each
-survey unit. The route drives the roads, walks the trails, then transitions to the
-raster for a Tobler rate to the unit centroid. Each unit is joined to its k nearest
-origin-reachable nodes and takes the cheapest total route. A unit beside an
-isolated trail fragment therefore bushwhacks to the usable network, at a finite cost,
-instead of coming back NA. It can also enter via a connected trail it passes
-rather than a dead-end stub. The function returns the units with a rescaled score
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Accessibility of units over the network (A) — accessibility"><meta name="description" content="Finds the travel time from the origin (field office / trailhead) to
+each survey unit. The route drives the roads, walks the trails, then
+transitions to the raster for a Tobler rate to the unit centroid. Each unit
+is joined to its k nearest origin-reachable nodes and takes
+the cheapest total route. A unit beside an isolated trail fragment therefore
+bushwhacks to the usable network, at a finite cost, instead of coming back
+NA. It can also enter via a connected trail it passes rather than a
+dead-end stub. The function returns the units with a rescaled score
 and the augmented graph (with units as nodes), so
-complementarity runs on the same structure."><meta property="og:description" content="Finds the travel time from the origin (field office / trailhead) to each
-survey unit. The route drives the roads, walks the trails, then transitions to the
-raster for a Tobler rate to the unit centroid. Each unit is joined to its k nearest
-origin-reachable nodes and takes the cheapest total route. A unit beside an
-isolated trail fragment therefore bushwhacks to the usable network, at a finite cost,
-instead of coming back NA. It can also enter via a connected trail it passes
-rather than a dead-end stub. The function returns the units with a rescaled score
+complementarity runs on the same structure."><meta property="og:description" content="Finds the travel time from the origin (field office / trailhead) to
+each survey unit. The route drives the roads, walks the trails, then
+transitions to the raster for a Tobler rate to the unit centroid. Each unit
+is joined to its k nearest origin-reachable nodes and takes
+the cheapest total route. A unit beside an isolated trail fragment therefore
+bushwhacks to the usable network, at a finite cost, instead of coming back
+NA. It can also enter via a connected trail it passes rather than a
+dead-end stub. The function returns the units with a rescaled score
 and the augmented graph (with units as nodes), so
 complementarity runs on the same structure."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -59,13 +61,14 @@ complementarity runs on the same structure."><meta property="og:image" content="
     </div>
 
     <div class="ref-description section level2">
-    <p>Finds the travel time from the <strong>origin</strong> (field office / trailhead) to each
-survey unit. The route drives the roads, walks the trails, then transitions to the
-raster for a Tobler rate to the unit centroid. Each unit is joined to its <code>k</code> nearest
-<strong>origin-reachable</strong> nodes and takes the cheapest total route. A unit beside an
-isolated trail fragment therefore bushwhacks to the usable network, at a finite cost,
-instead of coming back <code>NA</code>. It can also enter via a connected trail it passes
-rather than a dead-end stub. The function returns the units with a rescaled score
+    <p>Finds the travel time from the <strong>origin</strong> (field office / trailhead) to
+each survey unit. The route drives the roads, walks the trails, then
+transitions to the raster for a Tobler rate to the unit centroid. Each unit
+is joined to its <code>k</code> nearest <strong>origin-reachable</strong> nodes and takes
+the cheapest total route. A unit beside an isolated trail fragment therefore
+bushwhacks to the usable network, at a finite cost, instead of coming back
+<code>NA</code>. It can also enter via a connected trail it passes rather than a
+dead-end stub. The function returns the units with a rescaled score
 <em>and</em> the augmented graph (with units as nodes), so
 <code><a href="complementarity.html">complementarity</a></code> runs on the same structure.</p>
     </div>
@@ -98,20 +101,21 @@ rather than a dead-end stub. The function returns the units with a rescaled scor
 
 
 <dt id="arg-patches">patches<a class="anchor" aria-label="anchor" href="#arg-patches"></a></dt>
-<dd><p><span class="pkg">sf</span> points or polygons. Polygons are reduced to centroids.</p></dd>
+<dd><p><span class="pkg">sf</span> points or polygons. Polygons are reduced to
+centroids.</p></dd>
 
 
 <dt id="arg-dem">dem<a class="anchor" aria-label="anchor" href="#arg-dem"></a></dt>
-<dd><p>Optional elevation <code>SpatRaster</code> (same CRS) for the Tobler hop slope.
-Without it the hop uses <code>offtrail_speed</code> on the flat.</p></dd>
+<dd><p>Optional elevation <code>SpatRaster</code> (same CRS) for the Tobler hop
+slope. Without it the hop uses <code>offtrail_speed</code> on the flat.</p></dd>
 
 
 <dt id="arg-origins">origins<a class="anchor" aria-label="anchor" href="#arg-origins"></a></dt>
-<dd><p>Trip start as <span class="pkg">sf</span> point(s), typically the <strong>field office</strong>.
-It is snapped free to the nearest road, after which road driving accrues time
-(often the dominant cost). <code>NULL</code> (default) treats every road node as a
-zero-cost origin, which gives the "distance from the road network" and ignores the
-drive.</p></dd>
+<dd><p>Trip start as <span class="pkg">sf</span> point(s), typically the
+<strong>field office</strong>. It is snapped free to the nearest road, after which
+road driving accrues time (often the dominant cost). <code>NULL</code> (default)
+treats every road node as a zero-cost origin, which gives the "distance
+from the road network" and ignores the drive.</p></dd>
 
 
 <dt id="arg-k">k<a class="anchor" aria-label="anchor" href="#arg-k"></a></dt>
@@ -121,8 +125,9 @@ drive.</p></dd>
 
 <dt id="arg-road-speed-trail-speed-snap-connect-speeds">road_speed, trail_speed, snap, connect, speeds<a class="anchor" aria-label="anchor" href="#arg-road-speed-trail-speed-snap-connect-speeds"></a></dt>
 <dd><p>Passed to
-<code><a href="build_network.html">build_network</a></code>. <code>speeds</code> is the per-<code>highway</code> km/h lookup
-(default <code><a href="osm_speeds.html">osm_speeds</a></code>), and <code>connect</code> bridges trailhead gaps.</p></dd>
+<code><a href="build_network.html">build_network</a></code>. <code>speeds</code> is the per-<code>highway</code> km/h
+lookup (default <code><a href="osm_speeds.html">osm_speeds</a></code>), and <code>connect</code> bridges
+trailhead gaps.</p></dd>
 
 
 <dt id="arg-offtrail-speed">offtrail_speed<a class="anchor" aria-label="anchor" href="#arg-offtrail-speed"></a></dt>
@@ -131,21 +136,24 @@ drive.</p></dd>
 
 
 <dt id="arg-offtrail-penalty">offtrail_penalty<a class="anchor" aria-label="anchor" href="#arg-offtrail-penalty"></a></dt>
-<dd><p>Multiplier on the off-trail hop speed (default <code>0.5</code>).
-Cross-country travel through brush/talus is slower than the slope-only Tobler
-ideal, so this keeps trails faster than bushwhacking. <code>1</code> removes the penalty.</p></dd>
+<dd><p>Multiplier on the off-trail hop speed (default
+<code>0.5</code>). Cross-country travel through brush/talus is slower than the
+slope-only Tobler ideal, so this keeps trails faster than bushwhacking.
+<code>1</code> removes the penalty.</p></dd>
 
 
 <dt id="arg-invert">invert<a class="anchor" aria-label="anchor" href="#arg-invert"></a></dt>
-<dd><p>If <code>TRUE</code> (default), the returned <code>A</code> is \(1 - \tilde t\)
-(accessible = high), the index form. Raw hours are kept in <code>access_hr</code>.</p></dd>
+<dd><p>If <code>TRUE</code> (default), the returned <code>A</code> is
+\(1 - \tilde t\) (accessible = high), the index form. Raw hours are kept
+in <code>access_hr</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A list. <code>patches</code> holds the input units plus <code>access_hr</code> and
-  <code>A</code>. <code>net</code> is the augmented <code>build_network</code> list. <code>patch_nodes</code>
-  holds the unit vertex names, for reuse by <code><a href="complementarity.html">complementarity</a></code>.</p>
+    <p>A list. <code>patches</code> holds the input units plus <code>access_hr</code>
+  and <code>A</code>. <code>net</code> is the augmented <code>build_network</code> list.
+  <code>patch_nodes</code> holds the unit vertex names, for reuse by
+  <code><a href="complementarity.html">complementarity</a></code>.</p>
     </div>
 
     <div class="section level2">
@@ -153,12 +161,12 @@ ideal, so this keeps trails faster than bushwhacking. <code>1</code> removes the
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="va">lines</span> <span class="op">&lt;-</span> <span class="fu"><a href="osm_access.html">osm_access</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">105.6</span>, <span class="fl">39.0</span>, <span class="op">-</span><span class="fl">105.4</span>, <span class="fl">39.2</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">32613</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">units</span> <span class="op">&lt;-</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_as_sf.html" class="external-link">st_as_sf</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>lon <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">105.55</span>, <span class="op">-</span><span class="fl">105.50</span><span class="op">)</span>, lat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">39.05</span>, <span class="fl">39.10</span><span class="op">)</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lon"</span>, <span class="st">"lat"</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">4326</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>lon <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">105.55</span>, <span class="op">-</span><span class="fl">105.50</span><span class="op">)</span>, lat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">39.05</span>, <span class="fl">39.10</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lon"</span>, <span class="st">"lat"</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">4326</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">office</span> <span class="op">&lt;-</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_as_sf.html" class="external-link">st_as_sf</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>lon <span class="op">=</span> <span class="op">-</span><span class="fl">105.52</span>, lat <span class="op">=</span> <span class="fl">39.02</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lon"</span>, <span class="st">"lat"</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">4326</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>lon <span class="op">=</span> <span class="op">-</span><span class="fl">105.52</span>, lat <span class="op">=</span> <span class="fl">39.02</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lon"</span>, <span class="st">"lat"</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">4326</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">acc</span> <span class="op">&lt;-</span> <span class="fu">accessibility</span><span class="op">(</span><span class="va">lines</span>, <span class="va">units</span>, origins <span class="op">=</span> <span class="va">office</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">acc</span><span class="op">$</span><span class="va">patches</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"access_hr"</span>, <span class="st">"A"</span><span class="op">)</span><span class="op">]</span></span></span>

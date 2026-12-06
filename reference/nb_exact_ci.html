@@ -5,19 +5,21 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Bootstrap confidence band for the exact net-benefit curve — nb_exact_ci"><meta name="description" content="Percentile bootstrap confidence limits for nb_exact, following the
-extensions of Vickers et al. (2008). Resampling is stratified by outcome by
-default. Presences and absences are resampled with replacement separately, so
-\(n_1\) and \(n_0\) stay fixed. The prevalence case weights
-(reweight) therefore stay fixed too. This keeps the interval consistent
-with the prevalence-invariant estimand. It propagates only the sampling noise in the
-within-class positive rates, not the noise in the sample's own prevalence."><meta property="og:description" content="Percentile bootstrap confidence limits for nb_exact, following the
-extensions of Vickers et al. (2008). Resampling is stratified by outcome by
-default. Presences and absences are resampled with replacement separately, so
-\(n_1\) and \(n_0\) stay fixed. The prevalence case weights
-(reweight) therefore stay fixed too. This keeps the interval consistent
-with the prevalence-invariant estimand. It propagates only the sampling noise in the
-within-class positive rates, not the noise in the sample's own prevalence."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Bootstrap confidence band for the exact net-benefit curve — nb_exact_ci"><meta name="description" content="Percentile bootstrap confidence limits for nb_exact, following
+the extensions of Vickers et al. (2008). Resampling is
+stratified by outcome by default. Presences and absences are resampled
+with replacement separately, so \(n_1\) and \(n_0\) stay fixed. The
+prevalence case weights (reweight) therefore stay fixed too.
+This keeps the interval consistent with the prevalence-invariant estimand. It
+propagates only the sampling noise in the within-class positive rates, not
+the noise in the sample's own prevalence."><meta property="og:description" content="Percentile bootstrap confidence limits for nb_exact, following
+the extensions of Vickers et al. (2008). Resampling is
+stratified by outcome by default. Presences and absences are resampled
+with replacement separately, so \(n_1\) and \(n_0\) stay fixed. The
+prevalence case weights (reweight) therefore stay fixed too.
+This keeps the interval consistent with the prevalence-invariant estimand. It
+propagates only the sampling noise in the within-class positive rates, not
+the noise in the sample's own prevalence."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -55,13 +57,14 @@ within-class positive rates, not the noise in the sample's own prevalence."><met
     </div>
 
     <div class="ref-description section level2">
-    <p>Percentile bootstrap confidence limits for <code><a href="nb_exact.html">nb_exact</a></code>, following the
-extensions of Vickers et al. (2008). Resampling is <em>stratified by outcome</em> by
-default. Presences and absences are resampled with replacement separately, so
-\(n_1\) and \(n_0\) stay fixed. The prevalence case weights
-(<code><a href="reweight.html">reweight</a></code>) therefore stay fixed too. This keeps the interval consistent
-with the prevalence-invariant estimand. It propagates only the sampling noise in the
-within-class positive rates, not the noise in the sample's own prevalence.</p>
+    <p>Percentile bootstrap confidence limits for <code><a href="nb_exact.html">nb_exact</a></code>, following
+the extensions of Vickers et al. (2008). Resampling is
+<em>stratified by outcome</em> by default. Presences and absences are resampled
+with replacement separately, so \(n_1\) and \(n_0\) stay fixed. The
+prevalence case weights (<code><a href="reweight.html">reweight</a></code>) therefore stay fixed too.
+This keeps the interval consistent with the prevalence-invariant estimand. It
+propagates only the sampling noise in the within-class positive rates, not
+the noise in the sample's own prevalence.</p>
     </div>
 
     <div class="section level2">
@@ -88,9 +91,9 @@ within-class positive rates, not the noise in the sample's own prevalence.</p>
 
 
 <dt id="arg-prob">prob<a class="anchor" aria-label="anchor" href="#arg-prob"></a></dt>
-<dd><p>Predicted probabilities, same length as <code>truth</code>. These are assumed
-honest (evaluation set or cross-validated). The band quantifies precision, not
-optimism, and applies no overfit correction.</p></dd>
+<dd><p>Predicted probabilities, same length as <code>truth</code>. These are
+assumed honest (evaluation set or cross-validated). The band quantifies
+precision, not optimism, and applies no overfit correction.</p></dd>
 
 
 <dt id="arg-pi">pi<a class="anchor" aria-label="anchor" href="#arg-pi"></a></dt>
@@ -122,25 +125,25 @@ over all observations (<code>FALSE</code>).</p></dd>
 <dt id="arg-cores">cores<a class="anchor" aria-label="anchor" href="#arg-cores"></a></dt>
 <dd><p>Number of worker processes, capped at <code>B</code>. Defaults to
 <code>getOption("mc.cores", 1L)</code>, i.e. serial unless you opt in. Parallel
-replicates use <code><a href="https://rdrr.io/r/parallel/mclapply.html" class="external-link">mclapply</a></code>, which forks on Unix-alikes only.
-On Windows, and in core-limited environments such as <code>R CMD check</code> and
-vignette knitting, execution falls back to serial (or at most two cores) regardless
-of this argument.</p></dd>
+replicates use <code><a href="https://rdrr.io/r/parallel/mclapply.html" class="external-link">mclapply</a></code>, which forks on Unix-alikes
+only. On Windows, and in core-limited environments such as
+<code>R CMD check</code> and vignette knitting, execution falls back to serial
+(or at most two cores) regardless of this argument.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A data frame with one row per <code>pt</code>. Its columns are the threshold
-  <code>pt</code>, the point estimate <code>nb</code>, and <code>lower</code> (plus <code>upper</code> when
-  <code>side = "both"</code>).</p>
+    <p>A data frame with one row per <code>pt</code>. Its columns are the
+  threshold <code>pt</code>, the point estimate <code>nb</code>, and <code>lower</code> (plus
+  <code>upper</code> when <code>side = "both"</code>).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Only a <em>lower</em> band is returned by default. In decision-curve analysis the
-operative question is whether the model is at least as good as the best default
-strategy (treat-all or treat-none), so the decision-relevant uncertainty is the
-downside. An upper limit changes no decision. Use <code>side = "both"</code> for a
-two-sided interval.</p>
+    <p>Only a <em>lower</em> band is returned by default. In decision-curve analysis
+the operative question is whether the model is at least as good as the best
+default strategy (treat-all or treat-none), so the decision-relevant
+uncertainty is the downside. An upper limit changes no decision. Use
+<code>side = "both"</code> for a two-sided interval.</p>
 <p>Bootstrap replicates are evaluated with <code><a href="https://rdrr.io/r/parallel/mclapply.html" class="external-link">mclapply</a></code>,
 which forks on Unix-alikes and falls back to serial execution on Windows. For
 reproducible parallel runs set <code>RNGkind("L'Ecuyer-CMRG")</code> and a seed
@@ -162,7 +165,7 @@ before calling.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">truth</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">prob</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.62</span>, <span class="fl">0.30</span>, <span class="fl">0.55</span>, <span class="fl">0.52</span>, <span class="fl">0.22</span>, <span class="fl">0.78</span>, <span class="fl">0.45</span>, <span class="fl">0.48</span>, <span class="fl">0.18</span>, <span class="fl">0.58</span>,</span></span>
-<span class="r-in"><span>           <span class="fl">0.71</span>, <span class="fl">0.35</span>, <span class="fl">0.40</span>, <span class="fl">0.12</span>, <span class="fl">0.49</span>, <span class="fl">0.66</span>, <span class="fl">0.28</span>, <span class="fl">0.15</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fl">0.71</span>, <span class="fl">0.35</span>, <span class="fl">0.40</span>, <span class="fl">0.12</span>, <span class="fl">0.49</span>, <span class="fl">0.66</span>, <span class="fl">0.28</span>, <span class="fl">0.15</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">nb_exact_ci</span><span class="op">(</span><span class="va">truth</span>, <span class="va">prob</span>, pi <span class="op">=</span> <span class="fl">0.05</span>, pt <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.02</span>, <span class="fl">0.05</span>, <span class="fl">0.1</span>, <span class="fl">0.2</span><span class="op">)</span>, B <span class="op">=</span> <span class="fl">199</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     pt          nb       lower</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.02  0.03061224  0.03061224</span>

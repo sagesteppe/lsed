@@ -29,8 +29,8 @@ A `SpatRaster` of relative travel cost (higher = slower going).
 ``` r
 # \donttest{
 dem <- terra::rast(
-  nrows = 30, ncols = 30, xmin = 0, xmax = 3000, ymin = 0, ymax = 3000,
-  crs = "EPSG:32613"
+nrows = 30, ncols = 30, xmin = 0, xmax = 3000, ymin = 0, ymax = 3000,
+crs = "EPSG:32613"
 )
 set.seed(1)
 terra::values(dem) <- 1000 + 200 * runif(terra::ncell(dem))

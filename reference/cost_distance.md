@@ -67,14 +67,14 @@ A single-layer `SpatRaster` on \\\[0, 1\]\\.
 ``` r
 # \donttest{
 template <- terra::rast(
-  nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
-  crs = "EPSG:32613"
+nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
+crs = "EPSG:32613"
 )
 set.seed(1)
 friction <- terra::setValues(template, runif(terra::ncell(template), 1, 10))
 pops <- sf::st_as_sf(
-  data.frame(x = c(500, 1500), y = c(500, 1500)),
-  coords = c("x", "y"), crs = 32613
+data.frame(x = c(500, 1500), y = c(500, 1500)),
+coords = c("x", "y"), crs = 32613
 )
 Dr <- cost_distance(friction, pops, invert = TRUE) # accessible = high
 # }

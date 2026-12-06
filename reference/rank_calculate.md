@@ -162,12 +162,12 @@ if (FALSE) { # \dontrun{
 # inputs acquired by the download module
 inputs <- rank_download(patches, office, crs = 32613)
 scored <- rank_calculate(
-  patches = patches,
-  occ = known_populations,
-  suitability = suitability_rast,
-  records = inputs$records,
-  network = inputs$network,
-  origin = inputs$origin
+patches = patches,
+occ = known_populations,
+suitability = suitability_rast,
+records = inputs$records,
+network = inputs$network,
+origin = inputs$origin
 )
 head(scored[order(scored$rank), ])
 } # }

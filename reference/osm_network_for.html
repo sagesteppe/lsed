@@ -6,16 +6,18 @@
     }
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Fetch an OSM network scoped to unit clusters, connected to an origin — osm_network_for"><meta name="description" content="Pulls dense roads+trails only within boxes around each unit cluster
-(cluster_patches). It adds a roads-only connective layer over
-the envelope of the origin and all clusters. The field office then drives in on one
-connected network to every cluster, without fetching the empty country between them
-(the hard part of a scattered domain). It reuses osm_access for every
-sub-pull, so caching, throttling and back-off all apply."><meta property="og:description" content="Pulls dense roads+trails only within boxes around each unit cluster
-(cluster_patches). It adds a roads-only connective layer over
-the envelope of the origin and all clusters. The field office then drives in on one
-connected network to every cluster, without fetching the empty country between them
-(the hard part of a scattered domain). It reuses osm_access for every
-sub-pull, so caching, throttling and back-off all apply."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+(cluster_patches). It adds a roads-only connective
+layer over the envelope of the origin and all clusters. The field office then
+drives in on one connected network to every cluster, without fetching the
+empty country between them (the hard part of a scattered domain). It reuses
+osm_access for every sub-pull, so caching, throttling and
+back-off all apply."><meta property="og:description" content="Pulls dense roads+trails only within boxes around each unit cluster
+(cluster_patches). It adds a roads-only connective
+layer over the envelope of the origin and all clusters. The field office then
+drives in on one connected network to every cluster, without fetching the
+empty country between them (the hard part of a scattered domain). It reuses
+osm_access for every sub-pull, so caching, throttling and
+back-off all apply."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -54,11 +56,12 @@ sub-pull, so caching, throttling and back-off all apply."><meta property="og:ima
 
     <div class="ref-description section level2">
     <p>Pulls dense roads+trails only within boxes around each unit cluster
-(<code><a href="cluster_patches.html">cluster_patches</a></code>). It adds a <strong>roads-only</strong> connective layer over
-the envelope of the origin and all clusters. The field office then drives in on one
-connected network to every cluster, without fetching the empty country between them
-(the hard part of a scattered domain). It reuses <code><a href="osm_access.html">osm_access</a></code> for every
-sub-pull, so caching, throttling and back-off all apply.</p>
+(<code><a href="cluster_patches.html">cluster_patches</a></code>). It adds a <strong>roads-only</strong> connective
+layer over the envelope of the origin and all clusters. The field office then
+drives in on one connected network to every cluster, without fetching the
+empty country between them (the hard part of a scattered domain). It reuses
+<code><a href="osm_access.html">osm_access</a></code> for every sub-pull, so caching, throttling and
+back-off all apply.</p>
     </div>
 
     <div class="section level2">
@@ -91,8 +94,8 @@ sub-pull, so caching, throttling and back-off all apply.</p>
 
 
 <dt id="arg-origin">origin<a class="anchor" aria-label="anchor" href="#arg-origin"></a></dt>
-<dd><p>The trip origin (field office), as an <span class="pkg">sf</span> point or a numeric
-<code>c(lon, lat)</code> in EPSG:4326.</p></dd>
+<dd><p>The trip origin (field office), as an <span class="pkg">sf</span> point or a
+numeric <code>c(lon, lat)</code> in EPSG:4326.</p></dd>
 
 
 <dt id="arg-crs">crs<a class="anchor" aria-label="anchor" href="#arg-crs"></a></dt>
@@ -110,16 +113,16 @@ sub-pull, so caching, throttling and back-off all apply.</p>
 
 
 <dt id="arg-roads-trails">roads, trails<a class="anchor" aria-label="anchor" href="#arg-roads-trails"></a></dt>
-<dd><p>OSM <code>highway</code> classes pulled densely <em>within</em> cluster
-boxes (<code>trails</code> only there).</p></dd>
+<dd><p>OSM <code>highway</code> classes pulled densely <em>within</em>
+cluster boxes (<code>trails</code> only there).</p></dd>
 
 
 <dt id="arg-connect-roads">connect_roads<a class="anchor" aria-label="anchor" href="#arg-connect-roads"></a></dt>
-<dd><p>The (major) road classes for the <em>connective</em> envelope
-layer that links the origin to the clusters. The default is the through-routes
-<code>motorway/trunk/primary/secondary/tertiary</code>. Residential/service/track are
-left out here, because they are local bloat and already come from the cluster
-pulls.</p></dd>
+<dd><p>The (major) road classes for the <em>connective</em>
+envelope layer that links the origin to the clusters. The default is the
+through-routes <code>motorway/trunk/primary/secondary/tertiary</code>.
+Residential/service/track are left out here, because they are local bloat
+and already come from the cluster pulls.</p></dd>
 
 
 <dt id="arg-path">path<a class="anchor" aria-label="anchor" href="#arg-path"></a></dt>
@@ -132,40 +135,42 @@ pulls.</p></dd>
 
 
 <dt id="arg-tiles-connect">tiles_connect<a class="anchor" aria-label="anchor" href="#arg-tiles-connect"></a></dt>
-<dd><p>Tiles for the connective roads pull (<code>NULL</code> -&gt; ~1 per
-30 km of envelope width).</p></dd>
+<dd><p>Tiles for the connective roads pull (<code>NULL</code> -&gt; ~1
+per 30 km of envelope width).</p></dd>
 
 
 <dt id="arg-local-tile-km">local_tile_km<a class="anchor" aria-label="anchor" href="#arg-local-tile-km"></a></dt>
-<dd><p>Target tile width (km) for each cluster's dense pull, so a big
-habitat block is not one enormous Overpass query (default <code>20</code>).</p></dd>
+<dd><p>Target tile width (km) for each cluster's dense pull, so
+a big habitat block is not one enormous Overpass query (default <code>20</code>).</p></dd>
 
 
 <dt id="arg-contract">contract<a class="anchor" aria-label="anchor" href="#arg-contract"></a></dt>
-<dd><p>Simplify the merged network to junction-to-junction edges before
-writing (default <code>TRUE</code>, see <code><a href="contract_network.html">contract_network</a></code>). The on-disk file
-is then the contracted version, with ~30x fewer graph nodes.</p></dd>
+<dd><p>Simplify the merged network to junction-to-junction edges
+before writing (default <code>TRUE</code>, see <code><a href="contract_network.html">contract_network</a></code>).
+The on-disk file is then the contracted version, with ~30x fewer graph
+nodes.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Passed to <code><a href="osm_access.html">osm_access</a></code> (e.g. <code>endpoint</code>, <code>contact</code>,
-<code>pause</code>).</p></dd>
+<dd><p>Passed to <code><a href="osm_access.html">osm_access</a></code> (e.g. <code>endpoint</code>,
+<code>contact</code>, <code>pause</code>).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A list with <code>network</code> (merged <span class="pkg">sf</span> lines, deduped), <code>origin</code>
-  (<span class="pkg">sf</span> point in <code>crs</code>) and <code>clusters</code> (centroids with <code>cluster</code>
-  ids). The attribute <code>path</code> is where the network was written. Feed
-  <code>network</code> and <code>origin</code> to <code><a href="accessibility.html">accessibility</a></code>.</p>
+    <p>A list with <code>network</code> (merged <span class="pkg">sf</span> lines, deduped),
+  <code>origin</code> (<span class="pkg">sf</span> point in <code>crs</code>) and <code>clusters</code> (centroids
+  with <code>cluster</code> ids). The attribute <code>path</code> is where the network
+  was written. Feed <code>network</code> and <code>origin</code> to
+  <code><a href="accessibility.html">accessibility</a></code>.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="va">pts</span> <span class="op">&lt;-</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_as_sf.html" class="external-link">st_as_sf</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>lon <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">105.55</span>, <span class="op">-</span><span class="fl">105.50</span><span class="op">)</span>, lat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">39.05</span>, <span class="fl">39.10</span><span class="op">)</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lon"</span>, <span class="st">"lat"</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">4326</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>lon <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">105.55</span>, <span class="op">-</span><span class="fl">105.50</span><span class="op">)</span>, lat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">39.05</span>, <span class="fl">39.10</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lon"</span>, <span class="st">"lat"</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">4326</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">office</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">105.52</span>, <span class="fl">39.02</span><span class="op">)</span> <span class="co"># trip origin (lon, lat)</span></span></span>
 <span class="r-in"><span><span class="va">net</span> <span class="op">&lt;-</span> <span class="fu">osm_network_for</span><span class="op">(</span><span class="va">pts</span>, <span class="va">office</span>, crs <span class="op">=</span> <span class="fl">32613</span><span class="op">)</span></span></span>

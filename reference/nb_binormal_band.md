@@ -100,7 +100,7 @@ strategy. Use `side = "both"` for upper and lower edges.
 ``` r
 # band from a reported PR-AUC of 0.60 +/- 0.04, measured and re-priced to 5%
 nb_binormal_band(pr_auc = 0.60, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2),
-                 spread = 0.04)
+spread = 0.04)
 #>     pt         nb      lower
 #> 1 0.02 0.04171648 0.04105535
 #> 2 0.05 0.03597719 0.03480245

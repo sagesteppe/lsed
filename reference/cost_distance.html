@@ -5,17 +5,19 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Resistance / accessibility distance by isotropic cost distance (Dr, A) — cost_distance"><meta name="description" content="Accumulated least-cost distance from sources over a friction surface
-(costDist), rescaled to \([0, 1]\). Sources are burned into
-the friction as zero-cost targets. With tile = TRUE the work is split into
-buffered regions around source clusters (cluster_region_extents) and
-mosaicked by minimum cost, keeping large domains in memory. The buffer and the
-min-mosaic absorb tile-edge effects."><meta property="og:description" content="Accumulated least-cost distance from sources over a friction surface
-(costDist), rescaled to \([0, 1]\). Sources are burned into
-the friction as zero-cost targets. With tile = TRUE the work is split into
-buffered regions around source clusters (cluster_region_extents) and
-mosaicked by minimum cost, keeping large domains in memory. The buffer and the
-min-mosaic absorb tile-edge effects."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Resistance / accessibility distance by isotropic cost distance (Dr, A) — cost_distance"><meta name="description" content="Accumulated least-cost distance from sources over a friction
+surface (costDist), rescaled to \([0, 1]\). Sources
+are burned into the friction as zero-cost targets. With tile = TRUE
+the work is split into buffered regions around source clusters
+(cluster_region_extents) and mosaicked by minimum cost, keeping
+large domains in memory. The buffer and the min-mosaic absorb tile-edge
+effects."><meta property="og:description" content="Accumulated least-cost distance from sources over a friction
+surface (costDist), rescaled to \([0, 1]\). Sources
+are burned into the friction as zero-cost targets. With tile = TRUE
+the work is split into buffered regions around source clusters
+(cluster_region_extents) and mosaicked by minimum cost, keeping
+large domains in memory. The buffer and the min-mosaic absorb tile-edge
+effects."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -53,12 +55,13 @@ min-mosaic absorb tile-edge effects."><meta property="og:image" content="https:/
     </div>
 
     <div class="ref-description section level2">
-    <p>Accumulated least-cost distance from <code>sources</code> over a <code>friction</code> surface
-(<code><a href="https://rspatial.github.io/terra/reference/costDist.html" class="external-link">costDist</a></code>), rescaled to \([0, 1]\). Sources are burned into
-the friction as zero-cost targets. With <code>tile = TRUE</code> the work is split into
-buffered regions around source clusters (<code><a href="cluster_region_extents.html">cluster_region_extents</a></code>) and
-mosaicked by minimum cost, keeping large domains in memory. The buffer and the
-min-mosaic absorb tile-edge effects.</p>
+    <p>Accumulated least-cost distance from <code>sources</code> over a <code>friction</code>
+surface (<code><a href="https://rspatial.github.io/terra/reference/costDist.html" class="external-link">costDist</a></code>), rescaled to \([0, 1]\). Sources
+are burned into the friction as zero-cost targets. With <code>tile = TRUE</code>
+the work is split into buffered regions around source clusters
+(<code><a href="cluster_region_extents.html">cluster_region_extents</a></code>) and mosaicked by minimum cost, keeping
+large domains in memory. The buffer and the min-mosaic absorb tile-edge
+effects.</p>
     </div>
 
     <div class="section level2">
@@ -81,8 +84,9 @@ min-mosaic absorb tile-edge effects.</p>
 
 
 <dl><dt id="arg-friction">friction<a class="anchor" aria-label="anchor" href="#arg-friction"></a></dt>
-<dd><p>Movement-cost <code>SpatRaster</code> (e.g. <code><a href="build_resistance.html">build_resistance</a></code>
-or <code><a href="tobler_friction.html">tobler_friction</a></code>). Values must be positive.</p></dd>
+<dd><p>Movement-cost <code>SpatRaster</code> (e.g.
+<code><a href="build_resistance.html">build_resistance</a></code> or <code><a href="tobler_friction.html">tobler_friction</a></code>). Values
+must be positive.</p></dd>
 
 
 <dt id="arg-sources">sources<a class="anchor" aria-label="anchor" href="#arg-sources"></a></dt>
@@ -101,11 +105,13 @@ populations for <strong>Dr</strong> and the road/trail network for <strong>A</st
 
 <dt id="arg-k-buffer-m-max-cells-seed">k, buffer_m, max_cells, seed<a class="anchor" aria-label="anchor" href="#arg-k-buffer-m-max-cells-seed"></a></dt>
 <dd><p>Tiling controls, passed to
-<code><a href="cluster_region_extents.html">cluster_region_extents</a></code> (<code>res_m</code> is taken from <code>friction</code>).</p></dd>
+<code><a href="cluster_region_extents.html">cluster_region_extents</a></code> (<code>res_m</code> is taken from
+<code>friction</code>).</p></dd>
 
 
 <dt id="arg-invert">invert<a class="anchor" aria-label="anchor" href="#arg-invert"></a></dt>
-<dd><p>If <code>TRUE</code>, return \(1 - \tilde d\) (near/accessible = high).</p></dd>
+<dd><p>If <code>TRUE</code>, return \(1 - \tilde d\) (near/accessible =
+high).</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -117,14 +123,14 @@ populations for <strong>Dr</strong> and the road/trail network for <strong>A</st
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="va">template</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  nrows <span class="op">=</span> <span class="fl">20</span>, ncols <span class="op">=</span> <span class="fl">20</span>, xmin <span class="op">=</span> <span class="fl">0</span>, xmax <span class="op">=</span> <span class="fl">2000</span>, ymin <span class="op">=</span> <span class="fl">0</span>, ymax <span class="op">=</span> <span class="fl">2000</span>,</span></span>
-<span class="r-in"><span>  crs <span class="op">=</span> <span class="st">"EPSG:32613"</span></span></span>
+<span class="r-in"><span>nrows <span class="op">=</span> <span class="fl">20</span>, ncols <span class="op">=</span> <span class="fl">20</span>, xmin <span class="op">=</span> <span class="fl">0</span>, xmax <span class="op">=</span> <span class="fl">2000</span>, ymin <span class="op">=</span> <span class="fl">0</span>, ymax <span class="op">=</span> <span class="fl">2000</span>,</span></span>
+<span class="r-in"><span>crs <span class="op">=</span> <span class="st">"EPSG:32613"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">friction</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/setValues.html" class="external-link">setValues</a></span><span class="op">(</span><span class="va">template</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/dimensions.html" class="external-link">ncell</a></span><span class="op">(</span><span class="va">template</span><span class="op">)</span>, <span class="fl">1</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">pops</span> <span class="op">&lt;-</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_as_sf.html" class="external-link">st_as_sf</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">500</span>, <span class="fl">1500</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">500</span>, <span class="fl">1500</span><span class="op">)</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">32613</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">500</span>, <span class="fl">1500</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">500</span>, <span class="fl">1500</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">32613</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">Dr</span> <span class="op">&lt;-</span> <span class="fu">cost_distance</span><span class="op">(</span><span class="va">friction</span>, <span class="va">pops</span>, invert <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="co"># accessible = high</span></span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>

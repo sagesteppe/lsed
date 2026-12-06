@@ -5,17 +5,19 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Subdivide oversized patches by suitability banding — band_subpatches"><meta name="description" content="Each patch larger than trig_ac acres is processed in four steps. Its cells are
-cut into fixed suitability bands on the raw surface. Same-band connected
-pieces are found. Sub-threshold pieces are snapped into their highest-band contiguous
-neighbour (snap_pieces). Any surviving unit above cap_cells is
-then geometrically capped (kcap). Patches at or below trig_ac
-pass through as a single unit. Units are numbered sequentially across all patches."><meta property="og:description" content="Each patch larger than trig_ac acres is processed in four steps. Its cells are
-cut into fixed suitability bands on the raw surface. Same-band connected
-pieces are found. Sub-threshold pieces are snapped into their highest-band contiguous
-neighbour (snap_pieces). Any surviving unit above cap_cells is
-then geometrically capped (kcap). Patches at or below trig_ac
-pass through as a single unit. Units are numbered sequentially across all patches."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Subdivide oversized patches by suitability banding — band_subpatches"><meta name="description" content="Each patch larger than trig_ac acres is processed in four steps. Its
+cells are cut into fixed suitability bands on the raw surface.
+Same-band connected pieces are found. Sub-threshold pieces are snapped into
+their highest-band contiguous neighbour (snap_pieces). Any
+surviving unit above cap_cells is then geometrically capped
+(kcap). Patches at or below trig_ac pass through as a
+single unit. Units are numbered sequentially across all patches."><meta property="og:description" content="Each patch larger than trig_ac acres is processed in four steps. Its
+cells are cut into fixed suitability bands on the raw surface.
+Same-band connected pieces are found. Sub-threshold pieces are snapped into
+their highest-band contiguous neighbour (snap_pieces). Any
+surviving unit above cap_cells is then geometrically capped
+(kcap). Patches at or below trig_ac pass through as a
+single unit. Units are numbered sequentially across all patches."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -53,12 +55,13 @@ pass through as a single unit. Units are numbered sequentially across all patche
     </div>
 
     <div class="ref-description section level2">
-    <p>Each patch larger than <code>trig_ac</code> acres is processed in four steps. Its cells are
-cut into fixed suitability <em>bands</em> on the raw surface. Same-band connected
-pieces are found. Sub-threshold pieces are snapped into their highest-band contiguous
-neighbour (<code><a href="snap_pieces.html">snap_pieces</a></code>). Any surviving unit above <code>cap_cells</code> is
-then geometrically capped (<code><a href="kcap.html">kcap</a></code>). Patches at or below <code>trig_ac</code>
-pass through as a single unit. Units are numbered sequentially across all patches.</p>
+    <p>Each patch larger than <code>trig_ac</code> acres is processed in four steps. Its
+cells are cut into fixed suitability <em>bands</em> on the raw surface.
+Same-band connected pieces are found. Sub-threshold pieces are snapped into
+their highest-band contiguous neighbour (<code><a href="snap_pieces.html">snap_pieces</a></code>). Any
+surviving unit above <code>cap_cells</code> is then geometrically capped
+(<code><a href="kcap.html">kcap</a></code>). Patches at or below <code>trig_ac</code> pass through as a
+single unit. Units are numbered sequentially across all patches.</p>
     </div>
 
     <div class="section level2">
@@ -89,14 +92,15 @@ pass through as a single unit. Units are numbered sequentially across all patche
 
 
 <dt id="arg-memb">memb<a class="anchor" aria-label="anchor" href="#arg-memb"></a></dt>
-<dd><p>Integer vector (same length as <code>cells</code>) of the parent patch id
-per suitable cell.</p></dd>
+<dd><p>Integer vector (same length as <code>cells</code>) of the parent patch
+id per suitable cell.</p></dd>
 
 
 <dt id="arg-pval">pval<a class="anchor" aria-label="anchor" href="#arg-pval"></a></dt>
 <dd><p>Numeric vector of probability values at the suitable cells,
-<strong>aligned to <code>cells</code></strong> (i.e. <code>pr[cells][, 1]</code>), not the whole
-surface. Reading only these cells avoids materialising the full raster.</p></dd>
+<strong>aligned to <code>cells</code></strong> (i.e. <code>pr[cells][, 1]</code>), not the
+whole surface. Reading only these cells avoids materialising the full
+raster.</p></dd>
 
 
 <dt id="arg-nc-nr">nc, nr<a class="anchor" aria-label="anchor" href="#arg-nc-nr"></a></dt>
@@ -108,12 +112,13 @@ surface. Reading only these cells avoids materialising the full raster.</p></dd>
 
 
 <dt id="arg-band-brks">band_brks<a class="anchor" aria-label="anchor" href="#arg-band-brks"></a></dt>
-<dd><p>Numeric band edges on the raw surface (length = n bands + 1),
-passed to <code>cut(right = FALSE)</code>.</p></dd>
+<dd><p>Numeric band edges on the raw surface (length = n bands +
+1), passed to <code>cut(right = FALSE)</code>.</p></dd>
 
 
 <dt id="arg-band-minac">band_minac<a class="anchor" aria-label="anchor" href="#arg-band-minac"></a></dt>
-<dd><p>Numeric per-band minimum size (acres) for <code><a href="snap_pieces.html">snap_pieces</a></code>.</p></dd>
+<dd><p>Numeric per-band minimum size (acres) for
+<code><a href="snap_pieces.html">snap_pieces</a></code>.</p></dd>
 
 
 <dt id="arg-trig-ac">trig_ac<a class="anchor" aria-label="anchor" href="#arg-trig-ac"></a></dt>
@@ -125,12 +130,14 @@ passed to <code>cut(right = FALSE)</code>.</p></dd>
 
 
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
-<dd><p>Base random seed. Each patch is seeded <code>seed + patch id</code>, so its
-split is reproducible and <strong>independent of patch order / core count</strong>.</p></dd>
+<dd><p>Base random seed. Each patch is seeded <code>seed + patch id</code>, so
+its split is reproducible and
+<strong>independent of patch order / core count</strong>.</p></dd>
 
 
 <dt id="arg-cores">cores<a class="anchor" aria-label="anchor" href="#arg-cores"></a></dt>
-<dd><p>Integer worker count for <code><a href="papply.html">papply</a></code> (<code>1</code> = serial).</p></dd>
+<dd><p>Integer worker count for <code><a href="papply.html">papply</a></code> (<code>1</code> =
+serial).</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -139,7 +146,8 @@ split is reproducible and <strong>independent of patch order / core count</stron
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="delineate_patches.html">delineate_patches</a></code>, <code><a href="snap_pieces.html">snap_pieces</a></code>, <code><a href="kcap.html">kcap</a></code></p></div>
+    <div class="dont-index"><p><code><a href="delineate_patches.html">delineate_patches</a></code>, <code><a href="snap_pieces.html">snap_pieces</a></code>,
+  <code><a href="kcap.html">kcap</a></code></p></div>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

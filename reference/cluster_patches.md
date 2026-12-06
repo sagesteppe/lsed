@@ -35,11 +35,11 @@ The unit centroids as sf points with a `cluster` id column.
 ``` r
 # \donttest{
 pts <- sf::st_as_sf(
-  data.frame(
-    lon = c(-105.55, -105.54, -105.20),
-    lat = c(39.05, 39.06, 39.30)
-  ),
-  coords = c("lon", "lat"), crs = 4326
+data.frame(
+lon = c(-105.55, -105.54, -105.20),
+lat = c(39.05, 39.06, 39.30)
+),
+coords = c("lon", "lat"), crs = 4326
 )
 # the two nearby points share a cluster; the far one is its own
 cluster_patches(pts, eps_km = 5, crs = 32613)

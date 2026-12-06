@@ -40,7 +40,7 @@ Scalar average precision.
 ## Examples
 
 ``` r
-# average precision implied by a binormal ROC (separation mu = 1.5) at 5% prevalence
+# average precision implied by a binormal ROC (mu = 1.5) at 5% prevalence
 ap_binormal(mu = 1.5, pi = 0.05)
 #> [1] 0.3358187
 ```

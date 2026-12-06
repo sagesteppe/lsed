@@ -5,23 +5,23 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Delineate patches by marker-controlled watershed — delineate_patches"><meta name="description" content="Binarise pr at sens_spec, then split the suitable network with a
-marker-controlled watershed on the inverted surface. High-probability cores
-become pits. Necks shallower than delta are merged by depression filling, and
-the surviving pits seed the watershed. Suitable cells that drain off-mask (small
-patches with no interior pit) keep an identity through a rook's-case (4-connected)
-component fallback, so none are dropped at this stage. Patches at or below
-min_area m^2 are then removed as un-surveyable slivers. Watershed
-intermediates are written to rdir so a partial re-run can reuse finished
-steps."><meta property="og:description" content="Binarise pr at sens_spec, then split the suitable network with a
-marker-controlled watershed on the inverted surface. High-probability cores
-become pits. Necks shallower than delta are merged by depression filling, and
-the surviving pits seed the watershed. Suitable cells that drain off-mask (small
-patches with no interior pit) keep an identity through a rook's-case (4-connected)
-component fallback, so none are dropped at this stage. Patches at or below
-min_area m^2 are then removed as un-surveyable slivers. Watershed
-intermediates are written to rdir so a partial re-run can reuse finished
-steps."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Delineate patches by marker-controlled watershed — delineate_patches"><meta name="description" content="Binarise pr at sens_spec, then split the suitable network with
+a marker-controlled watershed on the inverted surface.
+High-probability cores become pits. Necks shallower than delta are
+merged by depression filling, and the surviving pits seed the watershed.
+Suitable cells that drain off-mask (small patches with no interior pit) keep
+an identity through a rook's-case (4-connected) component fallback, so none
+are dropped at this stage. Patches at or below min_area m^2 are then
+removed as un-surveyable slivers. Watershed intermediates are written to
+rdir so a partial re-run can reuse finished steps."><meta property="og:description" content="Binarise pr at sens_spec, then split the suitable network with
+a marker-controlled watershed on the inverted surface.
+High-probability cores become pits. Necks shallower than delta are
+merged by depression filling, and the surviving pits seed the watershed.
+Suitable cells that drain off-mask (small patches with no interior pit) keep
+an identity through a rook's-case (4-connected) component fallback, so none
+are dropped at this stage. Patches at or below min_area m^2 are then
+removed as un-surveyable slivers. Watershed intermediates are written to
+rdir so a partial re-run can reuse finished steps."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -59,15 +59,15 @@ steps."><meta property="og:image" content="https://sagesteppe.github.io/lsed/log
     </div>
 
     <div class="ref-description section level2">
-    <p>Binarise <code>pr</code> at <code>sens_spec</code>, then split the suitable network with a
-marker-controlled watershed on the <em>inverted</em> surface. High-probability cores
-become pits. Necks shallower than <code>delta</code> are merged by depression filling, and
-the surviving pits seed the watershed. Suitable cells that drain off-mask (small
-patches with no interior pit) keep an identity through a rook's-case (4-connected)
-component fallback, so none are dropped at this stage. Patches at or below
-<code>min_area</code> m^2 are then removed as un-surveyable slivers. Watershed
-intermediates are written to <code>rdir</code> so a partial re-run can reuse finished
-steps.</p>
+    <p>Binarise <code>pr</code> at <code>sens_spec</code>, then split the suitable network with
+a marker-controlled watershed on the <em>inverted</em> surface.
+High-probability cores become pits. Necks shallower than <code>delta</code> are
+merged by depression filling, and the surviving pits seed the watershed.
+Suitable cells that drain off-mask (small patches with no interior pit) keep
+an identity through a rook's-case (4-connected) component fallback, so none
+are dropped at this stage. Patches at or below <code>min_area</code> m^2 are then
+removed as un-surveyable slivers. Watershed intermediates are written to
+<code>rdir</code> so a partial re-run can reuse finished steps.</p>
     </div>
 
     <div class="section level2">
@@ -80,7 +80,8 @@ steps.</p>
 
 
 <dl><dt id="arg-pr">pr<a class="anchor" aria-label="anchor" href="#arg-pr"></a></dt>
-<dd><p>A <span class="pkg">terra</span> <code>SpatRaster</code> of predicted probability (one layer).</p></dd>
+<dd><p>A <span class="pkg">terra</span> <code>SpatRaster</code> of predicted probability (one
+layer).</p></dd>
 
 
 <dt id="arg-sens-spec">sens_spec<a class="anchor" aria-label="anchor" href="#arg-sens-spec"></a></dt>
@@ -89,8 +90,9 @@ steps.</p>
 
 
 <dt id="arg-delta">delta<a class="anchor" aria-label="anchor" href="#arg-delta"></a></dt>
-<dd><p>Prominence (minimum neck depth, probability units) below which two
-cores are merged rather than split. Passed to <code>wbt_fill_depressions(max_depth=)</code>.</p></dd>
+<dd><p>Prominence (minimum neck depth, probability units) below which
+two cores are merged rather than split. Passed to
+<code>wbt_fill_depressions(max_depth=)</code>.</p></dd>
 
 
 <dt id="arg-min-area">min_area<a class="anchor" aria-label="anchor" href="#arg-min-area"></a></dt>
@@ -98,12 +100,14 @@ cores are merged rather than split. Passed to <code>wbt_fill_depressions(max_dep
 
 
 <dt id="arg-rdir">rdir<a class="anchor" aria-label="anchor" href="#arg-rdir"></a></dt>
-<dd><p>Directory for the watershed intermediate rasters (dem/fill/sink/pntr/seg).</p></dd>
+<dd><p>Directory for the watershed intermediate rasters
+(dem/fill/sink/pntr/seg).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A <code>SpatRaster</code> of integer patch ids (<code>NA</code> off-patch), aligned to <code>pr</code>.</p>
+    <p>A <code>SpatRaster</code> of integer patch ids (<code>NA</code> off-patch),
+  aligned to <code>pr</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

@@ -68,10 +68,10 @@
 
 
 <dt id="arg-newdata">newdata<a class="anchor" aria-label="anchor" href="#arg-newdata"></a></dt>
-<dd><p>Where to predict, as an <code>sf</code> point layer or a <code>terra</code>
-<code>SpatRaster</code> template (non-<code>NA</code> cell centres are used and a raster is
-returned). Keep raster templates coarse, because kriging every cell of a fine grid
-is expensive.</p></dd>
+<dd><p>Where to predict, as an <code>sf</code> point layer or a
+<code>terra</code> <code>SpatRaster</code> template (non-<code>NA</code> cell centres are
+used and a raster is returned). Keep raster templates coarse, because
+kriging every cell of a fine grid is expensive.</p></dd>
 
 
 <dt id="arg-resid">resid<a class="anchor" aria-label="anchor" href="#arg-resid"></a></dt>
@@ -79,12 +79,13 @@ is expensive.</p></dd>
 
 
 <dt id="arg-model">model<a class="anchor" aria-label="anchor" href="#arg-model"></a></dt>
-<dd><p>A fitted variogram model (e.g. <code>residual_variogram()$model</code>).</p></dd>
+<dd><p>A fitted variogram model (e.g.
+<code>residual_variogram()$model</code>).</p></dd>
 
 
 <dt id="arg-aoa">aoa<a class="anchor" aria-label="anchor" href="#arg-aoa"></a></dt>
-<dd><p>Area of applicability restricting where the correction is produced. Use a
-<code>SpatRaster</code> dissimilarity-index surface (in-AOA where
+<dd><p>Area of applicability restricting where the correction is
+produced. Use a <code>SpatRaster</code> dissimilarity-index surface (in-AOA where
 <code>di &lt;= aoa_thresh</code>) or an <code>sf</code>/<code>SpatVector</code> polygon (see
 <code>restrict_to_aoa</code>). <code>NULL</code> predicts everywhere in <code>newdata</code>.</p></dd>
 
@@ -99,9 +100,10 @@ is expensive.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p><code>newdata</code> with the kriged correction (<code>var1.pred</code>) and variance
-  (<code>var1.var</code>). A <code>SpatRaster</code> of both is returned when <code>newdata</code> is a
-  raster. Locations outside <code>aoa</code> are dropped (points) or <code>NA</code> (raster).</p>
+    <p><code>newdata</code> with the kriged correction (<code>var1.pred</code>) and
+  variance (<code>var1.var</code>). A <code>SpatRaster</code> of both is returned when
+  <code>newdata</code> is a raster. Locations outside <code>aoa</code> are dropped
+  (points) or <code>NA</code> (raster).</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

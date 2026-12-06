@@ -6,14 +6,14 @@
     }
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Fetch the OSM access network (roads + trails) for a domain — osm_access"><meta name="description" content="A convenience fetcher for the A (accessibility) and C
-(complementarity) terms. It pulls the OpenStreetMap highway network inside a bounding
-box from an Overpass endpoint. It returns the network as sf lines, ready to
-pass as sources to cost_distance. OpenTrailMap and similar
-viewers are just renderers of this same OSM data."><meta property="og:description" content="A convenience fetcher for the A (accessibility) and C
-(complementarity) terms. It pulls the OpenStreetMap highway network inside a bounding
-box from an Overpass endpoint. It returns the network as sf lines, ready to
-pass as sources to cost_distance. OpenTrailMap and similar
-viewers are just renderers of this same OSM data."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+(complementarity) terms. It pulls the OpenStreetMap highway network inside a
+bounding box from an Overpass endpoint. It returns the network as sf
+lines, ready to pass as sources to cost_distance.
+OpenTrailMap and similar viewers are just renderers of this same OSM data."><meta property="og:description" content="A convenience fetcher for the A (accessibility) and C
+(complementarity) terms. It pulls the OpenStreetMap highway network inside a
+bounding box from an Overpass endpoint. It returns the network as sf
+lines, ready to pass as sources to cost_distance.
+OpenTrailMap and similar viewers are just renderers of this same OSM data."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -52,10 +52,10 @@ viewers are just renderers of this same OSM data."><meta property="og:image" con
 
     <div class="ref-description section level2">
     <p>A convenience fetcher for the <strong>A</strong> (accessibility) and <strong>C</strong>
-(complementarity) terms. It pulls the OpenStreetMap highway network inside a bounding
-box from an Overpass endpoint. It returns the network as <span class="pkg">sf</span> lines, ready to
-pass as <code>sources</code> to <code><a href="cost_distance.html">cost_distance</a></code>. OpenTrailMap and similar
-viewers are just renderers of this same OSM data.</p>
+(complementarity) terms. It pulls the OpenStreetMap highway network inside a
+bounding box from an Overpass endpoint. It returns the network as <span class="pkg">sf</span>
+lines, ready to pass as <code>sources</code> to <code><a href="cost_distance.html">cost_distance</a></code>.
+OpenTrailMap and similar viewers are just renderers of this same OSM data.</p>
     </div>
 
     <div class="section level2">
@@ -84,31 +84,31 @@ viewers are just renderers of this same OSM data.</p>
 
 
 <dl><dt id="arg-bbox">bbox<a class="anchor" aria-label="anchor" href="#arg-bbox"></a></dt>
-<dd><p>The domain, as an <span class="pkg">sf</span>/<span class="pkg">terra</span> object (its extent is used) or a
-numeric <code>c(xmin, ymin, xmax, ymax)</code> in lon/lat (EPSG:4326).</p></dd>
+<dd><p>The domain, as an <span class="pkg">sf</span>/<span class="pkg">terra</span> object (its extent is
+used) or a numeric <code>c(xmin, ymin, xmax, ymax)</code> in lon/lat (EPSG:4326).</p></dd>
 
 
 <dt id="arg-crs">crs<a class="anchor" aria-label="anchor" href="#arg-crs"></a></dt>
-<dd><p>Output CRS (anything <code><a href="https://r-spatial.github.io/sf/reference/st_crs.html" class="external-link">sf::st_crs</a></code> accepts). Defaults to the input
-object's CRS, else lon/lat.</p></dd>
+<dd><p>Output CRS (anything <code><a href="https://r-spatial.github.io/sf/reference/st_crs.html" class="external-link">sf::st_crs</a></code> accepts). Defaults to the
+input object's CRS, else lon/lat.</p></dd>
 
 
 <dt id="arg-roads-trails">roads, trails<a class="anchor" aria-label="anchor" href="#arg-roads-trails"></a></dt>
-<dd><p>OSM <code>highway</code> values to treat as each class. The returned
-lines carry a <code>class</code> column ("road"/"trail"). Set either to
+<dd><p>OSM <code>highway</code> values to treat as each class. The
+returned lines carry a <code>class</code> column ("road"/"trail"). Set either to
 <code>character(0)</code> to skip it.</p></dd>
 
 
 <dt id="arg-path">path<a class="anchor" aria-label="anchor" href="#arg-path"></a></dt>
-<dd><p>File to write the merged network to (GeoPackage). <code>NULL</code> (default)
-writes <code>osm_access.gpkg</code> in the working directory.</p></dd>
+<dd><p>File to write the merged network to (GeoPackage). <code>NULL</code>
+(default) writes <code>osm_access.gpkg</code> in the working directory.</p></dd>
 
 
 <dt id="arg-cache-dir">cache_dir<a class="anchor" aria-label="anchor" href="#arg-cache-dir"></a></dt>
-<dd><p>Directory for per-tile checkpoints (one <code>.rds</code> per tile).
-<code>NULL</code> (default) uses a folder named after <code>path</code> beside it. Existing
-tiles here are reused unless <code>overwrite = TRUE</code>. Delete it to force a fresh
-pull.</p></dd>
+<dd><p>Directory for per-tile checkpoints (one <code>.rds</code> per
+tile). <code>NULL</code> (default) uses a folder named after <code>path</code> beside
+it. Existing tiles here are reused unless <code>overwrite = TRUE</code>. Delete
+it to force a fresh pull.</p></dd>
 
 
 <dt id="arg-overwrite">overwrite<a class="anchor" aria-label="anchor" href="#arg-overwrite"></a></dt>
@@ -116,30 +116,30 @@ pull.</p></dd>
 
 
 <dt id="arg-endpoint">endpoint<a class="anchor" aria-label="anchor" href="#arg-endpoint"></a></dt>
-<dd><p>Overpass API URL (default the public instance). Override it for your
-own.</p></dd>
+<dd><p>Overpass API URL (default the public instance). Override it
+for your own.</p></dd>
 
 
 <dt id="arg-contact">contact<a class="anchor" aria-label="anchor" href="#arg-contact"></a></dt>
-<dd><p>Optional contact string appended to the User-Agent (opt-in, e.g. a
-project URL or email you choose to share). <code>NULL</code> sends none.</p></dd>
+<dd><p>Optional contact string appended to the User-Agent (opt-in,
+e.g. a project URL or email you choose to share). <code>NULL</code> sends none.</p></dd>
 
 
 <dt id="arg-tiles">tiles<a class="anchor" aria-label="anchor" href="#arg-tiles"></a></dt>
-<dd><p>Split the bbox into a <code>tiles</code> x <code>tiles</code> grid of requests
-(default <code>1</code>).</p></dd>
+<dd><p>Split the bbox into a <code>tiles</code> x <code>tiles</code> grid of
+requests (default <code>1</code>).</p></dd>
 
 
 <dt id="arg-exclude">exclude<a class="anchor" aria-label="anchor" href="#arg-exclude"></a></dt>
-<dd><p>Optional geometry (<span class="pkg">sf</span>/<span class="pkg">sfc</span>, any CRS) of ground already
-covered elsewhere. Any tile falling <em>entirely</em> within it is skipped and never
-fetched, so overlapping pulls don't re-query the API. Its benefit grows as tiles
-shrink toward the excluded regions' size.</p></dd>
+<dd><p>Optional geometry (<span class="pkg">sf</span>/<span class="pkg">sfc</span>, any CRS) of ground
+already covered elsewhere. Any tile falling <em>entirely</em> within it is
+skipped and never fetched, so overlapping pulls don't re-query the API. Its
+benefit grows as tiles shrink toward the excluded regions' size.</p></dd>
 
 
 <dt id="arg-pause">pause<a class="anchor" aria-label="anchor" href="#arg-pause"></a></dt>
-<dd><p>Minimum seconds between requests (default <code>1</code>). It is also the base
-of the retry backoff.</p></dd>
+<dd><p>Minimum seconds between requests (default <code>1</code>). It is also
+the base of the retry backoff.</p></dd>
 
 
 <dt id="arg-max-tries">max_tries<a class="anchor" aria-label="anchor" href="#arg-max-tries"></a></dt>
@@ -147,36 +147,38 @@ of the retry backoff.</p></dd>
 
 
 <dt id="arg-timeout">timeout<a class="anchor" aria-label="anchor" href="#arg-timeout"></a></dt>
-<dd><p>Overpass server-side <code>[timeout:]</code> seconds (default <code>50</code>).</p></dd>
+<dd><p>Overpass server-side <code>[timeout:]</code> seconds (default
+<code>50</code>).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>An <span class="pkg">sf</span> object of <code>LINESTRING</code>s with <code>osm_id</code>, <code>highway</code>
-  and <code>class</code> columns, in <code>crs</code>. The attributes are <code>timestamp</code> (OSM
-  base time) and <code>path</code> (where it was written). Pass it straight to
-  <code><a href="cost_distance.html">cost_distance</a></code> as <code>sources</code>.</p>
+    <p>An <span class="pkg">sf</span> object of <code>LINESTRING</code>s with <code>osm_id</code>,
+  <code>highway</code> and <code>class</code> columns, in <code>crs</code>. The attributes are
+  <code>timestamp</code> (OSM base time) and <code>path</code> (where it was written).
+  Pass it straight to <code><a href="cost_distance.html">cost_distance</a></code> as <code>sources</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p><strong>Be a good citizen.</strong> Public Overpass instances are a shared, volunteer-run
-resource with a tight usage policy. This helper makes only modest promises and
-tries to behave:</p><ul><li><p><strong>Batches</strong> a large domain into <code>tiles</code>^2 smaller queries rather
-    than one giant one.</p></li>
-<li><p><strong>Checkpoints</strong> every tile to <code>cache_dir</code> the moment it returns. On
-    a re-run it <strong>skips</strong> any tile already cached, so an interrupted or retried
-    pull resumes instead of re-hammering the API.</p></li>
-<li><p><strong>Breathes</strong> between calls (<code>req_throttle</code>) and <strong>backs off</strong>
-    exponentially on transient failures / rate limits (429/502/503/504, honouring
-    any <code>Retry-After</code>).</p></li>
-<li><p>Sends a plain <strong>User-Agent</strong> and never your identity. If you have a
-    contact address you are willing to share per OSM etiquette, pass it in
-    <code>contact</code>. It is <em>opt-in</em> and never read from your session.</p></li>
-</ul><p>For large requests, run your <strong>own Overpass instance</strong> (or a provider you have
-an account with) and point <code>endpoint</code> at it. Do not hammer the public API.</p>
+    <p><strong>Be a good citizen.</strong> Public Overpass instances are a shared,
+volunteer-run resource with a tight usage policy. This helper makes only
+modest promises and tries to behave:</p><ul><li><p><strong>Batches</strong> a large domain into <code>tiles</code>^2 smaller queries
+  rather than one giant one.</p></li>
+<li><p><strong>Checkpoints</strong> every tile to <code>cache_dir</code> the moment it
+  returns. On a re-run it <strong>skips</strong> any tile already cached, so an
+  interrupted or retried pull resumes instead of re-hammering the API.</p></li>
+<li><p><strong>Breathes</strong> between calls (<code>req_throttle</code>) and
+  <strong>backs off</strong> exponentially on transient failures / rate limits
+  (429/502/503/504, honouring any <code>Retry-After</code>).</p></li>
+<li><p>Sends a plain <strong>User-Agent</strong> and never your identity. If you have
+  a contact address you are willing to share per OSM etiquette, pass it in
+  <code>contact</code>. It is <em>opt-in</em> and never read from your session.</p></li>
+</ul><p>For large requests, run your <strong>own Overpass instance</strong> (or a provider
+you have an account with) and point <code>endpoint</code> at it. Do not hammer the
+public API.</p>
 <p>Data is \(\copyright\) OpenStreetMap contributors, under the <strong>ODbL</strong>.
-Attribute it. Snapshot the result (the <code>timestamp</code> attribute records the OSM
-base time) so analyses stay reproducible as OSM changes.</p>
+Attribute it. Snapshot the result (the <code>timestamp</code> attribute records the
+OSM base time) so analyses stay reproducible as OSM changes.</p>
     </div>
 
     <div class="section level2">

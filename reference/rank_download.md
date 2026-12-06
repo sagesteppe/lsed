@@ -86,8 +86,8 @@ calculation reads files, not live APIs.
 ``` r
 if (FALSE) { # \dontrun{
 pts <- sf::st_as_sf(
-  data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
-  coords = c("lon", "lat"), crs = 4326
+data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
+coords = c("lon", "lat"), crs = 4326
 )
 office <- c(-105.52, 39.02) # trip origin (lon, lat)
 # pulls GBIF records + the OSM network in parallel; writes both GeoPackages

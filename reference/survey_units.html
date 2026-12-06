@@ -6,26 +6,26 @@
     }
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Delineate survey units end to end — survey_units"><meta name="description" content="One call runs the whole pipeline,
-watershed -&amp;gt; patches -&amp;gt; subdivide -&amp;gt; attributes -&amp;gt; polygons. It binarises
-and delineates patches (delineate_patches). It then subdivides each
-oversized patch by the chosen lever (method = &quot;band&quot; -&amp;gt;
-band_subpatches, method = &quot;kmeans&quot; -&amp;gt;
+watershed -&amp;gt; patches -&amp;gt; subdivide -&amp;gt; attributes -&amp;gt; polygons. It
+binarises and delineates patches (delineate_patches). It then
+subdivides each oversized patch by the chosen lever (method = &quot;band&quot;
+-&amp;gt; band_subpatches, method = &quot;kmeans&quot; -&amp;gt;
 cap_subpatches). It scores per-unit and per-patch probability
-(unit_prob), occupancy (a single point overlay), acreage, priority
-band, and an optional AOA tag. It returns both the patch- and unit-level results plus
-a one-row summary. Only the suitable cells are ever read into memory (via
-terra::cells + indexed reads), so peak memory scales with the suitable set,
-not the landscape."><meta property="og:description" content="One call runs the whole pipeline,
-watershed -&amp;gt; patches -&amp;gt; subdivide -&amp;gt; attributes -&amp;gt; polygons. It binarises
-and delineates patches (delineate_patches). It then subdivides each
-oversized patch by the chosen lever (method = &quot;band&quot; -&amp;gt;
-band_subpatches, method = &quot;kmeans&quot; -&amp;gt;
+(unit_prob), occupancy (a single point overlay), acreage,
+priority band, and an optional AOA tag. It returns both the patch- and
+unit-level results plus a one-row summary. Only the suitable cells
+are ever read into memory (via terra::cells + indexed reads), so peak
+memory scales with the suitable set, not the landscape."><meta property="og:description" content="One call runs the whole pipeline,
+watershed -&amp;gt; patches -&amp;gt; subdivide -&amp;gt; attributes -&amp;gt; polygons. It
+binarises and delineates patches (delineate_patches). It then
+subdivides each oversized patch by the chosen lever (method = &quot;band&quot;
+-&amp;gt; band_subpatches, method = &quot;kmeans&quot; -&amp;gt;
 cap_subpatches). It scores per-unit and per-patch probability
-(unit_prob), occupancy (a single point overlay), acreage, priority
-band, and an optional AOA tag. It returns both the patch- and unit-level results plus
-a one-row summary. Only the suitable cells are ever read into memory (via
-terra::cells + indexed reads), so peak memory scales with the suitable set,
-not the landscape."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+(unit_prob), occupancy (a single point overlay), acreage,
+priority band, and an optional AOA tag. It returns both the patch- and
+unit-level results plus a one-row summary. Only the suitable cells
+are ever read into memory (via terra::cells + indexed reads), so peak
+memory scales with the suitable set, not the landscape."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -64,16 +64,16 @@ not the landscape."><meta property="og:image" content="https://sagesteppe.github
 
     <div class="ref-description section level2">
     <p>One call runs the whole pipeline,
-<strong>watershed -&gt; patches -&gt; subdivide -&gt; attributes -&gt; polygons</strong>. It binarises
-and delineates patches (<code><a href="delineate_patches.html">delineate_patches</a></code>). It then subdivides each
-oversized patch by the chosen lever (<code>method = "band"</code> -&gt;
-<code><a href="band_subpatches.html">band_subpatches</a></code>, <code>method = "kmeans"</code> -&gt;
+<strong>watershed -&gt; patches -&gt; subdivide -&gt; attributes -&gt; polygons</strong>. It
+binarises and delineates patches (<code><a href="delineate_patches.html">delineate_patches</a></code>). It then
+subdivides each oversized patch by the chosen lever (<code>method = "band"</code>
+-&gt; <code><a href="band_subpatches.html">band_subpatches</a></code>, <code>method = "kmeans"</code> -&gt;
 <code><a href="cap_subpatches.html">cap_subpatches</a></code>). It scores per-unit and per-patch probability
-(<code><a href="unit_prob.html">unit_prob</a></code>), occupancy (a single point overlay), acreage, priority
-band, and an optional AOA tag. It returns both the patch- and unit-level results plus
-a one-row summary. Only the <strong>suitable</strong> cells are ever read into memory (via
-<code><a href="https://rspatial.github.io/terra/reference/cells.html" class="external-link">terra::cells</a></code> + indexed reads), so peak memory scales with the suitable set,
-not the landscape.</p>
+(<code><a href="unit_prob.html">unit_prob</a></code>), occupancy (a single point overlay), acreage,
+priority band, and an optional AOA tag. It returns both the patch- and
+unit-level results plus a one-row summary. Only the <strong>suitable</strong> cells
+are ever read into memory (via <code><a href="https://rspatial.github.io/terra/reference/cells.html" class="external-link">terra::cells</a></code> + indexed reads), so peak
+memory scales with the suitable set, not the landscape.</p>
     </div>
 
     <div class="section level2">
@@ -110,8 +110,8 @@ not the landscape.</p>
 
 
 <dt id="arg-occ-pts">occ_pts<a class="anchor" aria-label="anchor" href="#arg-occ-pts"></a></dt>
-<dd><p>Occurrence points, as a <code>SpatVector</code> or a path to one (same CRS
-as <code>pr</code>).</p></dd>
+<dd><p>Occurrence points, as a <code>SpatVector</code> or a path to one
+(same CRS as <code>pr</code>).</p></dd>
 
 
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
@@ -120,19 +120,23 @@ as <code>pr</code>).</p></dd>
 
 
 <dt id="arg-sens-spec-delta-min-area">sens_spec, delta, min_area<a class="anchor" aria-label="anchor" href="#arg-sens-spec-delta-min-area"></a></dt>
-<dd><p>Patch delineation thresholds (see <code><a href="delineate_patches.html">delineate_patches</a></code>).</p></dd>
+<dd><p>Patch delineation thresholds (see
+<code><a href="delineate_patches.html">delineate_patches</a></code>).</p></dd>
 
 
 <dt id="arg-band-brks-band-minac-trig-ac-maxcap-ac">band_brks, band_minac, trig_ac, maxcap_ac<a class="anchor" aria-label="anchor" href="#arg-band-brks-band-minac-trig-ac-maxcap-ac"></a></dt>
-<dd><p>Banding-lever parameters (see <code><a href="band_subpatches.html">band_subpatches</a></code>).</p></dd>
+<dd><p>Banding-lever parameters (see
+<code><a href="band_subpatches.html">band_subpatches</a></code>).</p></dd>
 
 
 <dt id="arg-max-area-ac">max_area_ac<a class="anchor" aria-label="anchor" href="#arg-max-area-ac"></a></dt>
-<dd><p>K-means-lever cap in acres (see <code><a href="cap_subpatches.html">cap_subpatches</a></code>).</p></dd>
+<dd><p>K-means-lever cap in acres (see
+<code><a href="cap_subpatches.html">cap_subpatches</a></code>).</p></dd>
 
 
 <dt id="arg-aoa-di">aoa_di<a class="anchor" aria-label="anchor" href="#arg-aoa-di"></a></dt>
-<dd><p>Optional DI surface (<code>SpatRaster</code> or path) for the AOA tag. <code>NULL</code> skips it.</p></dd>
+<dd><p>Optional DI surface (<code>SpatRaster</code> or path) for the AOA
+tag. <code>NULL</code> skips it.</p></dd>
 
 
 <dt id="arg-aoa-thresh">aoa_thresh<a class="anchor" aria-label="anchor" href="#arg-aoa-thresh"></a></dt>
@@ -140,17 +144,20 @@ as <code>pr</code>).</p></dd>
 
 
 <dt id="arg-aoa-mask">aoa_mask<a class="anchor" aria-label="anchor" href="#arg-aoa-mask"></a></dt>
-<dd><p>Optional binary AOA mask (<code>SpatRaster</code> or path; 1 = in, 0 = out)
-for the AOA tag, used instead of <code>aoa_di</code> when the AOA is already thresholded.
-Do not pass a mask as <code>aoa_di</code>: its 0s would be read as low DI, i.e. in-domain.</p></dd>
+<dd><p>Optional binary AOA mask (<code>SpatRaster</code> or path; 1 = in,
+0 = out) for the AOA tag, used instead of <code>aoa_di</code> when the AOA is
+already thresholded. Do not pass a mask as <code>aoa_di</code>: its 0s would be
+read as low DI, i.e. in-domain.</p></dd>
 
 
 <dt id="arg-work-dir">work_dir<a class="anchor" aria-label="anchor" href="#arg-work-dir"></a></dt>
-<dd><p>Directory for the watershed intermediate rasters (defaults to a temp dir).</p></dd>
+<dd><p>Directory for the watershed intermediate rasters (defaults to
+a temp dir).</p></dd>
 
 
 <dt id="arg-cache-dir">cache_dir<a class="anchor" aria-label="anchor" href="#arg-cache-dir"></a></dt>
-<dd><p>Optional directory to memoise the patch/unit rasters. <code>NULL</code> disables it.</p></dd>
+<dd><p>Optional directory to memoise the patch/unit rasters.
+<code>NULL</code> disables it.</p></dd>
 
 
 <dt id="arg-out-gpkg">out_gpkg<a class="anchor" aria-label="anchor" href="#arg-out-gpkg"></a></dt>
@@ -163,26 +170,29 @@ Do not pass a mask as <code>aoa_di</code>: its 0s would be read as low DI, i.e. 
 
 
 <dt id="arg-cores">cores<a class="anchor" aria-label="anchor" href="#arg-cores"></a></dt>
-<dd><p>Integer worker count for the per-patch subdivision (<code>1</code> = serial).
-Output is identical for any core count, so <code>cores</code> only affects speed, not
-the result or the cache. Forks via <span class="pkg">parallel</span>, and runs serially on Windows.</p></dd>
+<dd><p>Integer worker count for the per-patch subdivision (<code>1</code> =
+serial). Output is identical for any core count, so <code>cores</code> only
+affects speed, not the result or the cache. Forks via <span class="pkg">parallel</span>, and
+runs serially on Windows.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A list with <code>patch_raster</code> and <code>unit_raster</code> (<code>SpatRaster</code>s),
-  <code>patches</code> and <code>units</code> (per-patch and per-unit attribute tables),
-  <code>polygons</code> (unit <code>SpatVector</code>), and <code>summary</code> (one-row data.frame).</p>
+    <p>A list with <code>patch_raster</code> and <code>unit_raster</code>
+  (<code>SpatRaster</code>s), <code>patches</code> and <code>units</code> (per-patch and
+  per-unit attribute tables), <code>polygons</code> (unit <code>SpatVector</code>), and
+  <code>summary</code> (one-row data.frame).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Heavy steps are memoised when <code>cache_dir</code> is set. The patch raster, the unit
-raster, and (when <code>out_gpkg</code> is given) the polygons are reused unless a
-signature of the inputs changes.</p>
+    <p>Heavy steps are memoised when <code>cache_dir</code> is set. The patch raster, the
+unit raster, and (when <code>out_gpkg</code> is given) the polygons are reused
+unless a signature of the inputs changes.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="delineate_patches.html">delineate_patches</a></code>, <code><a href="band_subpatches.html">band_subpatches</a></code>, <code><a href="cap_subpatches.html">cap_subpatches</a></code></p></div>
+    <div class="dont-index"><p><code><a href="delineate_patches.html">delineate_patches</a></code>, <code><a href="band_subpatches.html">band_subpatches</a></code>,
+  <code><a href="cap_subpatches.html">cap_subpatches</a></code></p></div>
     </div>
 
     <div class="section level2">

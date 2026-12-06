@@ -98,9 +98,9 @@ Run on the augmented graph returned by
 if (FALSE) { # \dontrun{
 acc <- accessibility(lines, units, origins = office)
 complementarity(
-  net = acc$net,
-  patch_nodes = acc$patch_nodes,
-  areas = c(40, 60) # unit areas in acres
+net = acc$net,
+patch_nodes = acc$patch_nodes,
+areas = c(40, 60) # unit areas in acres
 )
 } # }
 ```

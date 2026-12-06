@@ -99,12 +99,12 @@ vertex names, for reuse by
 if (FALSE) { # \dontrun{
 lines <- osm_access(c(-105.6, 39.0, -105.4, 39.2), crs = 32613)
 units <- sf::st_as_sf(
-  data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
-  coords = c("lon", "lat"), crs = 4326
+data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
+coords = c("lon", "lat"), crs = 4326
 )
 office <- sf::st_as_sf(
-  data.frame(lon = -105.52, lat = 39.02),
-  coords = c("lon", "lat"), crs = 4326
+data.frame(lon = -105.52, lat = 39.02),
+coords = c("lon", "lat"), crs = 4326
 )
 acc <- accessibility(lines, units, origins = office)
 acc$patches[, c("access_hr", "A")]

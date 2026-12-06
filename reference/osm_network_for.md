@@ -113,8 +113,8 @@ A list with `network` (merged sf lines, deduped), `origin` (sf point in
 ``` r
 if (FALSE) { # \dontrun{
 pts <- sf::st_as_sf(
-  data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
-  coords = c("lon", "lat"), crs = 4326
+data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
+coords = c("lon", "lat"), crs = 4326
 )
 office <- c(-105.52, 39.02) # trip origin (lon, lat)
 net <- osm_network_for(pts, office, crs = 32613)

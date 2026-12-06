@@ -75,8 +75,8 @@ An integer `SpatRaster` of movement cost (minimum 1).
 ``` r
 # \donttest{
 template <- terra::rast(
-  nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
-  crs = "EPSG:32613"
+nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
+crs = "EPSG:32613"
 )
 set.seed(1)
 suit <- terra::setValues(template, runif(terra::ncell(template)))

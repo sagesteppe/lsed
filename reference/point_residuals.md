@@ -41,13 +41,13 @@ point_residuals(points, observed, predicted, layer = 1)
 ``` r
 set.seed(1)
 pts <- sf::st_as_sf(
-  data.frame(
-    lon = runif(20, -105.6, -105.5), lat = runif(20, 39.0, 39.1),
-    observed = rbinom(20, 1, 0.3), p = runif(20)
-  ),
-  coords = c("lon", "lat"), crs = 4326
+data.frame(
+lon = runif(20, -105.6, -105.5), lat = runif(20, 39.0, 39.1),
+observed = rbinom(20, 1, 0.3), p = runif(20)
+),
+coords = c("lon", "lat"), crs = 4326
 )
-# `predicted` here is a column; it can also be a SpatRaster or a numeric vector
+# `predicted` can also be a SpatRaster or a numeric vector
 head(point_residuals(pts, observed = "observed", predicted = "p"))
 #> Simple feature collection with 6 features and 4 fields
 #> Geometry type: POINT

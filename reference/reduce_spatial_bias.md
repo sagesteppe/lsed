@@ -128,12 +128,15 @@ g <- expand.grid(x = seq(0, 900, 100), y = seq(0, 900, 100))
 d <- as.matrix(dist(g))
 set.seed(1)
 g$resid <- as.numeric(
-  t(chol(exp(-d / 250) + diag(0.02, nrow(g)))) %*% rnorm(nrow(g))
+t(chol(exp(-d / 250) + diag(0.02, nrow(g)))) %*% rnorm(nrow(g))
 )
 pts <- sf::st_as_sf(g, coords = c("x", "y"), crs = 32613)
 
 # a coarse prediction raster to correct, in the same planar CRS
-pred <- terra::rast(terra::ext(0, 900, 0, 900), resolution = 150, crs = "EPSG:32613")
+pred <- terra::rast(
+  terra::ext(0, 900, 0, 900),
+  resolution = 150, crs = "EPSG:32613"
+)
 terra::values(pred) <- 0.5
 
 res <- reduce_spatial_bias(pts, newdata = pred)
