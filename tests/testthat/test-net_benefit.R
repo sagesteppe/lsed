@@ -17,7 +17,8 @@ test_that("nb_exact is vectorised over pt and bounded above by prevalence", {
 })
 
 test_that("nb_exact collapses to treat-all when everyone is flagged", {
-  # prob = 1 >= every pt < 1, so all units are 'treated' -> treat-all net benefit
+  # prob = 1 >= every pt < 1, so all units are 'treated' -> treat-all net
+  # benefit
   truth <- c(1, 0, 0, 1, 0, 0, 0, 1, 0, 0)
   pt <- c(0.02, 0.1, 0.25)
   pi <- 0.08
@@ -95,7 +96,8 @@ test_that("nb_exact_ci point estimate and columns match nb_exact exactly", {
   pt <- c(0.02, 0.05, 0.1, 0.2)
   ci <- nb_exact_ci(truth, prob, 0.05, pt, B = 199, cores = 1)
   expect_equal(ci$pt, pt)
-  expect_equal(ci$nb, nb_exact(truth, prob, 0.05, pt)) # central is the plug-in estimate
+  # central is the plug-in estimate
+  expect_equal(ci$nb, nb_exact(truth, prob, 0.05, pt))
   expect_named(ci, c("pt", "nb", "lower"))
 })
 
@@ -130,9 +132,10 @@ test_that("nb_exact_ci unstratified path runs and brackets the estimate", {
   expect_true(all(ci$upper >= ci$nb - 1e-9))
 })
 
-test_that("nb_exact_ci band collapses onto the estimate when every unit is flagged", {
+test_that("nb_exact_ci band collapses to estimate when all units flagged", {
   # prob = 1 >= every pt < 1, so every stratified resample reproduces treat-all
-  # exactly (TPR = FPR = 1 regardless of which indices are drawn): band has zero width.
+  # exactly (TPR = FPR = 1 regardless of which indices are drawn): band has zero
+  # width.
   truth <- c(1, 0, 0, 1, 0, 0, 0, 1, 0, 0)
   pt <- c(0.02, 0.1, 0.25)
   set.seed(3)
@@ -165,7 +168,8 @@ test_that("nb_exact_ci honours the R CMD check core limit", {
   truth <- rbinom(200, 1, 0.3)
   prob <- plogis(-0.8 + 1.5 * truth + rnorm(200))
   pt <- c(0.05, 0.1)
-  # the check/knit guard caps cores at 2; with cores = 1 it runs but stays serial
+  # the check/knit guard caps cores at 2; with cores = 1 it runs but stays
+  # serial
   withr::local_envvar(`_R_CHECK_LIMIT_CORES_` = "TRUE")
   ci <- nb_exact_ci(truth, prob, 0.05, pt, B = 99, cores = 1)
   expect_equal(ci$nb, nb_exact(truth, prob, 0.05, pt))
@@ -185,7 +189,7 @@ test_that("nb_exact_ci rejects an unknown side", {
   ))
 })
 
-test_that("nb_binormal_band brackets the central curve, lower-only by default", {
+test_that("nb_binormal_band brackets central curve, lower-only by default", {
   pi0 <- 0.1
   pi <- 0.05
   pt <- c(0.02, 0.05, 0.1, 0.2)
@@ -215,7 +219,7 @@ test_that("nb_binormal_band inverts PR-AUC through ap_binormal at pi0", {
   expect_equal(b$nb, nb_binormal(attr(b, "mu")[["central"]], pi, pt))
 })
 
-test_that("nb_binormal_band pi0 defaults to pi and its mu matches ap_scalar_to_prev", {
+test_that("nb_binormal_band pi0 defaults to pi; mu matches ap_scalar_to_prev", {
   pi0 <- 0.1
   pi <- 0.03
   pt <- c(0.02, 0.05, 0.1)

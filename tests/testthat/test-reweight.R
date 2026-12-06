@@ -1,7 +1,7 @@
 test_that("weights sum to 1", {
   truth <- c(1, 0, 0, 1, 0, 1, 0, 0)
   expect_equal(sum(reweight(truth, pi = 0.05)), 1)
-  expect_equal(sum(reweight(truth, pi = 0.5)),  1)
+  expect_equal(sum(reweight(truth, pi = 0.5)), 1)
 })
 
 test_that("class totals equal the target prevalence split", {
@@ -15,7 +15,8 @@ test_that("class totals equal the target prevalence split", {
 test_that("every case in a class gets the same weight", {
   truth <- c(1, 0, 0, 1, 0, 1, 0, 0)
   pi <- 0.2
-  n1 <- sum(truth == 1); n0 <- sum(truth == 0)
+  n1 <- sum(truth == 1)
+  n0 <- sum(truth == 0)
   w <- reweight(truth, pi)
   expect_true(all(w[truth == 1] == pi / n1))
   expect_true(all(w[truth == 0] == (1 - pi) / n0))

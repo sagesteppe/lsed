@@ -9,8 +9,8 @@ test_that("ap_pointwise is NA without both classes and bounded in [0, 1]", {
 
 test_that("a perfect ranking gives average precision 1 at any prevalence", {
   truth <- c(0, 0, 0, 1, 1)
-  prob  <- c(1, 2, 3, 4, 5)              # the two presences score highest
-  expect_equal(ap_pointwise(truth, prob, pi = 0.5),  1)
+  prob <- c(1, 2, 3, 4, 5) # the two presences score highest
+  expect_equal(ap_pointwise(truth, prob, pi = 0.5), 1)
   expect_equal(ap_pointwise(truth, prob, pi = 0.01), 1)
 })
 
@@ -22,13 +22,17 @@ test_that("ap_binormal equals the prevalence baseline with no discrimination", {
 
 test_that("ap_binormal rises with separation and stays within (pi, 1)", {
   pi <- 0.1
-  a0 <- ap_binormal(0.5, pi); a1 <- ap_binormal(1.5, pi); a2 <- ap_binormal(3, pi)
+  a0 <- ap_binormal(0.5, pi)
+  a1 <- ap_binormal(1.5, pi)
+  a2 <- ap_binormal(3, pi)
   expect_true(a0 < a1 && a1 < a2)
   expect_true(a2 > pi && a2 < 1)
 })
 
 test_that("ap_scalar_to_prev inverts ap_binormal and is self-consistent", {
-  pr_auc <- 0.4; pi0 <- 0.1; pi_target <- 0.03
+  pr_auc <- 0.4
+  pi0 <- 0.1
+  pi_target <- 0.03
   res <- ap_scalar_to_prev(pr_auc, pi0, pi_target)
   expect_named(res, c("ap_target", "mu", "implied_roc_auc"))
   # the fitted mu reproduces the reported PR-AUC at the design prevalence
@@ -43,22 +47,27 @@ test_that("ap_pointwise and ap_binormal agree on data drawn from the ROC", {
   # large binormal sample: the point-level estimator should track the
   # closed-form binormal AP once re-priced to the same prevalence.
   set.seed(31)
-  mu <- 1.5; pi <- 0.1; n <- 2e5
-  truth <- rbinom(n, 1, 0.5)                       # sample prevalence ~ 0.5
-  prob  <- rnorm(n, mean = mu * truth, sd = 1)     # binormal scores
-  expect_equal(ap_pointwise(truth, prob, pi),
-               ap_binormal(mu, pi), tolerance = 0.02)
+  mu <- 1.5
+  pi <- 0.1
+  n <- 2e5
+  truth <- rbinom(n, 1, 0.5) # sample prevalence ~ 0.5
+  prob <- rnorm(n, mean = mu * truth, sd = 1) # binormal scores
+  expect_equal(
+    ap_pointwise(truth, prob, pi),
+    ap_binormal(mu, pi),
+    tolerance = 0.02
+  )
 })
 
 test_that("pr_curve_exact has the right shape and monotone recall", {
   set.seed(32)
   truth <- rbinom(150, 1, 0.3)
-  prob  <- plogis(-0.5 + truth + rnorm(150))
+  prob <- plogis(-0.5 + truth + rnorm(150))
   cv <- pr_curve_exact(truth, prob, pi = 0.1)
   expect_s3_class(cv, "data.frame")
   expect_named(cv, c("recall", "precision"))
   expect_equal(nrow(cv), length(truth))
-  expect_false(is.unsorted(cv$recall))             # recall never decreases
+  expect_false(is.unsorted(cv$recall)) # recall never decreases
   expect_true(all(is.finite(cv$precision)))
 })
 
@@ -73,14 +82,16 @@ test_that("pr_curve_binormal returns a grid-length curve of valid precisions", {
 test_that("pr_auc equals ap_pointwise at the sample's own prevalence", {
   set.seed(40)
   truth <- rbinom(200, 1, 0.3)
-  prob  <- plogis(-0.8 + 1.5 * truth + rnorm(200))
-  expect_equal(pr_auc(truth, prob),
-               ap_pointwise(truth, prob, pi = mean(truth == 1)))
+  prob <- plogis(-0.8 + 1.5 * truth + rnorm(200))
+  expect_equal(
+    pr_auc(truth, prob),
+    ap_pointwise(truth, prob, pi = mean(truth == 1))
+  )
 })
 
 test_that("pr_auc hits 1 for a perfect ranking and NA without both classes", {
   truth <- c(0, 0, 0, 1, 1)
-  prob  <- c(1, 2, 3, 4, 5)                 # the two presences score highest
+  prob <- c(1, 2, 3, 4, 5) # the two presences score highest
   expect_equal(pr_auc(truth, prob), 1)
   expect_true(is.na(pr_auc(rep(1, 5), runif(5))))
   expect_true(is.na(pr_auc(rep(0, 5), runif(5))))
@@ -89,7 +100,7 @@ test_that("pr_auc hits 1 for a perfect ranking and NA without both classes", {
 test_that("pr_auc is bounded in [0, 1] and at least the prevalence baseline", {
   set.seed(41)
   truth <- rbinom(300, 1, 0.25)
-  prob  <- plogis(-1 + 2 * truth + rnorm(300))
+  prob <- plogis(-1 + 2 * truth + rnorm(300))
   ap <- pr_auc(truth, prob)
   expect_true(ap >= 0 && ap <= 1)
   # a useful ranker beats the no-skill baseline (= sample prevalence)
