@@ -27,7 +27,7 @@
 # acre<->m^2<->cell conversions all read from here rather than a scattered
 # literal.
 #' @keywords internal
-M2_PER_ACRE <- 4046.856
+m2_per_acre <- 4046.856
 
 # ---------------------------------------------------------------------------
 # Stage 1: watershed -> patches
@@ -117,8 +117,7 @@ merge_offmask <- function(seg, mask) {
   seg[seg <= 0] <- NA
 
   # Fallback for suitable cells that drain off-mask: rook's-case components,
-  # id-shifted
-  # above the watershed labels so the two id spaces never collide.
+  # id-shifted above the watershed labels so the two id spaces never collide.
   unlab <- mask & is.na(seg)
   cc <- terra::patches(
     terra::ifel(unlab, 1, NA),
@@ -153,9 +152,8 @@ drop_slivers <- function(patch_id, min_area) {
     return(patch_id)
   }
   # terra::subst, not `%in%`: `%in%` is not a primitive, so it would not
-  # S4-dispatch
-  # to terra here (terra is imported, not attached) and would fall back to the
-  # base
+  # S4-dispatch to terra here (terra is imported, not attached) and would fall
+  # back to the base
   # method, returning a plain logical that terra::ifel then rejects.
   terra::subst(patch_id, drop_ids, NA)
 }
@@ -178,13 +176,16 @@ drop_slivers <- function(patch_id, min_area) {
 rook_edges <- function(gc, nc, nr) {
   r <- (gc - 1L) %/% nc
   cc <- (gc - 1L) %% nc
-  eE <- gc[cc < nc - 1L]
-  jE <- match(eE + 1L, gc)
-  okE <- !is.na(jE)
-  eS <- gc[r < nr - 1L]
-  jS <- match(eS + nc, gc)
-  okS <- !is.na(jS)
-  list(i = c(match(eE[okE], gc), match(eS[okS], gc)), j = c(jE[okE], jS[okS]))
+  e_east <- gc[cc < nc - 1L]
+  j_east <- match(e_east + 1L, gc)
+  ok_east <- !is.na(j_east)
+  e_south <- gc[r < nr - 1L]
+  j_south <- match(e_south + nc, gc)
+  ok_south <- !is.na(j_south)
+  list(
+    i = c(match(e_east[ok_east], gc), match(e_south[ok_south], gc)),
+    j = c(j_east[ok_east], j_south[ok_south])
+  )
 }
 
 #' Connected components of a cell set from an edge subset
@@ -454,7 +455,7 @@ band_subpatches <- function(
     gc <- cells[sel]
 
     # Small patch -> one survey unit, untouched (no RNG used).
-    if (length(gc) * cell_area / M2_PER_ACRE <= trig_ac) {
+    if (length(gc) * cell_area / m2_per_acre <= trig_ac) {
       return(rep(1L, length(gc)))
     }
 
@@ -464,15 +465,15 @@ band_subpatches <- function(
     # Contour into bands, then same-band connected pieces (pval[sel] = this
     # patch's probs).
     vb <- as.integer(cut(pval[sel], band_brks, right = FALSE))
-    E <- rook_edges(gc, nc, nr)
-    ei <- E$i
-    ej <- E$j
+    edges <- rook_edges(gc, nc, nr)
+    ei <- edges$i
+    ej <- edges$j
     same <- vb[ei] == vb[ej]
     piece <- comp_labels(length(gc), ei[same], ej[same])
     np <- max(piece)
     # band of each piece (constant within a piece)
     pband <- vb[match(seq_len(np), piece)]
-    parea <- as.numeric(tabulate(piece)) * cell_area / M2_PER_ACRE
+    parea <- as.numeric(tabulate(piece)) * cell_area / m2_per_acre
 
     # Snap sub-threshold pieces into their best neighbour, then geometrically
     # cap.
@@ -531,7 +532,7 @@ cap_subpatches <- function(
   seed = 1,
   cores = 1
 ) {
-  cap_cells <- floor(max_area_ac * M2_PER_ACRE / cell_area)
+  cap_cells <- floor(max_area_ac * m2_per_acre / cell_area)
   groups <- split(seq_along(memb), memb)
   one_patch <- function(sel) {
     set.seed(seed + memb[sel[1]]) # deterministic per-patch seed
@@ -601,7 +602,7 @@ rollup_patches <- function(ap, cell_area) {
     n = as.numeric(pn),
     row.names = NULL
   )
-  pp$acres <- pp$n * cell_area / M2_PER_ACRE
+  pp$acres <- pp$n * cell_area / m2_per_acre
   pp
 }
 
@@ -862,7 +863,7 @@ survey_units <- function(
     usig,
     function() {
       u <- if (method == "band") {
-        cap_cells <- floor(maxcap_ac * M2_PER_ACRE / cell_area)
+        cap_cells <- floor(maxcap_ac * m2_per_acre / cell_area)
         band_subpatches(
           cells,
           memb,
@@ -891,7 +892,7 @@ survey_units <- function(
   ap <- unit_prob(pval, unit)
   names(ap)[1] <- "unit"
   ap$patch <- memb[match(ap$unit, unit)] # parent patch (constant within unit)
-  ap$acres <- ap$n * cell_area / M2_PER_ACRE
+  ap$acres <- ap$n * cell_area / m2_per_acre
   if (method == "band") {
     ap$band <- as.integer(cut(ap$prob_max, band_brks, right = FALSE))
   }

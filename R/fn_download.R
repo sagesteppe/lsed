@@ -56,8 +56,7 @@ rank_download <- function(
 ) {
   pcrs <- if (!is.null(crs)) sf::st_crs(crs) else sf::st_crs(patches)
 
-  # 1. Kick off the GBIF job. It returns at once and GBIF prepares it
-  # server-side.
+  # 1. Kick off the GBIF job. It returns at once; GBIF prepares it server-side.
   key <- gbif_request(
     patches,
     taxon_key = taxon_key,

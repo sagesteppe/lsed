@@ -245,7 +245,7 @@ build_network <- function(
 }
 
 # ---------------------------------------------------------------------------
-# Accessibility (A)
+# Accessibility, the A term
 # ---------------------------------------------------------------------------
 
 #' Accessibility of units over the network (A)
@@ -375,8 +375,8 @@ accessibility <- function(
   egeo <- sf::st_sfc(edges$geometry, crs = sf::st_crs(lines))
   espd <- edges$speed # per-edge km/h
 
-  # Usable edges: at least one endpoint reachable from the origin,
-  # non-degenerate.
+  # Usable edges: at least one endpoint reachable from the origin, and with
+  # no self-loop (from != to).
   usable <- which(
     (edges$from %in% reach | edges$to %in% reach) & edges$from != edges$to
   )
@@ -398,32 +398,32 @@ accessibility <- function(
   hop_m <- as.numeric(sf::st_length(seg))
   proj <- sf::st_cast(seg, "POINT")[seq(2, 2 * length(nn), by = 2)]
   proj_xy <- sf::st_coordinates(proj)[, 1:2, drop = FALSE]
-  offA <- vapply(
+  off_a <- vapply(
     seq_along(nn),
     function(i) {
       as.numeric(sf::st_line_project(egeo[nn[i]], proj[i]))
     },
     numeric(1)
   ) # metres A->proj
-  offA <- pmin(pmax(offA, 0), edges$len[nn])
-  offB <- edges$len[nn] - offA
+  off_a <- pmin(pmax(off_a, 0), edges$len[nn])
+  off_b <- edges$len[nn] - off_a
 
   hop_hr <- hop_m /
     1000 /
     .hop_speed(pc, proj_xy, hop_m, dem, offtrail_speed, offtrail_penalty)
   # patch -> endpoint A (hop + along-edge)
-  wA <- hop_hr + (offA / 1000) / espd[nn]
-  wB <- hop_hr + (offB / 1000) / espd[nn]
-  nA <- edges$from[nn]
-  nB <- edges$to[nn]
+  w_a <- hop_hr + (off_a / 1000) / espd[nn]
+  w_b <- hop_hr + (off_b / 1000) / espd[nn]
+  n_a <- edges$from[nn]
+  n_b <- edges$to[nn]
   vn <- igraph::V(g)$name # endpoints that survived build_network
-  okA <- nA %in% vn
-  okB <- nB %in% vn
-  dA <- d0[nA]
-  dB <- d0[nB]
-  dA[is.na(dA) | !okA] <- Inf
-  dB[is.na(dB) | !okB] <- Inf
-  acc <- pmin(dA + wA, dB + wB) # origin -> junction -> along -> hop
+  ok_a <- n_a %in% vn
+  ok_b <- n_b %in% vn
+  d_a <- d0[n_a]
+  d_b <- d0[n_b]
+  d_a[is.na(d_a) | !ok_a] <- Inf
+  d_b[is.na(d_b) | !ok_b] <- Inf
+  acc <- pmin(d_a + w_a, d_b + w_b) # origin -> junction -> along -> hop
   acc[!is.finite(acc)] <- NA
 
   # Patches as nodes, each wired to its edge's (existing) endpoints for
@@ -436,19 +436,19 @@ accessibility <- function(
     x = pc[, 1],
     y = pc[, 2]
   )
-  if (any(okA)) {
+  if (any(ok_a)) {
     g <- igraph::add_edges(
       g,
-      as.vector(rbind(pnames[okA], nA[okA])),
-      weight = wA[okA],
+      as.vector(rbind(pnames[ok_a], n_a[ok_a])),
+      weight = w_a[ok_a],
       class = "offtrail"
     )
   }
-  if (any(okB)) {
+  if (any(ok_b)) {
     g <- igraph::add_edges(
       g,
-      as.vector(rbind(pnames[okB], nB[okB])),
-      weight = wB[okB],
+      as.vector(rbind(pnames[ok_b], n_b[ok_b])),
+      weight = w_b[ok_b],
       class = "offtrail"
     )
   }
@@ -466,7 +466,7 @@ accessibility <- function(
 }
 
 # ---------------------------------------------------------------------------
-# Complementarity (C)
+# Complementarity, the C term
 # ---------------------------------------------------------------------------
 
 #' Complementarity of units: can a day's work be assembled nearby? (C)
@@ -597,8 +597,8 @@ complementarity <- function(
   }
   z1 <- terra::extract(dem, pc)[, 1]
   z2 <- terra::extract(dem, as.matrix(node_xy))[, 1]
-  S <- ifelse(run > 0, abs(z2 - z1) / run, 0)
-  spd <- 6 * exp(-3.5 * abs(S + 0.05)) # Tobler km/h
+  slope <- ifelse(run > 0, abs(z2 - z1) / run, 0)
+  spd <- 6 * exp(-3.5 * abs(slope + 0.05)) # Tobler km/h
   spd[!is.finite(spd) | spd <= 0] <- offtrail_speed
   spd * penalty
 }
