@@ -15,7 +15,7 @@ skip_if_no_wbt <- function() {
   # own fill/sink/watershed I/O. These end-to-end pipeline tests are therefore
   # opt-in
   # so the default suite stays deterministic -- run them with
-  # LSED_TEST_WBT=true.
+  # LSED_TEST_WBT equals T
   skip_if_not(
     tolower(Sys.getenv("LSED_TEST_WBT", "")) %in% c("1", "true", "yes"),
     "WhiteboxTools pipeline tests are opt-in (set LSED_TEST_WBT=true)"
@@ -206,7 +206,7 @@ test_that("kcap fits centres on a subsample but still labels every cell", {
 })
 
 # ---------------------------------------------------------------------------
-# papply / stitch_units (internal)
+# papply and stitch_units (internal)
 # ---------------------------------------------------------------------------
 
 test_that("papply runs serially and preserves input order", {
@@ -258,7 +258,7 @@ test_that("rollup_patches aggregates units to parent patches exactly", {
     prob_max = c(0.5, 0.6, 0.7),
     prob_mean = c(0.3, 0.4, 0.5)
   )
-  # acres == n
+  # acres should equal n
   pp <- lsed:::rollup_patches(ap, cell_area = 4046.856)
   expect_equal(pp$patch, c(1L, 2L))
   expect_equal(pp$prob_min, c(0.1, 0.3))
