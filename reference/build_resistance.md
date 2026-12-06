@@ -1,9 +1,9 @@
 # Build an isotropic resistance (friction) surface
 
-Lifted from safeHavens `buildResistanceSurface()` (terra-only). It sums
-weighted, optional layers into a per-cell cost of movement. The layers
-are water features, terrain ruggedness, habitat and any extras. The cost
-is clamped to a floor of 1 and stored as integer. Feed the result to
+Borrowed from safeHavens (<https://sagesteppe.github.io/safeHavens/>)
+`buildResistanceSurface()` (terra-only). It sums weighted, optional
+layers into a per-cell cost of movement. The layers are water features,
+terrain ruggedness, habitat and any extras. Feed the result to
 [`cost_distance`](https://sagesteppe.github.io/lsed/reference/cost_distance.md)
 for **Dr**.
 
@@ -69,3 +69,19 @@ build_resistance(
 ## Value
 
 An integer `SpatRaster` of movement cost (minimum 1).
+
+## Examples
+
+``` r
+# \donttest{
+template <- terra::rast(
+  nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
+  crs = "EPSG:32613"
+)
+set.seed(1)
+suit <- terra::setValues(template, runif(terra::ncell(template)))
+tri  <- terra::setValues(template, runif(terra::ncell(template), 0, 50))
+# inverted suitability -> movement through good habitat is cheap
+res <- build_resistance(template, habitat = 1 - suit, tri = tri)
+# }
+```

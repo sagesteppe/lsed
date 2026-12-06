@@ -106,3 +106,17 @@ prediction models and molecular markers. *BMC Med Inform Decis Mak*
 ## See also
 
 [`nb_exact`](https://sagesteppe.github.io/lsed/reference/nb_exact.md)
+
+## Examples
+
+``` r
+truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
+prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
+           0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+nb_exact_ci(truth, prob, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2), B = 199)
+#>     pt          nb       lower
+#> 1 0.02  0.03061224  0.03061224
+#> 2 0.05  0.00000000  0.00000000
+#> 3 0.10 -0.05555556 -0.05555556
+#> 4 0.20 -0.12272727 -0.14431818
+```

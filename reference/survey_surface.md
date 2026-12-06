@@ -1,6 +1,6 @@
 # Build the survey-intensity surface in one call
 
-The package's front door for the `S` term. It weights the records
+Used to calculate the `S` term. It weights the records
 ([`survey_weights`](https://sagesteppe.github.io/lsed/reference/survey_weights.md)),
 assembles the continuous field
 ([`survey_field`](https://sagesteppe.github.io/lsed/reference/survey_field.md))
@@ -135,3 +135,19 @@ A single-layer `SpatRaster` of \\S\\ (or \\1 - \tilde S\\ when
 for the per-species weights/floor,
 [`guess_record_type`](https://sagesteppe.github.io/lsed/reference/guess_record_type.md)
 for flagging plot datasets.
+
+## Examples
+
+``` r
+# \donttest{
+set.seed(1)
+n <- 60
+coords <- cbind(x = runif(n, 0, 2000), y = runif(n, 0, 2000))
+species <- rep(c("sp_a", "sp_b"), each = n / 2)
+template <- terra::rast(
+  nrows = 40, ncols = 40, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
+  crs = "EPSG:32613"
+)
+S <- survey_surface(coords, species, template = template, sigma = 150)
+# }
+```

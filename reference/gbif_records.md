@@ -114,3 +114,18 @@ well-located records.
 ## See also
 
 [`survey_surface`](https://sagesteppe.github.io/lsed/reference/survey_surface.md)
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+# lon/lat bounding box (xmin, ymin, xmax, ymax) over the Colorado Front Range
+bb <- c(-105.6, 39.0, -105.4, 39.2)
+
+# cheap preview: filtered record count, no GBIF account needed
+gbif_records(bb, count_only = TRUE)
+
+# full pull (needs GBIF_USER / GBIF_PWD / GBIF_EMAIL) to an sf of points
+recs <- gbif_records(bb, year_from = 2000, crs = 32613)
+} # }
+```

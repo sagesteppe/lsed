@@ -35,6 +35,7 @@ survey_units(
   max_area_ac = 10,
   aoa_di = NULL,
   aoa_thresh = 1,
+  aoa_mask = NULL,
   work_dir = tempdir(),
   cache_dir = NULL,
   out_gpkg = NULL,
@@ -83,6 +84,13 @@ survey_units(
 
   In-domain DI threshold.
 
+- aoa_mask:
+
+  Optional binary AOA mask (`SpatRaster` or path; 1 = in, 0 = out) for
+  the AOA tag, used instead of `aoa_di` when the AOA is already
+  thresholded. Do not pass a mask as `aoa_di`: its 0s would be read as
+  low DI, i.e. in-domain.
+
 - work_dir:
 
   Directory for the watershed intermediate rasters (defaults to a temp
@@ -126,3 +134,16 @@ unless a signature of the inputs changes.
 [`delineate_patches`](https://sagesteppe.github.io/lsed/reference/delineate_patches.md),
 [`band_subpatches`](https://sagesteppe.github.io/lsed/reference/band_subpatches.md),
 [`cap_subpatches`](https://sagesteppe.github.io/lsed/reference/cap_subpatches.md)
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+# needs the WhiteboxTools binary (whitebox::install_whitebox())
+pr <- terra::rast("suitability.tif") # model probability surface
+occ <- terra::vect("known_occurrences.gpkg") # occurrence points, same CRS
+out <- survey_units(pr, occ, method = "band")
+out$summary # one-row run summary
+head(out$units) # per-unit attribute table
+} # }
+```

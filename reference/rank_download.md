@@ -70,13 +70,6 @@ needs.
 
 ## Details
 
-
-      gbif_request()  --->  (GBIF prepares server-side)  ---.
-                                                             |
-      osm_network_for()  (runs during the wait)             |
-                                                             v
-                                                      gbif_retrieve()
-
 Needs a GBIF account (see
 [`gbif_request`](https://sagesteppe.github.io/lsed/reference/gbif_request.md)).
 Everything is written to disk (GeoPackages), so a later `rank`
@@ -87,3 +80,17 @@ calculation reads files, not live APIs.
 [`gbif_request`](https://sagesteppe.github.io/lsed/reference/gbif_request.md),
 [`osm_network_for`](https://sagesteppe.github.io/lsed/reference/osm_network_for.md),
 [`rank_index`](https://sagesteppe.github.io/lsed/reference/rank_index.md)
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+pts <- sf::st_as_sf(
+  data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
+  coords = c("lon", "lat"), crs = 4326
+)
+office <- c(-105.52, 39.02) # trip origin (lon, lat)
+# pulls GBIF records + the OSM network in parallel; writes both GeoPackages
+inputs <- rank_download(pts, office, crs = 32613)
+} # }
+```

@@ -43,7 +43,25 @@ guess_record_type(
 A character vector the length of `origin`, suitable to pass as
 `record_type`.
 
+## Details
+
+PLEASE NOTE - this is tailored for use in the United States. Users from
+other regions are kindly asked to submit new matches for their regions,
+they will be readily approved in PR's or by comments on GitHub.
+
 ## See also
 
 [`survey_surface`](https://sagesteppe.github.io/lsed/reference/survey_surface.md),
 [`survey_field`](https://sagesteppe.github.io/lsed/reference/survey_field.md)
+
+## Examples
+
+``` r
+origin <- c(
+  "FIA plot network", "iNaturalist casual grade",
+  "NEON vegetation structure", "herbarium specimen", NA
+)
+guess_record_type(origin) # "Plot" / "Opportunistic" (NA stays NA)
+#> [1] "Plot"          "Opportunistic" "Plot"          "Opportunistic"
+#> [5] NA             
+```

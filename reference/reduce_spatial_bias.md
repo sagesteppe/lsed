@@ -116,3 +116,36 @@ kriged correction surface, or `NULL` when pure nugget) and `variogram`
 ## See also
 
 [`point_residuals`](https://sagesteppe.github.io/lsed/reference/point_residuals.md)
+
+## Examples
+
+``` r
+# \donttest{
+# Kriging needs metric distances, so work in a planar projected CRS (UTM 13N,
+# metres) rather than lon/lat. Points carry a spatially-structured residual
+# (as produced by point_residuals), here on a 1 km grid.
+g <- expand.grid(x = seq(0, 900, 100), y = seq(0, 900, 100))
+d <- as.matrix(dist(g))
+set.seed(1)
+g$resid <- as.numeric(
+  t(chol(exp(-d / 250) + diag(0.02, nrow(g)))) %*% rnorm(nrow(g))
+)
+pts <- sf::st_as_sf(g, coords = c("x", "y"), crs = 32613)
+
+# a coarse prediction raster to correct, in the same planar CRS
+pred <- terra::rast(terra::ext(0, 900, 0, 900), resolution = 150, crs = "EPSG:32613")
+terra::values(pred) <- 0.5
+
+res <- reduce_spatial_bias(pts, newdata = pred)
+res$corrected
+#> class       : SpatRaster
+#> size        : 6, 6, 1  (nrow, ncol, nlyr)
+#> resolution  : 150, 150  (x, y)
+#> extent      : 0, 900, 0, 900  (xmin, xmax, ymin, ymax)
+#> coord. ref. : WGS 84 / UTM zone 13N (EPSG:32613)
+#> source(s)   : memory
+#> name        : suitability_corrected
+#> min value   :                     0
+#> max value   :                     1
+# }
+```

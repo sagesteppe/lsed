@@ -30,3 +30,12 @@ An sf of points. The attributes are `path` and `doi`.
 ## See also
 
 [`gbif_request`](https://sagesteppe.github.io/lsed/reference/gbif_request.md)
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+key <- gbif_request(c(-105.6, 39.0, -105.4, 39.2))
+recs <- gbif_retrieve(key, path = tempfile(fileext = ".gpkg"), crs = 32613)
+} # }
+```

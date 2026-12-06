@@ -92,6 +92,7 @@ not the landscape.</p>
 <span>  max_area_ac <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  aoa_di <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  aoa_thresh <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  aoa_mask <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  work_dir <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  cache_dir <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  out_gpkg <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -138,6 +139,12 @@ as <code>pr</code>).</p></dd>
 <dd><p>In-domain DI threshold.</p></dd>
 
 
+<dt id="arg-aoa-mask">aoa_mask<a class="anchor" aria-label="anchor" href="#arg-aoa-mask"></a></dt>
+<dd><p>Optional binary AOA mask (<code>SpatRaster</code> or path; 1 = in, 0 = out)
+for the AOA tag, used instead of <code>aoa_di</code> when the AOA is already thresholded.
+Do not pass a mask as <code>aoa_di</code>: its 0s would be read as low DI, i.e. in-domain.</p></dd>
+
+
 <dt id="arg-work-dir">work_dir<a class="anchor" aria-label="anchor" href="#arg-work-dir"></a></dt>
 <dd><p>Directory for the watershed intermediate rasters (defaults to a temp dir).</p></dd>
 
@@ -178,6 +185,18 @@ signature of the inputs changes.</p>
     <div class="dont-index"><p><code><a href="delineate_patches.html">delineate_patches</a></code>, <code><a href="band_subpatches.html">band_subpatches</a></code>, <code><a href="cap_subpatches.html">cap_subpatches</a></code></p></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
+<span class="r-in"><span><span class="co"># needs the WhiteboxTools binary (whitebox::install_whitebox())</span></span></span>
+<span class="r-in"><span><span class="va">pr</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast</a></span><span class="op">(</span><span class="st">"suitability.tif"</span><span class="op">)</span> <span class="co"># model probability surface</span></span></span>
+<span class="r-in"><span><span class="va">occ</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/vect.html" class="external-link">vect</a></span><span class="op">(</span><span class="st">"known_occurrences.gpkg"</span><span class="op">)</span> <span class="co"># occurrence points, same CRS</span></span></span>
+<span class="r-in"><span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu">survey_units</span><span class="op">(</span><span class="va">pr</span>, <span class="va">occ</span>, method <span class="op">=</span> <span class="st">"band"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">out</span><span class="op">$</span><span class="va">summary</span> <span class="co"># one-row run summary</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">out</span><span class="op">$</span><span class="va">units</span><span class="op">)</span> <span class="co"># per-unit attribute table</span></span></span>
+<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

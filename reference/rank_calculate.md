@@ -1,12 +1,12 @@
 # Score units from the downloaded inputs (calculate module)
 
-The calculation half of the unit ranking. Given the data acquired by
+The calculations for unit ranking. Using the data acquired by
 [`rank_download`](https://sagesteppe.github.io/lsed/reference/rank_download.md)
-plus the on-disk surfaces, it computes every `RankIndex` term, samples
+and the prediciton surfaces, it computes every `RankIndex` term, samples
 the raster terms at the unit centroids, and combines them with
 [`rank_index`](https://sagesteppe.github.io/lsed/reference/rank_index.md).
-It makes no network calls. It reads the files the download module wrote,
-so it is fast to re-run while tuning weights.
+It reads the files the download module wrote, making it fast to re-run
+while tuning weights.
 
 ## Usage
 
@@ -146,12 +146,29 @@ rank_calculate(
 
 ## Details
 
-Terms are computed only when their inputs are supplied, so the ranking
-degrades gracefully. Omit `records` to drop **S**. Omit `network` and
-`origin` to drop **A** and **C**. **Dg** and **Dr** need only `occ` and
-`suitability`.
+Terms are computed only when their inputs are supplied. Omit `records`
+to drop **S**. Omit `network` and `origin` to drop **A** and **C**.
+**Dg** and **Dr** need only `occ` and `suitability`.
 
 ## See also
 
 [`rank_download`](https://sagesteppe.github.io/lsed/reference/rank_download.md),
 [`rank_index`](https://sagesteppe.github.io/lsed/reference/rank_index.md)
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+# inputs acquired by the download module
+inputs <- rank_download(patches, office, crs = 32613)
+scored <- rank_calculate(
+  patches = patches,
+  occ = known_populations,
+  suitability = suitability_rast,
+  records = inputs$records,
+  network = inputs$network,
+  origin = inputs$origin
+)
+head(scored[order(scored$rank), ])
+} # }
+```

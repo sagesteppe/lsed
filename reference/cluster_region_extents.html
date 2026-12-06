@@ -5,13 +5,11 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Cluster sources into buffered, cell-capped regions for tiled cost distance — cluster_region_extents"><meta name="description" content="Lifted from the Ecoloradense cost-distance script. Builds k kmeans
-clusters of the source points. It then recursively bisects any cluster whose
-bounding-box+buffer exceeds max_cells, and returns one SpatExtent per
-leaf. seed fixes the kmeans so splits are reproducible."><meta property="og:description" content="Lifted from the Ecoloradense cost-distance script. Builds k kmeans
-clusters of the source points. It then recursively bisects any cluster whose
-bounding-box+buffer exceeds max_cells, and returns one SpatExtent per
-leaf. seed fixes the kmeans so splits are reproducible."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Cluster sources into buffered, cell-capped regions for tiled cost distance — cluster_region_extents"><meta name="description" content="Builds k kmeans clusters of the source points. It then recursively bisects
+any cluster whose bounding-box+buffer exceeds max_cells, and returns one
+SpatExtent per leaf. seed fixes the kmeans so splits are reproducible."><meta property="og:description" content="Builds k kmeans clusters of the source points. It then recursively bisects
+any cluster whose bounding-box+buffer exceeds max_cells, and returns one
+SpatExtent per leaf. seed fixes the kmeans so splits are reproducible."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -49,10 +47,9 @@ leaf. seed fixes the kmeans so splits are reproducible."><meta property="og:imag
     </div>
 
     <div class="ref-description section level2">
-    <p>Lifted from the <code>Ecoloradense</code> cost-distance script. Builds <code>k</code> kmeans
-clusters of the source points. It then recursively bisects any cluster whose
-bounding-box+buffer exceeds <code>max_cells</code>, and returns one <code>SpatExtent</code> per
-leaf. <code>seed</code> fixes the kmeans so splits are reproducible.</p>
+    <p>Builds <code>k</code> kmeans clusters of the source points. It then recursively bisects
+any cluster whose bounding-box+buffer exceeds <code>max_cells</code>, and returns one
+<code>SpatExtent</code> per leaf. <code>seed</code> fixes the kmeans so splits are reproducible.</p>
     </div>
 
     <div class="section level2">
@@ -101,6 +98,24 @@ recursion, giving exactly <code>k</code> clusters.</p></dd>
     <p>A list of <code>SpatExtent</code>.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">pts</span> <span class="op">&lt;-</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_as_sf.html" class="external-link">st_as_sf</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">0</span>, <span class="fl">5000</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">0</span>, <span class="fl">5000</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">32613</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">cluster_region_extents</span><span class="op">(</span><span class="va">pts</span>, k <span class="op">=</span> <span class="fl">2</span>, buffer_m <span class="op">=</span> <span class="fl">500</span><span class="op">)</span> <span class="co"># one SpatExtent per cluster</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [[1]]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> SpatExtent : -191.06864766217768, 4349.2070999927819, 431.08800705522299, 5173.5261555295438 (xmin, xmax, ymin, ymax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [[2]]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> SpatExtent : 2803.9889624342322, 5459.530474152416, -433.04833420552313, 2556.3721482176334 (xmin, xmax, ymin, ymax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-in"><span><span class="co"># }</span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

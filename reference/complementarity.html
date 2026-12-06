@@ -9,17 +9,15 @@
 fragments does not out-rank a real unit. For each unit, walk outward over the network
 (cheapest travel first), accumulating neighbouring unit acreage until a
 target_area day's worth is gathered. The travel cost that bundle required is
-the isolation measure. A dense cluster assembles the target cheaply. A lone fragment
-must range far, or cannot gather it at all. The score is flipped so well-connected
+the isolation measure. The score is inverted so well-connected
 units are high and isolated ones are penalised. It makes no day-length assumption,
-only the area target."><meta property="og:description" content="An isolation penalty, scaled by area rather than count so a knot of
+only a surveyable unit area target; i.e. daily total area to survey."><meta property="og:description" content="An isolation penalty, scaled by area rather than count so a knot of
 fragments does not out-rank a real unit. For each unit, walk outward over the network
 (cheapest travel first), accumulating neighbouring unit acreage until a
 target_area day's worth is gathered. The travel cost that bundle required is
-the isolation measure. A dense cluster assembles the target cheaply. A lone fragment
-must range far, or cannot gather it at all. The score is flipped so well-connected
+the isolation measure. The score is inverted so well-connected
 units are high and isolated ones are penalised. It makes no day-length assumption,
-only the area target."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+only a surveyable unit area target; i.e. daily total area to survey."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -61,10 +59,9 @@ only the area target."><meta property="og:image" content="https://sagesteppe.git
 fragments does not out-rank a real unit. For each unit, walk outward over the network
 (cheapest travel first), accumulating neighbouring unit <em>acreage</em> until a
 <code>target_area</code> day's worth is gathered. The travel cost that bundle required is
-the isolation measure. A dense cluster assembles the target cheaply. A lone fragment
-must range far, or cannot gather it at all. The score is flipped so well-connected
+the isolation measure. The score is inverted so well-connected
 units are high and isolated ones are penalised. It makes no day-length assumption,
-only the area target.</p>
+only a surveyable unit area target; i.e. daily total area to survey.</p>
     </div>
 
     <div class="section level2">
@@ -139,14 +136,25 @@ and falls back to serial on Windows.</p></dd>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Run on the augmented graph returned by <code><a href="accessibility.html">accessibility</a></code> (units are
-already nodes there). Distances are computed one source at a time, so memory stays
-O(n) for large unit sets.</p>
+already nodes there).</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="accessibility.html">accessibility</a></code></p></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
+<span class="r-in"><span><span class="va">acc</span> <span class="op">&lt;-</span> <span class="fu"><a href="accessibility.html">accessibility</a></span><span class="op">(</span><span class="va">lines</span>, <span class="va">units</span>, origins <span class="op">=</span> <span class="va">office</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">complementarity</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  net <span class="op">=</span> <span class="va">acc</span><span class="op">$</span><span class="va">net</span>,</span></span>
+<span class="r-in"><span>  patch_nodes <span class="op">=</span> <span class="va">acc</span><span class="op">$</span><span class="va">patch_nodes</span>,</span></span>
+<span class="r-in"><span>  areas <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">40</span>, <span class="fl">60</span><span class="op">)</span> <span class="co"># unit areas in acres</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

@@ -88,6 +88,32 @@ observed occurrence.</p></dd>
     <p><code>points</code> with added columns <code>pred</code> and <code>resid</code>.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">pts</span> <span class="op">&lt;-</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_as_sf.html" class="external-link">st_as_sf</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>    lon <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">20</span>, <span class="op">-</span><span class="fl">105.6</span>, <span class="op">-</span><span class="fl">105.5</span><span class="op">)</span>, lat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">39.0</span>, <span class="fl">39.1</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>    observed <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Binomial.html" class="external-link">rbinom</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">1</span>, <span class="fl">0.3</span><span class="op">)</span>, p <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">20</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="op">)</span>,</span></span>
+<span class="r-in"><span>  coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lon"</span>, <span class="st">"lat"</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">4326</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># `predicted` here is a column; it can also be a SpatRaster or a numeric vector</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">point_residuals</span><span class="op">(</span><span class="va">pts</span>, observed <span class="op">=</span> <span class="st">"observed"</span>, predicted <span class="op">=</span> <span class="st">"p"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Simple feature collection with 6 features and 4 fields</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Geometry type: POINT</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Dimension:     XY</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Bounding box:  xmin: -105.5798 ymin: 39.01256 xmax: -105.5092 ymax: 39.09347</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Geodetic CRS:  WGS 84</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   observed         p                   geometry      pred       resid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1        1 0.9128759 POINT (-105.5734 39.09347) 0.9128759  0.08712408</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2        0 0.2936034 POINT (-105.5628 39.02121) 0.2936034 -0.29360337</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3        1 0.4590657 POINT (-105.5427 39.06517) 0.4590657  0.54093427</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4        0 0.3323947 POINT (-105.5092 39.01256) 0.3323947 -0.33239467</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5        0 0.6508705 POINT (-105.5798 39.02672) 0.6508705 -0.65087047</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6        1 0.2580168 POINT (-105.5102 39.03861) 0.2580168  0.74198322</span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

@@ -5,9 +5,13 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Majority-rule area-of-applicability fraction per region — aoa_fraction"><meta name="description" content="Fraction of each region's cells that are in-domain (dissimilarity index
-&amp;lt;= aoa_thresh). It is used with a 0.5 cut for a majority IN/OUT tag."><meta property="og:description" content="Fraction of each region's cells that are in-domain (dissimilarity index
-&amp;lt;= aoa_thresh). It is used with a 0.5 cut for a majority IN/OUT tag."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Majority-rule area-of-applicability fraction per region — aoa_fraction"><meta name="description" content="Fraction of each region's cells that are in-domain. Domain membership comes from
+either the dissimilarity index (di &amp;lt;= aoa_thresh) or a binary AOA mask
+(mask == 1; 0 is out-of-domain, not in-domain). It is used with a
+0.5 cut for a majority IN/OUT tag."><meta property="og:description" content="Fraction of each region's cells that are in-domain. Domain membership comes from
+either the dissimilarity index (di &amp;lt;= aoa_thresh) or a binary AOA mask
+(mask == 1; 0 is out-of-domain, not in-domain). It is used with a
+0.5 cut for a majority IN/OUT tag."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -45,13 +49,15 @@
     </div>
 
     <div class="ref-description section level2">
-    <p>Fraction of each region's cells that are in-domain (dissimilarity index
-<code>&lt;= aoa_thresh</code>). It is used with a 0.5 cut for a majority IN/OUT tag.</p>
+    <p>Fraction of each region's cells that are in-domain. Domain membership comes from
+either the dissimilarity index (<code>di &lt;= aoa_thresh</code>) or a binary AOA mask
+(<code>mask == 1</code>; <code>0</code> is out-of-domain, not in-domain). It is used with a
+0.5 cut for a majority IN/OUT tag.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">aoa_fraction</span><span class="op">(</span><span class="va">di</span>, <span class="va">id_rast</span>, aoa_thresh <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">aoa_fraction</span><span class="op">(</span>di <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">id_rast</span>, aoa_thresh <span class="op">=</span> <span class="fl">1</span>, mask <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -59,7 +65,8 @@
 
 
 <dl><dt id="arg-di">di<a class="anchor" aria-label="anchor" href="#arg-di"></a></dt>
-<dd><p>A <code>SpatRaster</code> of the AOA dissimilarity index.</p></dd>
+<dd><p>A <code>SpatRaster</code> of the AOA dissimilarity index. Ignored if <code>mask</code>
+is given.</p></dd>
 
 
 <dt id="arg-id-rast">id_rast<a class="anchor" aria-label="anchor" href="#arg-id-rast"></a></dt>
@@ -68,6 +75,11 @@
 
 <dt id="arg-aoa-thresh">aoa_thresh<a class="anchor" aria-label="anchor" href="#arg-aoa-thresh"></a></dt>
 <dd><p>In-domain threshold (DI normalised to 1 by default).</p></dd>
+
+
+<dt id="arg-mask">mask<a class="anchor" aria-label="anchor" href="#arg-mask"></a></dt>
+<dd><p>Optional binary <code>SpatRaster</code> (1 = in the AOA, 0 = out). Takes
+precedence over <code>di</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

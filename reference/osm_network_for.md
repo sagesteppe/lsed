@@ -107,3 +107,16 @@ A list with `network` (merged sf lines, deduped), `origin` (sf point in
 `crs`) and `clusters` (centroids with `cluster` ids). The attribute
 `path` is where the network was written. Feed `network` and `origin` to
 [`accessibility`](https://sagesteppe.github.io/lsed/reference/accessibility.md).
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+pts <- sf::st_as_sf(
+  data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
+  coords = c("lon", "lat"), crs = 4326
+)
+office <- c(-105.52, 39.02) # trip origin (lon, lat)
+net <- osm_network_for(pts, office, crs = 32613)
+} # }
+```

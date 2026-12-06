@@ -1,6 +1,6 @@
 # Reported precision-recall AUC (average precision) at the sample prevalence
 
-Average precision computed at the evaluation sample's own prevalence.
+Average precision computed at the evaluation sample's native prevalence.
 This is the ordinary (unweighted) PR-AUC a model reports from its
 evaluation set. It is the precision-side sibling of the
 prevalence-invariant
@@ -57,3 +57,13 @@ discrimination diagnostic),
 (re-price to a target prevalence),
 [`ap_scalar_to_prev`](https://sagesteppe.github.io/lsed/reference/ap_scalar_to_prev.md),
 [`nb_binormal_band`](https://sagesteppe.github.io/lsed/reference/nb_binormal_band.md).
+
+## Examples
+
+``` r
+truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
+prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
+           0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+pr_auc(truth, prob)   # average precision at the sample's own prevalence
+#> [1] 0.8766234
+```

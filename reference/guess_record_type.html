@@ -96,10 +96,27 @@ needed.</p></dd>
   <code>record_type</code>.</p>
     </div>
     <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>PLEASE NOTE - this is tailored for use in the United States. Users from other regions
+are kindly asked to submit new matches for their regions, they will be readily approved in
+PR's or by comments on GitHub.</p>
+    </div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="survey_surface.html">survey_surface</a></code>, <code><a href="survey_field.html">survey_field</a></code></p></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">origin</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="st">"FIA plot network"</span>, <span class="st">"iNaturalist casual grade"</span>,</span></span>
+<span class="r-in"><span>  <span class="st">"NEON vegetation structure"</span>, <span class="st">"herbarium specimen"</span>, <span class="cn">NA</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">guess_record_type</span><span class="op">(</span><span class="va">origin</span><span class="op">)</span> <span class="co"># "Plot" / "Opportunistic" (NA stays NA)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Plot"          "Opportunistic" "Plot"          "Opportunistic"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] NA             </span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

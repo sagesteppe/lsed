@@ -56,3 +56,12 @@ build_network(
 A list. `graph` is an undirected igraph with edge `weight` in hours,
 edge `class` (road, trail or connect) and vertex coords `x`/`y`. `nodes`
 is a data.frame of node `name`, `x` and `y`.
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+lines <- osm_access(c(-105.6, 39.0, -105.4, 39.2), crs = 32613)
+net <- build_network(lines) # undirected igraph, edge weights in hours
+} # }
+```

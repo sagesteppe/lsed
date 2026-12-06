@@ -126,10 +126,8 @@ separation by inverting <code><a href="ap_binormal.html">ap_binormal</a></code> 
 prevalence. Because <code>nb_binormal</code> is monotone increasing in <code>mu</code>, the
 PR-AUC endpoints map straight to the band edges.</p>
 <p>This is a <em>plausibility</em> band (a sensitivity analysis over an assumed PR-AUC
-spread), not a confidence interval. With only a reported PR-AUC there is no sampling
-distribution. Calibrate <code>spread</code> from replicate models when you have them. See
-<code><a href="nb_exact_ci.html">nb_exact_ci</a></code> for the model-free sampling band when raw predictions are
-available.</p>
+spread), not a confidence interval. See <code><a href="nb_exact_ci.html">nb_exact_ci</a></code> for the model-free
+sampling band when raw predictions are available.</p>
 <p>Only a <em>lower</em> band is returned by default, matching <code><a href="nb_exact_ci.html">nb_exact_ci</a></code>.
 In decision-curve analysis the decision-relevant uncertainty is the downside, meaning
 whether the model could be worse than a default strategy. Use <code>side = "both"</code>
@@ -141,6 +139,18 @@ for upper and lower edges.</p>
   <code><a href="ap_scalar_to_prev.html">ap_scalar_to_prev</a></code></p></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># band from a reported PR-AUC of 0.60 +/- 0.04, measured and re-priced to 5%</span></span></span>
+<span class="r-in"><span><span class="fu">nb_binormal_band</span><span class="op">(</span>pr_auc <span class="op">=</span> <span class="fl">0.60</span>, pi <span class="op">=</span> <span class="fl">0.05</span>, pt <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.02</span>, <span class="fl">0.05</span>, <span class="fl">0.1</span>, <span class="fl">0.2</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                 spread <span class="op">=</span> <span class="fl">0.04</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     pt         nb      lower</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.02 0.04171648 0.04105535</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 0.05 0.03597719 0.03480245</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 0.10 0.03028396 0.02868121</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 0.20 0.02346903 0.02152161</span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

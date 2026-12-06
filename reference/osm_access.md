@@ -136,3 +136,13 @@ public API.
 Data is \\\copyright\\ OpenStreetMap contributors, under the **ODbL**.
 Attribute it. Snapshot the result (the `timestamp` attribute records the
 OSM base time) so analyses stay reproducible as OSM changes.
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+# roads + trails for a small lon/lat bbox, reprojected to UTM 13N
+net <- osm_access(c(-105.6, 39.0, -105.4, 39.2), crs = 32613)
+table(net$class)
+} # }
+```

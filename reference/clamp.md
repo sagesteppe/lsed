@@ -23,3 +23,10 @@ clamp(p, eps = 1e-06)
 ## Value
 
 Numeric vector the same length as `p`.
+
+## Examples
+
+``` r
+clamp(c(0, 0.5, 1))   # the 0 and 1 are nudged inside (0, 1)
+#> [1] 0.000001 0.500000 0.999999
+```

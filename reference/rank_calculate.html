@@ -5,15 +5,15 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Score units from the downloaded inputs (calculate module) — rank_calculate"><meta name="description" content="The calculation half of the unit ranking. Given the data acquired by
-rank_download plus the on-disk surfaces, it computes every
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Score units from the downloaded inputs (calculate module) — rank_calculate"><meta name="description" content="The calculations for unit ranking. Using the data acquired by
+rank_download and the prediciton surfaces, it computes every
 RankIndex term, samples the raster terms at the unit centroids, and combines
-them with rank_index. It makes no network calls. It reads the files the
-download module wrote, so it is fast to re-run while tuning weights."><meta property="og:description" content="The calculation half of the unit ranking. Given the data acquired by
-rank_download plus the on-disk surfaces, it computes every
+them with rank_index. It reads the files the
+download module wrote, making it fast to re-run while tuning weights."><meta property="og:description" content="The calculations for unit ranking. Using the data acquired by
+rank_download and the prediciton surfaces, it computes every
 RankIndex term, samples the raster terms at the unit centroids, and combines
-them with rank_index. It makes no network calls. It reads the files the
-download module wrote, so it is fast to re-run while tuning weights."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+them with rank_index. It reads the files the
+download module wrote, making it fast to re-run while tuning weights."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -51,11 +51,11 @@ download module wrote, so it is fast to re-run while tuning weights."><meta prop
     </div>
 
     <div class="ref-description section level2">
-    <p>The calculation half of the unit ranking. Given the data acquired by
-<code><a href="rank_download.html">rank_download</a></code> plus the on-disk surfaces, it computes every
+    <p>The calculations for unit ranking. Using the data acquired by
+<code><a href="rank_download.html">rank_download</a></code> and the prediciton surfaces, it computes every
 <code>RankIndex</code> term, samples the raster terms at the unit centroids, and combines
-them with <code><a href="rank_index.html">rank_index</a></code>. It makes no network calls. It reads the files the
-download module wrote, so it is fast to re-run while tuning weights.</p>
+them with <code><a href="rank_index.html">rank_index</a></code>. It reads the files the
+download module wrote, making it fast to re-run while tuning weights.</p>
     </div>
 
     <div class="section level2">
@@ -183,8 +183,8 @@ local trails (default <code>1500</code>).</p></dd>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Terms are computed only when their inputs are supplied, so the ranking degrades
-gracefully. Omit <code>records</code> to drop <strong>S</strong>. Omit <code>network</code> and
+    <p>Terms are computed only when their inputs are supplied.
+Omit <code>records</code> to drop <strong>S</strong>. Omit <code>network</code> and
 <code>origin</code> to drop <strong>A</strong> and <strong>C</strong>. <strong>Dg</strong> and <strong>Dr</strong> need
 only <code>occ</code> and <code>suitability</code>.</p>
     </div>
@@ -193,6 +193,23 @@ only <code>occ</code> and <code>suitability</code>.</p>
     <div class="dont-index"><p><code><a href="rank_download.html">rank_download</a></code>, <code><a href="rank_index.html">rank_index</a></code></p></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
+<span class="r-in"><span><span class="co"># inputs acquired by the download module</span></span></span>
+<span class="r-in"><span><span class="va">inputs</span> <span class="op">&lt;-</span> <span class="fu"><a href="rank_download.html">rank_download</a></span><span class="op">(</span><span class="va">patches</span>, <span class="va">office</span>, crs <span class="op">=</span> <span class="fl">32613</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">scored</span> <span class="op">&lt;-</span> <span class="fu">rank_calculate</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  patches <span class="op">=</span> <span class="va">patches</span>,</span></span>
+<span class="r-in"><span>  occ <span class="op">=</span> <span class="va">known_populations</span>,</span></span>
+<span class="r-in"><span>  suitability <span class="op">=</span> <span class="va">suitability_rast</span>,</span></span>
+<span class="r-in"><span>  records <span class="op">=</span> <span class="va">inputs</span><span class="op">$</span><span class="va">records</span>,</span></span>
+<span class="r-in"><span>  network <span class="op">=</span> <span class="va">inputs</span><span class="op">$</span><span class="va">network</span>,</span></span>
+<span class="r-in"><span>  origin <span class="op">=</span> <span class="va">inputs</span><span class="op">$</span><span class="va">origin</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">scored</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">scored</span><span class="op">$</span><span class="va">rank</span><span class="op">)</span>, <span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

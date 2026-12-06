@@ -36,3 +36,11 @@ Scalar average precision.
 
 [`ap_pointwise`](https://sagesteppe.github.io/lsed/reference/ap_pointwise.md),
 [`ap_scalar_to_prev`](https://sagesteppe.github.io/lsed/reference/ap_scalar_to_prev.md).
+
+## Examples
+
+``` r
+# average precision implied by a binormal ROC (separation mu = 1.5) at 5% prevalence
+ap_binormal(mu = 1.5, pi = 0.05)
+#> [1] 0.3358187
+```

@@ -55,3 +55,31 @@ highest priority). The weights used are on attribute `weights`.
 - **NA-safe.** A unit missing one term is scored on its remaining terms,
   because the weighted mean renormalises per row. A unit missing *every*
   term is `NA`.
+
+## Examples
+
+``` r
+set.seed(1)
+P  <- runif(6) # model suitability
+Dg <- runif(6) # geographic-distance term
+A  <- runif(6) # accessibility term
+rank_index(P = P, Dg = Dg, A = A) # equal-weight combined priority
+#>            P        Dg         A     index rank
+#> 1 0.09033885 1.0000000 0.4983842 0.5295744    3
+#> 2 0.24123953 0.6784675 0.0000000 0.3065690    5
+#> 3 0.52534727 0.6425811 0.6346433 0.6008572    2
+#> 4 1.00000000 0.0000000 0.1868955 0.3956318    4
+#> 5 0.00000000 0.1633142 0.5487224 0.2373455    6
+#> 6 0.98610369 0.1299942 1.0000000 0.7053660    1
+
+# up-weight accessibility; a unit missing a term is scored on the rest
+Dg[2] <- NA
+rank_index(P = P, Dg = Dg, A = A, weights = c(A = 2))
+#>            P        Dg         A      index rank
+#> 1 0.09033885 1.0000000 0.4983842 0.52177683    3
+#> 2 0.24123953        NA 0.0000000 0.08041318    6
+#> 3 0.52534727 0.6425811 0.6346433 0.60930374    2
+#> 4 1.00000000 0.0000000 0.1868955 0.34344775    4
+#> 5 0.00000000 0.1633142 0.5487224 0.31518976    5
+#> 6 0.98610369 0.1299942 1.0000000 0.77902448    1
+```

@@ -79,6 +79,30 @@ are, rather than across the empty country between them.</p>
     <p>The unit centroids as <span class="pkg">sf</span> points with a <code>cluster</code> id column.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+<span class="r-in"><span><span class="va">pts</span> <span class="op">&lt;-</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_as_sf.html" class="external-link">st_as_sf</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>    lon <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">105.55</span>, <span class="op">-</span><span class="fl">105.54</span>, <span class="op">-</span><span class="fl">105.20</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>    lat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">39.05</span>, <span class="fl">39.06</span>, <span class="fl">39.30</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="op">)</span>,</span></span>
+<span class="r-in"><span>  coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lon"</span>, <span class="st">"lat"</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">4326</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># the two nearby points share a cluster; the far one is its own</span></span></span>
+<span class="r-in"><span><span class="fu">cluster_patches</span><span class="op">(</span><span class="va">pts</span>, eps_km <span class="op">=</span> <span class="fl">5</span>, crs <span class="op">=</span> <span class="fl">32613</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Simple feature collection with 3 features and 1 field</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Geometry type: POINT</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Dimension:     XY</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Bounding box:  xmin: 452407.9 ymin: 4322469 xmax: 482755 ymax: 4350088</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Projected CRS: WGS 84 / UTM zone 13N</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                          x cluster</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 POINT (452407.9 4322469)       1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 POINT (453279.8 4323574)       1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   POINT (482755 4350088)       2</span>
+<span class="r-in"><span><span class="co"># }</span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

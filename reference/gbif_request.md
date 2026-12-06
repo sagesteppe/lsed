@@ -63,3 +63,13 @@ The `occ_download` job key (pass to
 
 [`gbif_retrieve`](https://sagesteppe.github.io/lsed/reference/gbif_retrieve.md),
 [`gbif_records`](https://sagesteppe.github.io/lsed/reference/gbif_records.md)
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+bb <- c(-105.6, 39.0, -105.4, 39.2)
+key <- gbif_request(bb, year_from = 2000) # non-blocking; returns a job key
+recs <- gbif_retrieve(key, crs = 32613) # stage 2: wait + download
+} # }
+```

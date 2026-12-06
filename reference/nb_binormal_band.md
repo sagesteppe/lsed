@@ -79,9 +79,7 @@ at the target prevalence. Because `nb_binormal` is monotone increasing
 in `mu`, the PR-AUC endpoints map straight to the band edges.
 
 This is a *plausibility* band (a sensitivity analysis over an assumed
-PR-AUC spread), not a confidence interval. With only a reported PR-AUC
-there is no sampling distribution. Calibrate `spread` from replicate
-models when you have them. See
+PR-AUC spread), not a confidence interval. See
 [`nb_exact_ci`](https://sagesteppe.github.io/lsed/reference/nb_exact_ci.md)
 for the model-free sampling band when raw predictions are available.
 
@@ -96,3 +94,16 @@ strategy. Use `side = "both"` for upper and lower edges.
 [`nb_binormal`](https://sagesteppe.github.io/lsed/reference/nb_binormal.md),
 [`nb_exact_ci`](https://sagesteppe.github.io/lsed/reference/nb_exact_ci.md),
 [`ap_scalar_to_prev`](https://sagesteppe.github.io/lsed/reference/ap_scalar_to_prev.md)
+
+## Examples
+
+``` r
+# band from a reported PR-AUC of 0.60 +/- 0.04, measured and re-priced to 5%
+nb_binormal_band(pr_auc = 0.60, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2),
+                 spread = 0.04)
+#>     pt         nb      lower
+#> 1 0.02 0.04171648 0.04105535
+#> 2 0.05 0.03597719 0.03480245
+#> 3 0.10 0.03028396 0.02868121
+#> 4 0.20 0.02346903 0.02152161
+```

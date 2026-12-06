@@ -30,3 +30,12 @@ recalibrate_to_prevalence(prob, p_obs, pi)
 ## Value
 
 Numeric vector of recalibrated probabilities.
+
+## Examples
+
+``` r
+prob <- c(0.2, 0.4, 0.6, 0.8)
+# shift predictions made at 40% prevalence down to a 5% landscape prevalence
+recalibrate_to_prevalence(prob, p_obs = 0.4, pi = 0.05)
+#> [1] 0.01935484 0.05000000 0.10588235 0.24000000
+```

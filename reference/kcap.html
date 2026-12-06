@@ -5,13 +5,23 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Geometric k-means cap on a cell set — kcap"><meta name="description" content="Split a set of cells into ceil(n / capn) compact pieces, each at or below
-capn cells, by k-means on cell (col, row) positions. k is increased
-until no cluster exceeds the cap, because k-means targets equal sizes but does not
-bound them. Sets under the cap pass through as a single piece."><meta property="og:description" content="Split a set of cells into ceil(n / capn) compact pieces, each at or below
-capn cells, by k-means on cell (col, row) positions. k is increased
-until no cluster exceeds the cap, because k-means targets equal sizes but does not
-bound them. Sets under the cap pass through as a single piece."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Geometric k-means cap on a cell set — kcap"><meta name="description" content="Split a set of cells into ceil(n / capn) compact pieces of roughly
+capn cells, by k-means on cell (col, row) positions. As in
+EqualAreaSample() from safeHavens
+(https://sagesteppe.github.io/safeHavens/), the k-means centres are fitted on a bounded
+subsample of the cells, and every cell is then assigned to its nearest centre
+(a Voronoi partition). This keeps the cost near-linear in the number of cells
+rather than running k-means on all of them, and avoids refitting with larger
+k. Piece sizes are therefore approximately, not strictly, bounded by
+capn. Sets under the cap pass through as a single piece."><meta property="og:description" content="Split a set of cells into ceil(n / capn) compact pieces of roughly
+capn cells, by k-means on cell (col, row) positions. As in
+EqualAreaSample() from safeHavens
+(https://sagesteppe.github.io/safeHavens/), the k-means centres are fitted on a bounded
+subsample of the cells, and every cell is then assigned to its nearest centre
+(a Voronoi partition). This keeps the cost near-linear in the number of cells
+rather than running k-means on all of them, and avoids refitting with larger
+k. Piece sizes are therefore approximately, not strictly, bounded by
+capn. Sets under the cap pass through as a single piece."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -49,15 +59,20 @@ bound them. Sets under the cap pass through as a single piece."><meta property="
     </div>
 
     <div class="ref-description section level2">
-    <p>Split a set of cells into <code>ceil(n / capn)</code> compact pieces, each at or below
-<code>capn</code> cells, by k-means on cell (col, row) positions. <code>k</code> is increased
-until no cluster exceeds the cap, because k-means targets equal sizes but does not
-bound them. Sets under the cap pass through as a single piece.</p>
+    <p>Split a set of cells into <code>ceil(n / capn)</code> compact pieces of roughly
+<code>capn</code> cells, by k-means on cell (col, row) positions. As in
+<code>EqualAreaSample()</code> from <span class="pkg">safeHavens</span>
+(<a href="https://sagesteppe.github.io/safeHavens/" class="external-link">https://sagesteppe.github.io/safeHavens/</a>), the k-means centres are fitted on a bounded
+subsample of the cells, and every cell is then assigned to its nearest centre
+(a Voronoi partition). This keeps the cost near-linear in the number of cells
+rather than running k-means on all of them, and avoids refitting with larger
+<code>k</code>. Piece sizes are therefore approximately, not strictly, bounded by
+<code>capn</code>. Sets under the cap pass through as a single piece.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">kcap</span><span class="op">(</span><span class="va">gc</span>, <span class="va">capn</span>, <span class="va">nc</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">kcap</span><span class="op">(</span><span class="va">gc</span>, <span class="va">capn</span>, <span class="va">nc</span>, max_pts <span class="op">=</span> <span class="fl">2000L</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -69,11 +84,15 @@ bound them. Sets under the cap pass through as a single piece.</p>
 
 
 <dt id="arg-capn">capn<a class="anchor" aria-label="anchor" href="#arg-capn"></a></dt>
-<dd><p>Maximum piece size in cells.</p></dd>
+<dd><p>Target maximum piece size in cells.</p></dd>
 
 
 <dt id="arg-nc">nc<a class="anchor" aria-label="anchor" href="#arg-nc"></a></dt>
 <dd><p>Number of columns in the parent raster (to recover col/row from <code>gc</code>).</p></dd>
+
+
+<dt id="arg-max-pts">max_pts<a class="anchor" aria-label="anchor" href="#arg-max-pts"></a></dt>
+<dd><p>Maximum number of cells used to fit the k-means centres.</p></dd>
 
 </dl></div>
     <div class="section level2">
