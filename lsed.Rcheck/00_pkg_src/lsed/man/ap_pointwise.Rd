@@ -9,7 +9,8 @@ ap_pointwise(truth, prob, pi)
 \arguments{
 \item{truth}{Outcomes coded 1 (presence) / 0 (absence).}
 
-\item{prob}{Predicted probabilities (or any score), same length as \code{truth}.}
+\item{prob}{Predicted probabilities (or any score), same length as
+\code{truth}.}
 
 \item{pi}{Target landscape prevalence in (0, 1).}
 }
@@ -17,15 +18,16 @@ ap_pointwise(truth, prob, pi)
 Scalar average precision, or \code{NA_real_} if a class is absent.
 }
 \description{
-Average precision computed directly from predictions on evaluation data, case-weighted to a
-target landscape prevalence with \code{\link{reweight}}. While recall is
-prevalence-invariant, precision is not. Here the weights re-price the PR
-curve. This is the exact route, used whenever the evaluation set is available.
+Average precision computed directly from predictions on evaluation data,
+case-weighted to a target landscape prevalence with \code{\link{reweight}}.
+While recall is prevalence-invariant, precision is not. Here the weights
+re-price the PR curve. This is the exact route, used whenever the evaluation
+set is available.
 }
 \examples{
 truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-           0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 # average precision re-priced to a 5\% landscape prevalence
 ap_pointwise(truth, prob, pi = 0.05)
 }

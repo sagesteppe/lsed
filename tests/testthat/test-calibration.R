@@ -17,9 +17,11 @@ test_that("cox_calibration returns the documented, named pair", {
 test_that("a perfectly calibrated large sample recovers slope 1, intercept 0", {
   set.seed(21)
   n <- 20000
-  lp <- rnorm(n, 0, 1.5) # true linear predictor
+  # true linear predictor
+  lp <- rnorm(n, 0, 1.5)
   prob <- plogis(lp)
-  truth <- rbinom(n, 1, prob) # outcomes drawn from those same probs
+  # outcomes drawn from those same probs
+  truth <- rbinom(n, 1, prob)
   cc <- cox_calibration(truth, prob)
   expect_equal(unname(cc["cox_slope"]), 1, tolerance = 0.1)
   expect_equal(unname(cc["cox_intercept"]), 0, tolerance = 0.1)
@@ -48,7 +50,10 @@ test_that("recalibration preserves ordering and moves with the target", {
   prob <- c(0.1, 0.3, 0.5, 0.7, 0.9)
   down <- recalibrate_to_prevalence(prob, p_obs = 0.4, pi = 0.05)
   up <- recalibrate_to_prevalence(prob, p_obs = 0.4, pi = 0.60)
-  expect_equal(order(down), order(prob)) # rank order intact
-  expect_true(all(down < prob)) # lower target prevalence lowers probs
-  expect_true(all(up > prob)) # higher target raises them
+  # rank order intact
+  expect_equal(order(down), order(prob))
+  # lower target prevalence lowers probs
+  expect_true(all(down < prob))
+  # higher target raises them
+  expect_true(all(up > prob))
 })

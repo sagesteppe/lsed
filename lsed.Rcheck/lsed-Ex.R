@@ -33,12 +33,12 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 ## Not run: 
 ##D lines <- osm_access(c(-105.6, 39.0, -105.4, 39.2), crs = 32613)
 ##D units <- sf::st_as_sf(
-##D   data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
-##D   coords = c("lon", "lat"), crs = 4326
+##D data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
+##D coords = c("lon", "lat"), crs = 4326
 ##D )
 ##D office <- sf::st_as_sf(
-##D   data.frame(lon = -105.52, lat = 39.02),
-##D   coords = c("lon", "lat"), crs = 4326
+##D data.frame(lon = -105.52, lat = 39.02),
+##D coords = c("lon", "lat"), crs = 4326
 ##D )
 ##D acc <- accessibility(lines, units, origins = office)
 ##D acc$patches[, c("access_hr", "A")]
@@ -62,7 +62,7 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 
 ### ** Examples
 
-# average precision implied by a binormal ROC (separation mu = 1.5) at 5% prevalence
+# average precision implied by a binormal ROC (mu = 1.5) at 5% prevalence
 ap_binormal(mu = 1.5, pi = 0.05)
 
 
@@ -85,7 +85,7 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 
 truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-           0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 # average precision re-priced to a 5% landscape prevalence
 ap_pointwise(truth, prob, pi = 0.05)
 
@@ -152,8 +152,8 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 
 ## No test: 
 template <- terra::rast(
-  nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
-  crs = "EPSG:32613"
+nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
+crs = "EPSG:32613"
 )
 set.seed(1)
 suit <- terra::setValues(template, runif(terra::ncell(template)))
@@ -200,11 +200,11 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 
 ## No test: 
 pts <- sf::st_as_sf(
-  data.frame(
-    lon = c(-105.55, -105.54, -105.20),
-    lat = c(39.05, 39.06, 39.30)
-  ),
-  coords = c("lon", "lat"), crs = 4326
+data.frame(
+lon = c(-105.55, -105.54, -105.20),
+lat = c(39.05, 39.06, 39.30)
+),
+coords = c("lon", "lat"), crs = 4326
 )
 # the two nearby points share a cluster; the far one is its own
 cluster_patches(pts, eps_km = 5, crs = 32613)
@@ -232,10 +232,10 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 ## No test: 
 set.seed(1)
 pts <- sf::st_as_sf(
-  data.frame(x = runif(20, 0, 5000), y = runif(20, 0, 5000)),
-  coords = c("x", "y"), crs = 32613
+data.frame(x = runif(20, 0, 5000), y = runif(20, 0, 5000)),
+coords = c("x", "y"), crs = 32613
 )
-cluster_region_extents(pts, k = 2, buffer_m = 500) # one SpatExtent per cluster
+cluster_region_extents(pts, k = 2, buffer_m = 500) # one per cluster
 ## End(No test)
 
 
@@ -259,9 +259,9 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 ## Not run: 
 ##D acc <- accessibility(lines, units, origins = office)
 ##D complementarity(
-##D   net = acc$net,
-##D   patch_nodes = acc$patch_nodes,
-##D   areas = c(40, 60) # unit areas in acres
+##D net = acc$net,
+##D patch_nodes = acc$patch_nodes,
+##D areas = c(40, 60) # unit areas in acres
 ##D )
 ## End(Not run)
 
@@ -308,14 +308,14 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 
 ## No test: 
 template <- terra::rast(
-  nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
-  crs = "EPSG:32613"
+nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
+crs = "EPSG:32613"
 )
 set.seed(1)
 friction <- terra::setValues(template, runif(terra::ncell(template), 1, 10))
 pops <- sf::st_as_sf(
-  data.frame(x = c(500, 1500), y = c(500, 1500)),
-  coords = c("x", "y"), crs = 32613
+data.frame(x = c(500, 1500), y = c(500, 1500)),
+coords = c("x", "y"), crs = 32613
 )
 Dr <- cost_distance(friction, pops, invert = TRUE) # accessible = high
 ## End(No test)
@@ -340,7 +340,7 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 
 truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-           0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 cox_calibration(truth, prob)
 
 
@@ -436,12 +436,12 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 
 ## No test: 
 template <- terra::rast(
-  nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
-  crs = "EPSG:32613"
+nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
+crs = "EPSG:32613"
 )
 pops <- sf::st_as_sf(
-  data.frame(x = c(500, 1500), y = c(500, 1500)),
-  coords = c("x", "y"), crs = 32613
+data.frame(x = c(500, 1500), y = c(500, 1500)),
+coords = c("x", "y"), crs = 32613
 )
 Dg <- geo_distance(pops, template, invert = TRUE) # near a population = high
 ## End(No test)
@@ -464,8 +464,8 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 ### ** Examples
 
 origin <- c(
-  "FIA plot network", "iNaturalist casual grade",
-  "NEON vegetation structure", "herbarium specimen", NA
+"FIA plot network", "iNaturalist casual grade",
+"NEON vegetation structure", "herbarium specimen", NA
 )
 guess_record_type(origin) # "Plot" / "Opportunistic" (NA stays NA)
 
@@ -509,7 +509,7 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 
 # band from a reported PR-AUC of 0.60 +/- 0.04, measured and re-priced to 5%
 nb_binormal_band(pr_auc = 0.60, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2),
-                 spread = 0.04)
+spread = 0.04)
 
 
 
@@ -530,7 +530,7 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 
 truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-           0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 nb_exact(truth, prob, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2))
 
 
@@ -552,7 +552,7 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 
 truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-           0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 nb_exact_ci(truth, prob, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2), B = 199)
 
 
@@ -617,8 +617,8 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 
 ## Not run: 
 ##D pts <- sf::st_as_sf(
-##D   data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
-##D   coords = c("lon", "lat"), crs = 4326
+##D data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
+##D coords = c("lon", "lat"), crs = 4326
 ##D )
 ##D office <- c(-105.52, 39.02) # trip origin (lon, lat)
 ##D net <- osm_network_for(pts, office, crs = 32613)
@@ -644,13 +644,13 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 
 set.seed(1)
 pts <- sf::st_as_sf(
-  data.frame(
-    lon = runif(20, -105.6, -105.5), lat = runif(20, 39.0, 39.1),
-    observed = rbinom(20, 1, 0.3), p = runif(20)
-  ),
-  coords = c("lon", "lat"), crs = 4326
+data.frame(
+lon = runif(20, -105.6, -105.5), lat = runif(20, 39.0, 39.1),
+observed = rbinom(20, 1, 0.3), p = runif(20)
+),
+coords = c("lon", "lat"), crs = 4326
 )
-# `predicted` here is a column; it can also be a SpatRaster or a numeric vector
+# `predicted` can also be a SpatRaster or a numeric vector
 head(point_residuals(pts, observed = "observed", predicted = "p"))
 
 
@@ -673,7 +673,7 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 
 truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-           0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 pr_auc(truth, prob)   # average precision at the sample's own prevalence
 
 
@@ -715,7 +715,7 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 
 truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-           0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 head(pr_curve_exact(truth, prob, pi = 0.05))
 
 
@@ -739,12 +739,12 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 ##D # inputs acquired by the download module
 ##D inputs <- rank_download(patches, office, crs = 32613)
 ##D scored <- rank_calculate(
-##D   patches = patches,
-##D   occ = known_populations,
-##D   suitability = suitability_rast,
-##D   records = inputs$records,
-##D   network = inputs$network,
-##D   origin = inputs$origin
+##D patches = patches,
+##D occ = known_populations,
+##D suitability = suitability_rast,
+##D records = inputs$records,
+##D network = inputs$network,
+##D origin = inputs$origin
 ##D )
 ##D head(scored[order(scored$rank), ])
 ## End(Not run)
@@ -769,8 +769,8 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 
 ## Not run: 
 ##D pts <- sf::st_as_sf(
-##D   data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
-##D   coords = c("lon", "lat"), crs = 4326
+##D data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
+##D coords = c("lon", "lat"), crs = 4326
 ##D )
 ##D office <- c(-105.52, 39.02) # trip origin (lon, lat)
 ##D # pulls GBIF records + the OSM network in parallel; writes both GeoPackages
@@ -852,12 +852,15 @@ g <- expand.grid(x = seq(0, 900, 100), y = seq(0, 900, 100))
 d <- as.matrix(dist(g))
 set.seed(1)
 g$resid <- as.numeric(
-  t(chol(exp(-d / 250) + diag(0.02, nrow(g)))) %*% rnorm(nrow(g))
+t(chol(exp(-d / 250) + diag(0.02, nrow(g)))) %*% rnorm(nrow(g))
 )
 pts <- sf::st_as_sf(g, coords = c("x", "y"), crs = 32613)
 
 # a coarse prediction raster to correct, in the same planar CRS
-pred <- terra::rast(terra::ext(0, 900, 0, 900), resolution = 150, crs = "EPSG:32613")
+pred <- terra::rast(
+  terra::ext(0, 900, 0, 900),
+  resolution = 150, crs = "EPSG:32613"
+)
 terra::values(pred) <- 0.5
 
 res <- reduce_spatial_bias(pts, newdata = pred)
@@ -904,7 +907,7 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 
 truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-           0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 roc_auc(truth, prob)
 
 
@@ -930,8 +933,8 @@ n <- 60
 coords <- cbind(x = runif(n, 0, 2000), y = runif(n, 0, 2000))
 species <- rep(c("sp_a", "sp_b"), each = n / 2)
 template <- terra::rast(
-  nrows = 40, ncols = 40, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
-  crs = "EPSG:32613"
+nrows = 40, ncols = 40, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
+crs = "EPSG:32613"
 )
 S <- survey_surface(coords, species, template = template, sigma = 150)
 ## End(No test)
@@ -1004,8 +1007,8 @@ base::assign(".ptime", proc.time(), pos = "CheckExEnv")
 
 ## No test: 
 dem <- terra::rast(
-  nrows = 30, ncols = 30, xmin = 0, xmax = 3000, ymin = 0, ymax = 3000,
-  crs = "EPSG:32613"
+nrows = 30, ncols = 30, xmin = 0, xmax = 3000, ymin = 0, ymax = 3000,
+crs = "EPSG:32613"
 )
 set.seed(1)
 terra::values(dem) <- 1000 + 200 * runif(terra::ncell(dem))

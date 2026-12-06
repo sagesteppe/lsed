@@ -52,12 +52,12 @@ Type 'q()' to quit R.
 > ## Not run: 
 > ##D lines <- osm_access(c(-105.6, 39.0, -105.4, 39.2), crs = 32613)
 > ##D units <- sf::st_as_sf(
-> ##D   data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
-> ##D   coords = c("lon", "lat"), crs = 4326
+> ##D data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
+> ##D coords = c("lon", "lat"), crs = 4326
 > ##D )
 > ##D office <- sf::st_as_sf(
-> ##D   data.frame(lon = -105.52, lat = 39.02),
-> ##D   coords = c("lon", "lat"), crs = 4326
+> ##D data.frame(lon = -105.52, lat = 39.02),
+> ##D coords = c("lon", "lat"), crs = 4326
 > ##D )
 > ##D acc <- accessibility(lines, units, origins = office)
 > ##D acc$patches[, c("access_hr", "A")]
@@ -81,7 +81,7 @@ Type 'q()' to quit R.
 > 
 > ### ** Examples
 > 
-> # average precision implied by a binormal ROC (separation mu = 1.5) at 5% prevalence
+> # average precision implied by a binormal ROC (mu = 1.5) at 5% prevalence
 > ap_binormal(mu = 1.5, pi = 0.05)
 [1] 0.3358187
 > 
@@ -105,7 +105,7 @@ Type 'q()' to quit R.
 > 
 > truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 > prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-+            0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
++ 0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 > # average precision re-priced to a 5% landscape prevalence
 > ap_pointwise(truth, prob, pi = 0.05)
 [1] 0.6515608
@@ -182,8 +182,8 @@ $implied_roc_auc
 > 
 > ## No test: 
 > template <- terra::rast(
-+   nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
-+   crs = "EPSG:32613"
++ nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
++ crs = "EPSG:32613"
 + )
 > set.seed(1)
 > suit <- terra::setValues(template, runif(terra::ncell(template)))
@@ -231,11 +231,11 @@ $implied_roc_auc
 > 
 > ## No test: 
 > pts <- sf::st_as_sf(
-+   data.frame(
-+     lon = c(-105.55, -105.54, -105.20),
-+     lat = c(39.05, 39.06, 39.30)
-+   ),
-+   coords = c("lon", "lat"), crs = 4326
++ data.frame(
++ lon = c(-105.55, -105.54, -105.20),
++ lat = c(39.05, 39.06, 39.30)
++ ),
++ coords = c("lon", "lat"), crs = 4326
 + )
 > # the two nearby points share a cluster; the far one is its own
 > cluster_patches(pts, eps_km = 5, crs = 32613)
@@ -272,10 +272,10 @@ Projected CRS: WGS 84 / UTM zone 13N
 > ## No test: 
 > set.seed(1)
 > pts <- sf::st_as_sf(
-+   data.frame(x = runif(20, 0, 5000), y = runif(20, 0, 5000)),
-+   coords = c("x", "y"), crs = 32613
++ data.frame(x = runif(20, 0, 5000), y = runif(20, 0, 5000)),
++ coords = c("x", "y"), crs = 32613
 + )
-> cluster_region_extents(pts, k = 2, buffer_m = 500) # one SpatExtent per cluster
+> cluster_region_extents(pts, k = 2, buffer_m = 500) # one per cluster
 [[1]]
 SpatExtent : -191.06864766217768, 4349.2070999927819, 431.08800705522299, 5173.5261555295438 (xmin, xmax, ymin, ymax)
 
@@ -305,9 +305,9 @@ SpatExtent : 2803.9889624342322, 5459.530474152416, -433.04833420552313, 2556.37
 > ## Not run: 
 > ##D acc <- accessibility(lines, units, origins = office)
 > ##D complementarity(
-> ##D   net = acc$net,
-> ##D   patch_nodes = acc$patch_nodes,
-> ##D   areas = c(40, 60) # unit areas in acres
+> ##D net = acc$net,
+> ##D patch_nodes = acc$patch_nodes,
+> ##D areas = c(40, 60) # unit areas in acres
 > ##D )
 > ## End(Not run)
 > 
@@ -354,14 +354,14 @@ SpatExtent : 2803.9889624342322, 5459.530474152416, -433.04833420552313, 2556.37
 > 
 > ## No test: 
 > template <- terra::rast(
-+   nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
-+   crs = "EPSG:32613"
++ nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
++ crs = "EPSG:32613"
 + )
 > set.seed(1)
 > friction <- terra::setValues(template, runif(terra::ncell(template), 1, 10))
 > pops <- sf::st_as_sf(
-+   data.frame(x = c(500, 1500), y = c(500, 1500)),
-+   coords = c("x", "y"), crs = 32613
++ data.frame(x = c(500, 1500), y = c(500, 1500)),
++ coords = c("x", "y"), crs = 32613
 + )
 > Dr <- cost_distance(friction, pops, invert = TRUE) # accessible = high
 > ## End(No test)
@@ -386,7 +386,7 @@ SpatExtent : 2803.9889624342322, 5459.530474152416, -433.04833420552313, 2556.37
 > 
 > truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 > prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-+            0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
++ 0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 > cox_calibration(truth, prob)
 cox_intercept     cox_slope 
    -0.2262676     3.0866973 
@@ -484,12 +484,12 @@ cox_intercept     cox_slope
 > 
 > ## No test: 
 > template <- terra::rast(
-+   nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
-+   crs = "EPSG:32613"
++ nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
++ crs = "EPSG:32613"
 + )
 > pops <- sf::st_as_sf(
-+   data.frame(x = c(500, 1500), y = c(500, 1500)),
-+   coords = c("x", "y"), crs = 32613
++ data.frame(x = c(500, 1500), y = c(500, 1500)),
++ coords = c("x", "y"), crs = 32613
 + )
 > Dg <- geo_distance(pops, template, invert = TRUE) # near a population = high
 > ## End(No test)
@@ -512,8 +512,8 @@ cox_intercept     cox_slope
 > ### ** Examples
 > 
 > origin <- c(
-+   "FIA plot network", "iNaturalist casual grade",
-+   "NEON vegetation structure", "herbarium specimen", NA
++ "FIA plot network", "iNaturalist casual grade",
++ "NEON vegetation structure", "herbarium specimen", NA
 + )
 > guess_record_type(origin) # "Plot" / "Opportunistic" (NA stays NA)
 [1] "Plot"          "Opportunistic" "Plot"          "Opportunistic"
@@ -560,7 +560,7 @@ cox_intercept     cox_slope
 > 
 > # band from a reported PR-AUC of 0.60 +/- 0.04, measured and re-priced to 5%
 > nb_binormal_band(pr_auc = 0.60, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2),
-+                  spread = 0.04)
++ spread = 0.04)
     pt         nb      lower
 1 0.02 0.04171648 0.04105535
 2 0.05 0.03597719 0.03480245
@@ -586,7 +586,7 @@ cox_intercept     cox_slope
 > 
 > truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 > prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-+            0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
++ 0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 > nb_exact(truth, prob, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2))
 [1]  0.03061224  0.00000000 -0.05555556 -0.12272727
 > 
@@ -609,7 +609,7 @@ cox_intercept     cox_slope
 > 
 > truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 > prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-+            0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
++ 0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 > nb_exact_ci(truth, prob, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2), B = 199)
     pt          nb       lower
 1 0.02  0.03061224  0.03061224
@@ -680,8 +680,8 @@ cox_intercept     cox_slope
 > 
 > ## Not run: 
 > ##D pts <- sf::st_as_sf(
-> ##D   data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
-> ##D   coords = c("lon", "lat"), crs = 4326
+> ##D data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
+> ##D coords = c("lon", "lat"), crs = 4326
 > ##D )
 > ##D office <- c(-105.52, 39.02) # trip origin (lon, lat)
 > ##D net <- osm_network_for(pts, office, crs = 32613)
@@ -707,13 +707,13 @@ cox_intercept     cox_slope
 > 
 > set.seed(1)
 > pts <- sf::st_as_sf(
-+   data.frame(
-+     lon = runif(20, -105.6, -105.5), lat = runif(20, 39.0, 39.1),
-+     observed = rbinom(20, 1, 0.3), p = runif(20)
-+   ),
-+   coords = c("lon", "lat"), crs = 4326
++ data.frame(
++ lon = runif(20, -105.6, -105.5), lat = runif(20, 39.0, 39.1),
++ observed = rbinom(20, 1, 0.3), p = runif(20)
++ ),
++ coords = c("lon", "lat"), crs = 4326
 + )
-> # `predicted` here is a column; it can also be a SpatRaster or a numeric vector
+> # `predicted` can also be a SpatRaster or a numeric vector
 > head(point_residuals(pts, observed = "observed", predicted = "p"))
 Simple feature collection with 6 features and 4 fields
 Geometry type: POINT
@@ -748,7 +748,7 @@ Geodetic CRS:  WGS 84
 > 
 > truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 > prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-+            0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
++ 0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 > pr_auc(truth, prob)   # average precision at the sample's own prevalence
 [1] 0.8766234
 > 
@@ -798,7 +798,7 @@ Geodetic CRS:  WGS 84
 > 
 > truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 > prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-+            0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
++ 0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 > head(pr_curve_exact(truth, prob, pi = 0.05))
      recall precision
 1 0.1428571 1.0000000
@@ -829,12 +829,12 @@ Geodetic CRS:  WGS 84
 > ##D # inputs acquired by the download module
 > ##D inputs <- rank_download(patches, office, crs = 32613)
 > ##D scored <- rank_calculate(
-> ##D   patches = patches,
-> ##D   occ = known_populations,
-> ##D   suitability = suitability_rast,
-> ##D   records = inputs$records,
-> ##D   network = inputs$network,
-> ##D   origin = inputs$origin
+> ##D patches = patches,
+> ##D occ = known_populations,
+> ##D suitability = suitability_rast,
+> ##D records = inputs$records,
+> ##D network = inputs$network,
+> ##D origin = inputs$origin
 > ##D )
 > ##D head(scored[order(scored$rank), ])
 > ## End(Not run)
@@ -859,8 +859,8 @@ Geodetic CRS:  WGS 84
 > 
 > ## Not run: 
 > ##D pts <- sf::st_as_sf(
-> ##D   data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
-> ##D   coords = c("lon", "lat"), crs = 4326
+> ##D data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
+> ##D coords = c("lon", "lat"), crs = 4326
 > ##D )
 > ##D office <- c(-105.52, 39.02) # trip origin (lon, lat)
 > ##D # pulls GBIF records + the OSM network in parallel; writes both GeoPackages
@@ -957,12 +957,15 @@ Geodetic CRS:  WGS 84
 > d <- as.matrix(dist(g))
 > set.seed(1)
 > g$resid <- as.numeric(
-+   t(chol(exp(-d / 250) + diag(0.02, nrow(g)))) %*% rnorm(nrow(g))
++ t(chol(exp(-d / 250) + diag(0.02, nrow(g)))) %*% rnorm(nrow(g))
 + )
 > pts <- sf::st_as_sf(g, coords = c("x", "y"), crs = 32613)
 > 
 > # a coarse prediction raster to correct, in the same planar CRS
-> pred <- terra::rast(terra::ext(0, 900, 0, 900), resolution = 150, crs = "EPSG:32613")
+> pred <- terra::rast(
++   terra::ext(0, 900, 0, 900),
++   resolution = 150, crs = "EPSG:32613"
++ )
 > terra::values(pred) <- 0.5
 > 
 > res <- reduce_spatial_bias(pts, newdata = pred)
@@ -1020,7 +1023,7 @@ max value   :                     1
 > 
 > truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 > prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-+            0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
++ 0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 > roc_auc(truth, prob)
 [1] 0.8961039
 > 
@@ -1047,8 +1050,8 @@ max value   :                     1
 > coords <- cbind(x = runif(n, 0, 2000), y = runif(n, 0, 2000))
 > species <- rep(c("sp_a", "sp_b"), each = n / 2)
 > template <- terra::rast(
-+   nrows = 40, ncols = 40, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
-+   crs = "EPSG:32613"
++ nrows = 40, ncols = 40, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
++ crs = "EPSG:32613"
 + )
 > S <- survey_surface(coords, species, template = template, sigma = 150)
 > ## End(No test)
@@ -1124,8 +1127,8 @@ max value   :                     1
 > 
 > ## No test: 
 > dem <- terra::rast(
-+   nrows = 30, ncols = 30, xmin = 0, xmax = 3000, ymin = 0, ymax = 3000,
-+   crs = "EPSG:32613"
++ nrows = 30, ncols = 30, xmin = 0, xmax = 3000, ymin = 0, ymax = 3000,
++ crs = "EPSG:32613"
 + )
 > set.seed(1)
 > terra::values(dem) <- 1000 + 200 * runif(terra::ncell(dem))
@@ -1141,7 +1144,7 @@ max value   :                     1
 > cleanEx()
 > options(digits = 7L)
 > base::cat("Time elapsed: ", proc.time() - base::get("ptime", pos = 'CheckExEnv'),"\n")
-Time elapsed:  5.559 2.92 4.652 0 0 
+Time elapsed:  5.711 2.812 4.73 0 0 
 > grDevices::dev.off()
 null device 
           1 

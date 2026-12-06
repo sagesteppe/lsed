@@ -11,7 +11,8 @@ kcap(gc, capn, nc, max_pts = 2000L)
 
 \item{capn}{Target maximum piece size in cells.}
 
-\item{nc}{Number of columns in the parent raster (to recover col/row from \code{gc}).}
+\item{nc}{Number of columns in the parent raster (to recover col/row from
+\code{gc}).}
 
 \item{max_pts}{Maximum number of cells used to fit the k-means centres.}
 }
@@ -22,11 +23,12 @@ Integer cluster label per cell (all \code{1L} when \code{n <= capn}).
 Split a set of cells into \code{ceil(n / capn)} compact pieces of roughly
 \code{capn} cells, by k-means on cell (col, row) positions. As in
 \code{EqualAreaSample()} from \pkg{safeHavens}
-(\url{https://sagesteppe.github.io/safeHavens/}), the k-means centres are fitted on a bounded
-subsample of the cells, and every cell is then assigned to its nearest centre
-(a Voronoi partition). This keeps the cost near-linear in the number of cells
-rather than running k-means on all of them, and avoids refitting with larger
-\code{k}. Piece sizes are therefore approximately, not strictly, bounded by
-\code{capn}. Sets under the cap pass through as a single piece.
+(\url{https://sagesteppe.github.io/safeHavens/}), the k-means centres are
+fitted on a bounded subsample of the cells, and every cell is then assigned
+to its nearest centre (a Voronoi partition). This keeps the cost near-linear
+in the number of cells rather than running k-means on all of them, and avoids
+refitting with larger \code{k}. Piece sizes are therefore approximately, not
+strictly, bounded by \code{capn}. Sets under the cap pass through as a single
+piece.
 }
 \keyword{internal}

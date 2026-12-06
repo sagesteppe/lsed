@@ -9,7 +9,8 @@ papply(groups, fn, cores = 1)
 \arguments{
 \item{groups}{A list (e.g. from \code{split}) of per-patch cell positions.}
 
-\item{fn}{A function of one group element returning that patch's local labels.}
+\item{fn}{A function of one group element returning that patch's local
+labels.}
 
 \item{cores}{Integer worker count (\code{1} = serial).}
 }
@@ -19,8 +20,9 @@ A list the same length/order as \code{groups}.
 \description{
 Runs \code{fn} over the elements of \code{groups} (one per patch) with
 \code{\link[parallel]{mclapply}} when \code{cores > 1}, else \code{lapply}.
-\code{mclapply} forks (copy-on-write), so the large shared vectors are not serialised.
-On Windows, \code{cores > 1} degrades to serial automatically. Output order always
-matches input order, so results stay deterministic regardless of \code{cores}.
+\code{mclapply} forks (copy-on-write), so the large shared vectors are not
+serialised. On Windows, \code{cores > 1} degrades to serial automatically.
+Output order always matches input order, so results stay deterministic
+regardless of \code{cores}.
 }
 \keyword{internal}

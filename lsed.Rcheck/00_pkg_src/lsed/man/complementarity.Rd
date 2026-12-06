@@ -15,51 +15,53 @@ complementarity(
 )
 }
 \arguments{
-\item{net}{The \code{net} element from \code{\link{accessibility}} (its \code{graph}
-holds the unit nodes).}
+\item{net}{The \code{net} element from \code{\link{accessibility}} (its
+\code{graph} holds the unit nodes).}
 
-\item{patch_nodes}{The \code{patch_nodes} from \code{\link{accessibility}}, aligned
-to \code{areas}.}
+\item{patch_nodes}{The \code{patch_nodes} from \code{\link{accessibility}},
+aligned to \code{areas}.}
 
 \item{areas}{Numeric unit areas (acres), one per \code{patch_nodes} in order.}
 
 \item{target_area}{A day's worth of unit area to assemble, in acres (default
 \code{50}). It is loose, being the saturation scale and not a hard quota.}
 
-\item{cap_q}{Upper quantile (on \eqn{(0, 1]}) at which the raw assembly cost is
-clamped before rescaling (default \code{0.95}). The isolation cost has a long right
-tail. A lone fragment can range far, and unreachable units are \code{Inf}. A single
-outlier otherwise stretches the min-max rescale and flattens the gradient among the
-units that actually differ. Costs above the \code{cap_q} quantile of the
-\emph{finite} costs (and every \code{Inf}) are set to that quantile, so all such
-units count as equally, maximally isolated. The cap is applied to
-\code{assemble_hr} itself, so it also carries through when the raw hours are
-rescaled downstream (e.g. by \code{\link{rank_index}} in
-\code{\link{rank_calculate}}). \code{NULL} disables the cap, and then \code{Inf}
-falls back to the worst finite cost, as before.}
+\item{cap_q}{Upper quantile (on \eqn{(0, 1]}) at which the raw assembly cost
+is clamped before rescaling (default \code{0.95}). The isolation cost has a
+long right tail. A lone fragment can range far, and unreachable units are
+\code{Inf}. A single outlier otherwise stretches the min-max rescale and
+flattens the gradient among the units that actually differ. Costs above the
+\code{cap_q} quantile of the \emph{finite} costs (and every \code{Inf}) are
+set to that quantile, so all such units count as equally, maximally
+isolated. The cap is applied to \code{assemble_hr} itself, so it also
+carries through when the raw hours are rescaled downstream (e.g. by
+\code{\link{rank_index}} in \code{\link{rank_calculate}}). \code{NULL}
+disables the cap, and then \code{Inf} falls back to the worst finite cost,
+as before.}
 
-\item{cores}{Fork workers for the per-unit distance loop (default \code{1}). The loop
-is the cost, so \code{cores} gives a near-linear speed-up. This works on Unix only
-and falls back to serial on Windows.}
+\item{cores}{Fork workers for the per-unit distance loop (default \code{1}).
+The loop is the cost, so \code{cores} gives a near-linear speed-up. This
+works on Unix only and falls back to serial on Windows.}
 
-\item{invert}{If \code{TRUE} (default), return the flipped score \eqn{1 - \tilde c}
-(well-connected = high), the index form. Raw assembly cost is kept in
-\code{assemble_hr}.}
+\item{invert}{If \code{TRUE} (default), return the flipped score
+\eqn{1 - \tilde c} (well-connected = high), the index form. Raw assembly
+cost is kept in \code{assemble_hr}.}
 }
 \value{
-A data.frame with \code{patch_node}, \code{assemble_hr} and \code{C} on
-  \eqn{[0, 1]}, in \code{patch_nodes} order. \code{assemble_hr} is the travel hours
-  to gather \code{target_area}, clamped at the \code{cap_q} quantile. Units that
-  never total it take that capped worst value.
+A data.frame with \code{patch_node}, \code{assemble_hr} and \code{C}
+  on \eqn{[0, 1]}, in \code{patch_nodes} order. \code{assemble_hr} is the
+  travel hours to gather \code{target_area}, clamped at the \code{cap_q}
+  quantile. Units that never total it take that capped worst value.
 }
 \description{
 An isolation penalty, scaled by \strong{area} rather than count so a knot of
-fragments does not out-rank a real unit. For each unit, walk outward over the network
-(cheapest travel first), accumulating neighbouring unit \emph{acreage} until a
-\code{target_area} day's worth is gathered. The travel cost that bundle required is
-the isolation measure. The score is inverted so well-connected
-units are high and isolated ones are penalised. It makes no day-length assumption,
-only a surveyable unit area target; i.e. daily total area to survey.
+fragments does not out-rank a real unit. For each unit, walk outward over the
+network (cheapest travel first), accumulating neighbouring unit
+\emph{acreage} until a \code{target_area} day's worth is gathered. The travel
+cost that bundle required is the isolation measure. The score is inverted so
+well-connected units are high and isolated ones are penalised. It makes no
+day-length assumption, only a surveyable unit area target; i.e. daily total
+area to survey.
 }
 \details{
 Run on the augmented graph returned by \code{\link{accessibility}} (units are
@@ -69,9 +71,9 @@ already nodes there).
 \dontrun{
 acc <- accessibility(lines, units, origins = office)
 complementarity(
-  net = acc$net,
-  patch_nodes = acc$patch_nodes,
-  areas = c(40, 60) # unit areas in acres
+net = acc$net,
+patch_nodes = acc$patch_nodes,
+areas = c(40, 60) # unit areas in acres
 )
 }
 }

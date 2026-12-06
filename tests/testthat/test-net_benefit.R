@@ -13,7 +13,8 @@ test_that("nb_exact is vectorised over pt and bounded above by prevalence", {
   pt <- c(0.02, 0.05, 0.1, 0.2, 0.3)
   nb <- nb_exact(truth, prob, pi = 0.05, pt = pt)
   expect_length(nb, length(pt))
-  expect_true(all(nb <= 0.05 + 1e-9)) # net benefit can never exceed prevalence
+  # net benefit can never exceed prevalence
+  expect_true(all(nb <= 0.05 + 1e-9))
 })
 
 test_that("nb_exact collapses to treat-all when everyone is flagged", {
@@ -40,7 +41,8 @@ test_that("nb_binormal is vectorised, finite, and improves with separation", {
   nb1 <- nb_binormal(mu = 2.0, pi, pt)
   expect_length(nb0, length(pt))
   expect_true(all(is.finite(nb0)))
-  expect_true(all(nb1 >= nb0 - 1e-9)) # more separable ROC is never worse
+  # more separable ROC is never worse
+  expect_true(all(nb1 >= nb0 - 1e-9))
 })
 
 test_that("nb_exact_ci returns a lower band around the point estimate", {
@@ -52,7 +54,8 @@ test_that("nb_exact_ci returns a lower band around the point estimate", {
   expect_s3_class(ci, "data.frame")
   expect_equal(ci$pt, pt)
   expect_equal(ci$nb, nb_exact(truth, prob, pi = 0.05, pt = pt))
-  expect_true(all(ci$lower <= ci$nb + 1e-9)) # lower band sits below the point
+  # lower band sits below the point
+  expect_true(all(ci$lower <= ci$nb + 1e-9))
   expect_false("upper" %in% names(ci))
 })
 
@@ -158,8 +161,10 @@ test_that("nb_exact_ci defaults its core count from the mc.cores option", {
   truth <- rbinom(200, 1, 0.3)
   prob <- plogis(-0.8 + 1.5 * truth + rnorm(200))
   pt <- c(0.05, 0.1)
-  withr::local_options(mc.cores = 1L) # the is.null(cores) default branch
-  ci <- nb_exact_ci(truth, prob, 0.05, pt, B = 99) # cores omitted on purpose
+  # the is.null(cores) default branch
+  withr::local_options(mc.cores = 1L)
+  # cores omitted on purpose
+  ci <- nb_exact_ci(truth, prob, 0.05, pt, B = 99)
   expect_equal(ci$nb, nb_exact(truth, prob, 0.05, pt))
 })
 
@@ -196,7 +201,8 @@ test_that("nb_binormal_band brackets central curve, lower-only by default", {
   pr <- ap_binormal(mu = 1.5, pi0, grid = 3000)
   b <- nb_binormal_band(pr, pi = pi, pt = pt, spread = 0.03, pi0 = pi0)
   expect_true(all(b$lower <= b$nb + 1e-9))
-  expect_false("upper" %in% names(b)) # lower-only default
+  # lower-only default
+  expect_false("upper" %in% names(b))
   bb <- nb_binormal_band(pr, pi, pt, spread = 0.03, pi0 = pi0, side = "both")
   expect_true(all(bb$upper >= bb$nb - 1e-9))
   mu <- attr(bb, "mu")

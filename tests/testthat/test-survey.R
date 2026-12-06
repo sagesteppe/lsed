@@ -4,12 +4,15 @@ skip_if_not_installed("sf")
 test_that("survey_weights drops sub-floor taxa and keeps w in (0, 1]", {
   set.seed(1)
   coords <- rbind(
-    cbind(runif(20, 0, 1000), runif(20, 0, 1000)), # A: 20 records
+    # A: 20 records
+    cbind(runif(20, 0, 1000), runif(20, 0, 1000)),
     cbind(runif(3, 0, 1000), runif(3, 0, 1000))
-  ) # B: 3 records
+    # B: 3 records
+  )
   species <- c(rep("A", 20), rep("B", 3))
   w <- survey_weights(coords, species, min_records = 5)
-  expect_equal(w$species, "A") # B is below the floor, dropped
+  # B is below the floor, dropped
+  expect_equal(w$species, "A")
   expect_true(all(w$w > 0 & w$w <= 1))
   expect_equal(w$n, 20)
 })
@@ -72,9 +75,11 @@ test_that("survey_raster: raw view is field; rescale/invert give sparsity", {
   expect_equal(names(raw), "S")
   expect_gte(terra::global(raw, "min", na.rm = TRUE)[[1]], 0)
   expect_gt(
-    terra::extract(raw, matrix(c(500, 500), ncol = 2))[[1]], # hotspot
+    # hotspot
+    terra::extract(raw, matrix(c(500, 500), ncol = 2))[[1]],
     terra::extract(raw, matrix(c(50, 50), ncol = 2))[[1]]
-  ) # empty corner
+    # empty corner
+  )
 
   # quantile-rescaled + inverted: the [0,1] sparsity surface the index consumes,
   # LOW where the ground is well surveyed
@@ -87,9 +92,11 @@ test_that("survey_raster: raw view is field; rescale/invert give sparsity", {
   expect_gte(terra::global(spars, "min", na.rm = TRUE)[[1]], 0)
   expect_lte(terra::global(spars, "max", na.rm = TRUE)[[1]], 1)
   expect_lt(
-    terra::extract(spars, matrix(c(500, 500), ncol = 2))[[1]], # surveyed -> low
+    # surveyed -> low
+    terra::extract(spars, matrix(c(500, 500), ncol = 2))[[1]],
     terra::extract(spars, matrix(c(50, 50), ncol = 2))[[1]]
-  ) # unsurveyed -> high
+    # unsurveyed -> high
+  )
 })
 
 test_that("survey_raster builds from an extent and guards its arguments", {
@@ -113,15 +120,18 @@ test_that("survey_raster builds from an extent and guards its arguments", {
     50
   )
 
-  expect_error(survey_raster(fld, template = ext), "res") # extent needs res
+  # extent needs res
+  expect_error(survey_raster(fld, template = ext), "res")
   expect_error(
     survey_raster(
       fld,
       template = ext,
-      res = 50, # no complement of an
+      # no complement of an
+      res = 50,
       rescale = "none",
       invert = TRUE
     ),
     "invert"
-  ) #   unbounded field
+    # unbounded field
+  )
 })

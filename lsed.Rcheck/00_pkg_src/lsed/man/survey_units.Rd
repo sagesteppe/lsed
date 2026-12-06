@@ -29,61 +29,70 @@ survey_units(
 \arguments{
 \item{pr}{Probability surface, as a \code{SpatRaster} or a path to one.}
 
-\item{occ_pts}{Occurrence points, as a \code{SpatVector} or a path to one (same CRS
-as \code{pr}).}
+\item{occ_pts}{Occurrence points, as a \code{SpatVector} or a path to one
+(same CRS as \code{pr}).}
 
 \item{method}{Subdivision lever. Use \code{"band"} (suitability banding) or
 \code{"kmeans"} (geometric cap).}
 
-\item{sens_spec, delta, min_area}{Patch delineation thresholds (see \code{\link{delineate_patches}}).}
+\item{sens_spec, delta, min_area}{Patch delineation thresholds (see
+\code{\link{delineate_patches}}).}
 
-\item{band_brks, band_minac, trig_ac, maxcap_ac}{Banding-lever parameters (see \code{\link{band_subpatches}}).}
+\item{band_brks, band_minac, trig_ac, maxcap_ac}{Banding-lever parameters (see
+\code{\link{band_subpatches}}).}
 
-\item{max_area_ac}{K-means-lever cap in acres (see \code{\link{cap_subpatches}}).}
+\item{max_area_ac}{K-means-lever cap in acres (see
+\code{\link{cap_subpatches}}).}
 
-\item{aoa_di}{Optional DI surface (\code{SpatRaster} or path) for the AOA tag. \code{NULL} skips it.}
+\item{aoa_di}{Optional DI surface (\code{SpatRaster} or path) for the AOA
+tag. \code{NULL} skips it.}
 
 \item{aoa_thresh}{In-domain DI threshold.}
 
-\item{aoa_mask}{Optional binary AOA mask (\code{SpatRaster} or path; 1 = in, 0 = out)
-for the AOA tag, used instead of \code{aoa_di} when the AOA is already thresholded.
-Do not pass a mask as \code{aoa_di}: its 0s would be read as low DI, i.e. in-domain.}
+\item{aoa_mask}{Optional binary AOA mask (\code{SpatRaster} or path; 1 = in,
+0 = out) for the AOA tag, used instead of \code{aoa_di} when the AOA is
+already thresholded. Do not pass a mask as \code{aoa_di}: its 0s would be
+read as low DI, i.e. in-domain.}
 
-\item{work_dir}{Directory for the watershed intermediate rasters (defaults to a temp dir).}
+\item{work_dir}{Directory for the watershed intermediate rasters (defaults to
+a temp dir).}
 
-\item{cache_dir}{Optional directory to memoise the patch/unit rasters. \code{NULL} disables it.}
+\item{cache_dir}{Optional directory to memoise the patch/unit rasters.
+\code{NULL} disables it.}
 
 \item{out_gpkg}{Optional path to write (and cache) the unit polygons.}
 
 \item{seed}{Base random seed for the k-means steps (applied per patch, see
 \code{\link{band_subpatches}}).}
 
-\item{cores}{Integer worker count for the per-patch subdivision (\code{1} = serial).
-Output is identical for any core count, so \code{cores} only affects speed, not
-the result or the cache. Forks via \pkg{parallel}, and runs serially on Windows.}
+\item{cores}{Integer worker count for the per-patch subdivision (\code{1} =
+serial). Output is identical for any core count, so \code{cores} only
+affects speed, not the result or the cache. Forks via \pkg{parallel}, and
+runs serially on Windows.}
 }
 \value{
-A list with \code{patch_raster} and \code{unit_raster} (\code{SpatRaster}s),
-  \code{patches} and \code{units} (per-patch and per-unit attribute tables),
-  \code{polygons} (unit \code{SpatVector}), and \code{summary} (one-row data.frame).
+A list with \code{patch_raster} and \code{unit_raster}
+  (\code{SpatRaster}s), \code{patches} and \code{units} (per-patch and
+  per-unit attribute tables), \code{polygons} (unit \code{SpatVector}), and
+  \code{summary} (one-row data.frame).
 }
 \description{
 One call runs the whole pipeline,
-\strong{watershed -> patches -> subdivide -> attributes -> polygons}. It binarises
-and delineates patches (\code{\link{delineate_patches}}). It then subdivides each
-oversized patch by the chosen lever (\code{method = "band"} ->
-\code{\link{band_subpatches}}, \code{method = "kmeans"} ->
+\strong{watershed -> patches -> subdivide -> attributes -> polygons}. It
+binarises and delineates patches (\code{\link{delineate_patches}}). It then
+subdivides each oversized patch by the chosen lever (\code{method = "band"}
+-> \code{\link{band_subpatches}}, \code{method = "kmeans"} ->
 \code{\link{cap_subpatches}}). It scores per-unit and per-patch probability
-(\code{\link{unit_prob}}), occupancy (a single point overlay), acreage, priority
-band, and an optional AOA tag. It returns both the patch- and unit-level results plus
-a one-row summary. Only the \strong{suitable} cells are ever read into memory (via
-\code{terra::cells} + indexed reads), so peak memory scales with the suitable set,
-not the landscape.
+(\code{\link{unit_prob}}), occupancy (a single point overlay), acreage,
+priority band, and an optional AOA tag. It returns both the patch- and
+unit-level results plus a one-row summary. Only the \strong{suitable} cells
+are ever read into memory (via \code{terra::cells} + indexed reads), so peak
+memory scales with the suitable set, not the landscape.
 }
 \details{
-Heavy steps are memoised when \code{cache_dir} is set. The patch raster, the unit
-raster, and (when \code{out_gpkg} is given) the polygons are reused unless a
-signature of the inputs changes.
+Heavy steps are memoised when \code{cache_dir} is set. The patch raster, the
+unit raster, and (when \code{out_gpkg} is given) the polygons are reused
+unless a signature of the inputs changes.
 }
 \examples{
 \dontrun{
@@ -96,5 +105,6 @@ head(out$units) # per-unit attribute table
 }
 }
 \seealso{
-\code{\link{delineate_patches}}, \code{\link{band_subpatches}}, \code{\link{cap_subpatches}}
+\code{\link{delineate_patches}}, \code{\link{band_subpatches}},
+  \code{\link{cap_subpatches}}
 }

@@ -107,7 +107,8 @@ test_that("restrict_to_aoa keeps DI <= thresh (points) and masks a raster", {
   di <- make_di()
   kept <- restrict_to_aoa(pts, di, aoa_thresh = 1)
   xy <- sf::st_coordinates(kept)
-  expect_true(all(xy[, 1] < 450)) # only the in-AOA (low DI) left half
+  # only the in-AOA (low DI) left half
+  expect_true(all(xy[, 1] < 450))
   expect_lt(nrow(kept), nrow(pts))
 
   tmpl <- make_template()
@@ -144,7 +145,8 @@ test_that("residual_krige confines the correction to the AOA", {
     aoa_thresh = 1
   )
   cor_xy <- terra::crds(out[["correction"]], na.rm = TRUE)
-  expect_true(all(cor_xy[, 1] < 450)) # nothing predicted outside the AOA
+  # nothing predicted outside the AOA
+  expect_true(all(cor_xy[, 1] < 450))
 })
 
 test_that("bootstrap_correction returns mean/sd, seed-reproducible (serial)", {
@@ -174,21 +176,25 @@ test_that("bootstrap_correction returns mean/sd, seed-reproducible (serial)", {
 test_that("apply_residual_correction adds the surface and clamps to range", {
   pred <- make_template()
   corr <- make_template()
-  terra::values(corr) <- 1 # push above 1
+  # push above 1
+  terra::values(corr) <- 1
   out <- apply_residual_correction(pred, corr, clamp = c(0, 1))
   expect_equal(names(out), "suitability_corrected")
   expect_true(max(terra::values(out), na.rm = TRUE) <= 1)
-  expect_equal(unique(terra::values(out))[1], 1) # 0.5 + 1 clamped to 1
+  # 0.5 + 1 clamped to 1
+  expect_equal(unique(terra::values(out))[1], 1)
 })
 
 test_that("apply_residual_correction keeps or blanks cells outside the AOA", {
   pred <- make_template()
   corr <- make_template()
   terra::values(corr) <- 0.2
-  corr[1] <- NA # a cell with no correction
+  # a cell with no correction
+  corr[1] <- NA
   keep <- apply_residual_correction(pred, corr, outside = "keep")
   na <- apply_residual_correction(pred, corr, outside = "na")
-  expect_equal(terra::values(keep)[1], 0.5, ignore_attr = TRUE) # uncorrected
+  # uncorrected
+  expect_equal(terra::values(keep)[1], 0.5, ignore_attr = TRUE)
   expect_true(is.na(terra::values(na)[1]))
 })
 
@@ -264,7 +270,8 @@ test_that("restrict_to_aoa resamples a DI surface of mismatched geometry", {
 test_that("residual_krige predicts onto sf points (non-raster newdata)", {
   pts <- make_points()
   vg <- residual_variogram(pts)
-  nd <- make_points(step = 300, seed = 9)[, 0] # bare point locations
+  # bare point locations
+  nd <- make_points(step = 300, seed = 9)[, 0]
   k <- residual_krige(pts, nd, model = vg$model)
   expect_s3_class(k, "sf")
   expect_true(all(c("var1.pred", "var1.var") %in% names(k)))

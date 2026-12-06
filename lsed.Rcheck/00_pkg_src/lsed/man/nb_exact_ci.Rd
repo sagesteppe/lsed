@@ -19,9 +19,9 @@ nb_exact_ci(
 \arguments{
 \item{truth}{Outcomes coded 1 (presence) / 0 (absence).}
 
-\item{prob}{Predicted probabilities, same length as \code{truth}. These are assumed
-honest (evaluation set or cross-validated). The band quantifies precision, not
-optimism, and applies no overfit correction.}
+\item{prob}{Predicted probabilities, same length as \code{truth}. These are
+assumed honest (evaluation set or cross-validated). The band quantifies
+precision, not optimism, and applies no overfit correction.}
 
 \item{pi}{Target landscape prevalence in (0, 1).}
 
@@ -39,31 +39,32 @@ over all observations (\code{FALSE}).}
 
 \item{cores}{Number of worker processes, capped at \code{B}. Defaults to
 \code{getOption("mc.cores", 1L)}, i.e. serial unless you opt in. Parallel
-replicates use \code{\link[parallel]{mclapply}}, which forks on Unix-alikes only.
-On Windows, and in core-limited environments such as \code{R CMD check} and
-vignette knitting, execution falls back to serial (or at most two cores) regardless
-of this argument.}
+replicates use \code{\link[parallel]{mclapply}}, which forks on Unix-alikes
+only. On Windows, and in core-limited environments such as
+\code{R CMD check} and vignette knitting, execution falls back to serial
+(or at most two cores) regardless of this argument.}
 }
 \value{
-A data frame with one row per \code{pt}. Its columns are the threshold
-  \code{pt}, the point estimate \code{nb}, and \code{lower} (plus \code{upper} when
-  \code{side = "both"}).
+A data frame with one row per \code{pt}. Its columns are the
+  threshold \code{pt}, the point estimate \code{nb}, and \code{lower} (plus
+  \code{upper} when \code{side = "both"}).
 }
 \description{
-Percentile bootstrap confidence limits for \code{\link{nb_exact}}, following the
-extensions of Vickers et al. (2008). Resampling is \emph{stratified by outcome} by
-default. Presences and absences are resampled with replacement separately, so
-\eqn{n_1} and \eqn{n_0} stay fixed. The prevalence case weights
-(\code{\link{reweight}}) therefore stay fixed too. This keeps the interval consistent
-with the prevalence-invariant estimand. It propagates only the sampling noise in the
-within-class positive rates, not the noise in the sample's own prevalence.
+Percentile bootstrap confidence limits for \code{\link{nb_exact}}, following
+the extensions of Vickers et al. (2008). Resampling is
+\emph{stratified by outcome} by default. Presences and absences are resampled
+with replacement separately, so \eqn{n_1} and \eqn{n_0} stay fixed. The
+prevalence case weights (\code{\link{reweight}}) therefore stay fixed too.
+This keeps the interval consistent with the prevalence-invariant estimand. It
+propagates only the sampling noise in the within-class positive rates, not
+the noise in the sample's own prevalence.
 }
 \details{
-Only a \emph{lower} band is returned by default. In decision-curve analysis the
-operative question is whether the model is at least as good as the best default
-strategy (treat-all or treat-none), so the decision-relevant uncertainty is the
-downside. An upper limit changes no decision. Use \code{side = "both"} for a
-two-sided interval.
+Only a \emph{lower} band is returned by default. In decision-curve analysis
+the operative question is whether the model is at least as good as the best
+default strategy (treat-all or treat-none), so the decision-relevant
+uncertainty is the downside. An upper limit changes no decision. Use
+\code{side = "both"} for a two-sided interval.
 
 Bootstrap replicates are evaluated with \code{\link[parallel]{mclapply}},
 which forks on Unix-alikes and falls back to serial execution on Windows. For
@@ -73,7 +74,7 @@ before calling.
 \examples{
 truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-           0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 nb_exact_ci(truth, prob, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2), B = 199)
 }
 \references{

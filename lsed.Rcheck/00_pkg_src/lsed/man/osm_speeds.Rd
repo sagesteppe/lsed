@@ -7,7 +7,8 @@
 osm_speeds
 }
 \description{
-Keyed on the OSM \code{highway} tag. An unlisted value falls back to the road/trail
-class speed. Edit or pass your own to \code{\link{build_network}} /
-\code{\link{accessibility}}. Drive classes are fast, and foot classes are ~walking.
+Keyed on the OSM \code{highway} tag. An unlisted value falls back to the
+road/trail class speed. Edit or pass your own to \code{\link{build_network}}
+/ \code{\link{accessibility}}. Drive classes are fast, and foot classes are
+~walking.
 }

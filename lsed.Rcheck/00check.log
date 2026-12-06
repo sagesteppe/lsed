@@ -6,12 +6,12 @@
     GNU Fortran (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
 * running under: Ubuntu 22.04.5 LTS
 * using session charset: UTF-8
-* current time: 2026-12-06 18:33:45 UTC
+* current time: 2026-12-06 20:07:01 UTC
 * using option ‘--as-cran’
 * checking for file ‘lsed/DESCRIPTION’ ... OK
 * this is package ‘lsed’ version ‘0.0.1’
 * package encoding: UTF-8
-* checking CRAN incoming feasibility ... [5s/57s] NOTE
+* checking CRAN incoming feasibility ... [5s/119s] NOTE
 Maintainer: ‘Reed Benkendorf <reedbenkendorf2021@u.northwestern.edu>’
 
 New submission
@@ -61,11 +61,11 @@ New submission
 * checking examples ... OK
 * checking examples with --run-donttest ... OK
 * checking for unstated dependencies in ‘tests’ ... OK
-* checking tests ... OK
-  Running ‘testthat.R’
+* checking tests ... [102s/11s] OK
+  Running ‘testthat.R’ [100s/11s]
 * checking for unstated dependencies in vignettes ... OK
 * checking package vignettes ... OK
-* checking re-building of vignette outputs ... [19s/10s] OK
+* checking re-building of vignette outputs ... OK
 * checking PDF version of manual ... OK
 * checking HTML version of manual ... NOTE
 Skipping checking HTML validation: no command 'tidy' found.

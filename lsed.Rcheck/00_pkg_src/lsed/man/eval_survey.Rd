@@ -21,11 +21,11 @@ taxa (recovers a single additive layer, or any partial sum).}
 Numeric vector of \eqn{S} values, length \code{nrow(xy)}.
 }
 \description{
-Computes \eqn{S(x)} at any set of query points, which is the whole point of keeping
-the model gridless. Records are indexed into a \code{trunc}\eqn{\sigma} bucket grid.
-Each query is summed only against records in its own and the eight neighbouring
-buckets. Cost is therefore local (\eqn{\propto} records within support) regardless of
-how widely the queries are scattered. It is not the query count times the record
-count.
+Computes \eqn{S(x)} at any set of query points, which is the whole point of
+keeping the model gridless. Records are indexed into a
+\code{trunc}\eqn{\sigma} bucket grid. Each query is summed only against
+records in its own and the eight neighbouring buckets. Cost is therefore
+local (\eqn{\propto} records within support) regardless of how widely the
+queries are scattered. It is not the query count times the record count.
 }
 \keyword{internal}

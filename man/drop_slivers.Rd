@@ -7,7 +7,8 @@
 drop_slivers(patch_id, min_area)
 }
 \arguments{
-\item{patch_id}{A \code{SpatRaster} of integer patch ids (\code{NA} off-patch).}
+\item{patch_id}{A \code{SpatRaster} of integer patch ids (\code{NA}
+off-patch).}
 
 \item{min_area}{Patches with total area at or below this (m^2) are dropped.}
 }
@@ -16,9 +17,9 @@ drop_slivers(patch_id, min_area)
 }
 \description{
 Remove patches whose total area (cell count times cell area) is at or below
-\code{min_area} m^2, as un-surveyable slivers. The surviving patch ids keep their
-original values (ids are \emph{not} renumbered), so an id-space built upstream
-stays valid.
+\code{min_area} m^2, as un-surveyable slivers. The surviving patch ids keep
+their original values (ids are \emph{not} renumbered), so an id-space built
+upstream stays valid.
 }
 \seealso{
 \code{\link{delineate_patches}}

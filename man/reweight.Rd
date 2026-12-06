@@ -7,7 +7,8 @@
 reweight(truth, pi)
 }
 \arguments{
-\item{truth}{Integer/numeric vector of outcomes coded 1 (presence) / 0 (absence).}
+\item{truth}{Integer/numeric vector of outcomes coded 1 (presence) / 0
+(absence).}
 
 \item{pi}{Target landscape prevalence in (0, 1).}
 }

@@ -2,10 +2,10 @@
 #'
 #' Shared helper for the bootstrap routines (\code{\link{nb_exact_ci}},
 #' \code{bootstrap_correction}). It defaults a \code{NULL} request to
-#' \code{getOption("mc.cores", 1L)} and caps it at the number of independent jobs. It
-#' forces serial on Windows, because \code{\link[parallel]{mclapply}} cannot fork there.
-#' It also honours \code{_R_CHECK_LIMIT_CORES_}, which is set during R CMD check and
-#' vignette knitting and caps usable cores at 2.
+#' \code{getOption("mc.cores", 1L)} and caps it at the number of independent
+#' jobs. It forces serial on Windows, because \code{\link[parallel]{mclapply}}
+#' cannot fork there. It also honours \code{_R_CHECK_LIMIT_CORES_}, which is set
+#' during R CMD check and vignette knitting and caps usable cores at 2.
 #'
 #' @param cores Requested worker count, or \code{NULL} to read
 #'   \code{getOption("mc.cores", 1L)}.

@@ -20,17 +20,18 @@ Numeric vector of net benefit, one per element of \code{pt}.
 }
 \description{
 Decision-curve net benefit of treating (surveying) every unit whose predicted
-probability is at least the threshold \code{pt}. The units are case-weighted to a
-target landscape prevalence with \code{\link{reweight}}. The net benefit is
+probability is at least the threshold \code{pt}. The units are case-weighted
+to a target landscape prevalence with \code{\link{reweight}}. The net benefit
+is
 \deqn{NB(p_t) = TP_w - FP_w \cdot \frac{p_t}{1 - p_t},}
-where \eqn{TP_w} and \eqn{FP_w} are the prevalence-weighted true- and false-positive
-fractions. This is the calibration-\emph{dependent} (per-point) route. It thresholds
-the probabilities as given.
+where \eqn{TP_w} and \eqn{FP_w} are the prevalence-weighted true- and
+false-positive fractions. This is the calibration-\emph{dependent}
+(per-point) route. It thresholds the probabilities as given.
 }
 \examples{
 truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-           0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 nb_exact(truth, prob, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2))
 }
 \seealso{

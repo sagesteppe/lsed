@@ -16,7 +16,8 @@ polygonize_units(id_rast, attrs)
 A \code{SpatVector} of polygons with the attributes merged in.
 }
 \description{
-Polygonise \code{id_rast} (one feature per id) and left-join \code{attrs} on the id
-field. The id column of \code{attrs} must share the raster's layer name.
+Polygonise \code{id_rast} (one feature per id) and left-join \code{attrs} on
+the id field. The id column of \code{attrs} must share the raster's layer
+name.
 }
 \keyword{internal}

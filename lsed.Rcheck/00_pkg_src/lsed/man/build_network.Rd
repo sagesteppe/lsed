@@ -14,32 +14,34 @@ build_network(
 )
 }
 \arguments{
-\item{lines}{\pkg{sf} LINESTRINGs in a projected CRS (metres), with a \code{class}
-column ("road"/"trail"). \code{\link{osm_access}} output fits directly.}
+\item{lines}{\pkg{sf} LINESTRINGs in a projected CRS (metres), with a
+\code{class} column ("road"/"trail"). \code{\link{osm_access}} output fits
+directly.}
 
-\item{road_speed, trail_speed}{Fallback class speeds in km/h (defaults 30, 4) for a
-\code{highway} tag not listed in \code{speeds}.}
+\item{road_speed, trail_speed}{Fallback class speeds in km/h (defaults 30, 4)
+for a \code{highway} tag not listed in \code{speeds}.}
 
-\item{snap}{Tight grid (metres) that segment endpoints snap to when forming nodes
-(default 1). This is within-class noding, so parallel switchbacks/lanes are not
-fused.}
+\item{snap}{Tight grid (metres) that segment endpoints snap to when forming
+nodes (default 1). This is within-class noding, so parallel
+switchbacks/lanes are not fused.}
 
 \item{connect}{Liberal tolerance (metres, default 50) for bridging a
-\strong{stub end} of one class to the nearest node of the \emph{other} class. This
-closes trailhead gaps where a trail dead-ends near a road (or a road near a trail)
-without a shared OSM node. Set \code{0} to disable. Only degree-1 ends are bridged,
-so it never fuses same-class features.}
+\strong{stub end} of one class to the nearest node of the \emph{other}
+class. This closes trailhead gaps where a trail dead-ends near a road (or a
+road near a trail) without a shared OSM node. Set \code{0} to disable. Only
+degree-1 ends are bridged, so it never fuses same-class features.}
 
 \item{speeds}{Named per-\code{highway} speed lookup in km/h (default
-\code{\link{osm_speeds}}). Each contracted edge is single-\code{highway}, so one
-speed applies. Edge weight is \code{length / speed}. Change \code{speeds} and
-rebuild (cheap) to re-time without re-pulling or re-contracting.}
+\code{\link{osm_speeds}}). Each contracted edge is single-\code{highway},
+so one speed applies. Edge weight is \code{length / speed}. Change
+\code{speeds} and rebuild (cheap) to re-time without re-pulling or
+re-contracting.}
 }
 \value{
-A list. \code{graph} is an undirected \pkg{igraph} with edge \code{weight} in
-  hours, edge \code{class} (road, trail or connect) and vertex coords
-  \code{x}/\code{y}. \code{nodes} is a data.frame of node \code{name}, \code{x} and
-  \code{y}.
+A list. \code{graph} is an undirected \pkg{igraph} with edge
+  \code{weight} in hours, edge \code{class} (road, trail or connect) and
+  vertex coords \code{x}/\code{y}. \code{nodes} is a data.frame of node
+  \code{name}, \code{x} and \code{y}.
 }
 \description{
 Build a travel-time graph from road/trail linestrings

@@ -9,7 +9,8 @@ test_that("ap_pointwise is NA without both classes and bounded in [0, 1]", {
 
 test_that("a perfect ranking gives average precision 1 at any prevalence", {
   truth <- c(0, 0, 0, 1, 1)
-  prob <- c(1, 2, 3, 4, 5) # the two presences score highest
+  # the two presences score highest
+  prob <- c(1, 2, 3, 4, 5)
   expect_equal(ap_pointwise(truth, prob, pi = 0.5), 1)
   expect_equal(ap_pointwise(truth, prob, pi = 0.01), 1)
 })
@@ -50,8 +51,10 @@ test_that("ap_pointwise and ap_binormal agree on data drawn from the ROC", {
   mu <- 1.5
   pi <- 0.1
   n <- 2e5
-  truth <- rbinom(n, 1, 0.5) # sample prevalence ~ 0.5
-  prob <- rnorm(n, mean = mu * truth, sd = 1) # binormal scores
+  # sample prevalence ~ 0.5
+  truth <- rbinom(n, 1, 0.5)
+  # binormal scores
+  prob <- rnorm(n, mean = mu * truth, sd = 1)
   expect_equal(
     ap_pointwise(truth, prob, pi),
     ap_binormal(mu, pi),
@@ -67,7 +70,8 @@ test_that("pr_curve_exact has the right shape and monotone recall", {
   expect_s3_class(cv, "data.frame")
   expect_named(cv, c("recall", "precision"))
   expect_equal(nrow(cv), length(truth))
-  expect_false(is.unsorted(cv$recall)) # recall never decreases
+  # recall never decreases
+  expect_false(is.unsorted(cv$recall))
   expect_true(all(is.finite(cv$precision)))
 })
 
@@ -91,7 +95,8 @@ test_that("pr_auc equals ap_pointwise at the sample's own prevalence", {
 
 test_that("pr_auc hits 1 for a perfect ranking and NA without both classes", {
   truth <- c(0, 0, 0, 1, 1)
-  prob <- c(1, 2, 3, 4, 5) # the two presences score highest
+  # the two presences score highest
+  prob <- c(1, 2, 3, 4, 5)
   expect_equal(pr_auc(truth, prob), 1)
   expect_true(is.na(pr_auc(rep(1, 5), runif(5))))
   expect_true(is.na(pr_auc(rep(0, 5), runif(5))))

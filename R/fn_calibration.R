@@ -16,10 +16,11 @@ clamp <- function(p, eps = 1e-6) {
 
 #' Cox calibration intercept and slope on evaluation set predictions
 #'
-#' Cox (logistic) calibration of predicted probabilities against observed outcomes. The
-#' slope comes from \code{glm(truth ~ logit(prob))}. The intercept
-#' ("calibration-in-the-large") comes from \code{glm(truth ~ 1, offset = logit(prob))}.
-#' Separated or non-converging fits (|coef| >= 15) are dropped to \code{NA}.
+#' Cox (logistic) calibration of predicted probabilities against observed
+#' outcomes. The slope comes from \code{glm(truth ~ logit(prob))}. The intercept
+#' ("calibration-in-the-large") comes from
+#' \code{glm(truth ~ 1, offset = logit(prob))}. Separated or non-converging fits
+#' (|coef| >= 15) are dropped to \code{NA}.
 #'
 #' @param truth Outcomes coded 1 / 0.
 #' @param prob Predicted probabilities.
@@ -29,7 +30,7 @@ clamp <- function(p, eps = 1e-6) {
 #' @examples
 #' truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 #' prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-#'            0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+#' 0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 #' cox_calibration(truth, prob)
 #' @export
 cox_calibration <- function(truth, prob) {
@@ -51,10 +52,10 @@ cox_calibration <- function(truth, prob) {
 
 #' Recalibrate predicted probabilities to a target prevalence (logit shift)
 #'
-#' Shift predictions on the logit scale from their observed prevalence \code{p_obs} to a
-#' target prevalence \code{pi}, leaving relative ordering intact. The shift is
-#' \code{plogis(logit(prob) - logit(p_obs) + logit(pi))}. Inputs are clamped with
-#' \code{\link{clamp}} to keep the logits finite.
+#' Shift predictions on the logit scale from their observed prevalence
+#' \code{p_obs} to a target prevalence \code{pi}, leaving relative ordering
+#' intact. The shift is \code{plogis(logit(prob) - logit(p_obs) + logit(pi))}.
+#' Inputs are clamped with \code{\link{clamp}} to keep the logits finite.
 #'
 #' @param prob Predicted probabilities.
 #' @param p_obs Prevalence the predictions were produced at.

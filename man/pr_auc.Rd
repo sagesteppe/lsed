@@ -16,27 +16,28 @@ Scalar average precision at the sample prevalence, or \code{NA_real_}
   if a class is absent.
 }
 \description{
-Average precision computed at the evaluation sample's native prevalence. This is the
-ordinary (unweighted) PR-AUC a model reports from its evaluation set. It is the
-precision-side sibling of the prevalence-invariant \code{\link{roc_auc}}. It equals
-\code{\link{ap_pointwise}} evaluated at \code{pi = mean(truth == 1)}, where the
-prevalence weights become uniform. To re-price average precision to a different
-target prevalence, use \code{\link{ap_pointwise}} directly.
+Average precision computed at the evaluation sample's native prevalence. This
+is the ordinary (unweighted) PR-AUC a model reports from its evaluation set.
+It is the precision-side sibling of the prevalence-invariant
+\code{\link{roc_auc}}. It equals \code{\link{ap_pointwise}} evaluated at
+\code{pi = mean(truth == 1)}, where the prevalence weights become uniform. To
+re-price average precision to a different target prevalence, use
+\code{\link{ap_pointwise}} directly.
 }
 \note{
-Unlike \code{\link{roc_auc}}, average precision does not count true negatives,
-  so easy absences do not inflate it directly. This is why it is the recommended
-  anchor for curve reconstruction. Easy absences can still matter once precision is
-  re-priced to a fixed prevalence, because they change the weight carried by false
-  positives. This function is still a per-sample \emph{diagnostic}. To rebuild a
-  prevalence-corrected decision curve, pass the reported value and the prevalence it
-  was measured at to \code{\link{ap_scalar_to_prev}} or
-  \code{\link{nb_binormal_band}}.
+Unlike \code{\link{roc_auc}}, average precision does not count true
+  negatives, so easy absences do not inflate it directly. This is why it is
+  the recommended anchor for curve reconstruction. Easy absences can still
+  matter once precision is re-priced to a fixed prevalence, because they
+  change the weight carried by false positives. This function is still a
+  per-sample \emph{diagnostic}. To rebuild a prevalence-corrected decision
+  curve, pass the reported value and the prevalence it was measured at to
+  \code{\link{ap_scalar_to_prev}} or \code{\link{nb_binormal_band}}.
 }
 \examples{
 truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-           0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 pr_auc(truth, prob)   # average precision at the sample's own prevalence
 }
 \seealso{

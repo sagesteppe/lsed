@@ -41,7 +41,8 @@ make_inputs <- function() {
 
 test_that("cluster_patches groups nearby centroids into components", {
   inp <- make_inputs()
-  cc <- cluster_patches(inp$patches, eps_km = 0.1) # 100 m: all four separate
+  # 100 m: all four separate
+  cc <- cluster_patches(inp$patches, eps_km = 0.1)
   expect_s3_class(cc, "sf")
   expect_true("cluster" %in% names(cc))
   expect_equal(nrow(cc), 4)
@@ -180,11 +181,13 @@ test_that("rank_calculate reads suitability path, omits P without prob_col", {
   res <- rank_calculate(
     inp$patches,
     occ = inp$occ,
-    suitability = tf, # path, not SpatRaster
+    # path, not SpatRaster
+    suitability = tf,
     agg = 1,
     prob_col = NULL
   )
   expect_s3_class(res, "sf")
-  expect_false("P" %in% names(res)) # prob_col = NULL drops P
+  # prob_col = NULL drops P
+  expect_false("P" %in% names(res))
   expect_true(all(c("Dg", "Dr", "index", "rank") %in% names(res)))
 })

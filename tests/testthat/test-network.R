@@ -39,9 +39,11 @@ test_that("cap_q clamps the right tail before rescaling", {
     cap_q = 0.8
   )
   cap <- stats::quantile(c(1, 1, 1, 1, 100), 0.8, names = FALSE)
-  expect_equal(max(res$assemble_hr), cap) # outlier pulled down to the quantile
+  # outlier pulled down to the quantile
+  expect_equal(max(res$assemble_hr), cap)
   expect_equal(res$assemble_hr[5], cap)
-  expect_equal(res$assemble_hr[1:4], c(1, 1, 1, 1)) # below-cap costs untouched
+  # below-cap costs untouched
+  expect_equal(res$assemble_hr[1:4], c(1, 1, 1, 1))
 })
 
 test_that("unreachable patches capped to finite worst value, else max", {
@@ -118,7 +120,8 @@ test_that("build_network nodes junctions and times edges by osm_speeds", {
   expect_named(net, c("graph", "nodes", "edges"))
   expect_s3_class(net$graph, "igraph")
   expect_false(igraph::is_directed(net$graph))
-  expect_equal(nrow(net$nodes), 3) # the shared (1000,0) junction is one node
+  # the shared (1000,0) junction is one node
+  expect_equal(nrow(net$nodes), 3)
   expect_equal(igraph::gorder(net$graph), 3)
 
   ed <- net$edges
@@ -127,8 +130,10 @@ test_that("build_network nodes junctions and times edges by osm_speeds", {
   tr <- ed[ed$class == "trail", ]
   # speed comes from osm_speeds[highway], not the class fallback (road 30 /
   # trail 4)
-  expect_equal(rd$speed, unname(osm_speeds["primary"])) # 70, not 30
-  expect_equal(tr$speed, unname(osm_speeds["track"])) # 15, not 4
+  # 70, not 30
+  expect_equal(rd$speed, unname(osm_speeds["primary"]))
+  # 15, not 4
+  expect_equal(tr$speed, unname(osm_speeds["track"]))
   # edge weight is hours = length_km / speed
   expect_equal(rd$weight, (rd$len / 1000) / rd$speed)
   expect_equal(tr$weight, (tr$len / 1000) / tr$speed)
@@ -143,7 +148,8 @@ test_that("build_network falls back to class speed for an unlisted highway", {
   ln$highway <- c("primary", "not_a_real_tag")
   net <- build_network(ln, trail_speed = 4)
   tr <- net$edges[net$edges$class == "trail", ]
-  expect_equal(tr$speed, 4) # class fallback, not NA
+  # class fallback, not NA
+  expect_equal(tr$speed, 4)
   expect_true(is.finite(tr$weight) && tr$weight > 0)
 })
 
@@ -156,15 +162,18 @@ test_that("connect bridges trailhead gap between stub ends of classes", {
     c(1030, 0, 1030, 1000),
     ncol = 2,
     byrow = TRUE
-  )) # 30 m gap
+    # 30 m gap
+  ))
   ln <- sf::st_sf(
     class = c("road", "trail"),
     highway = c("primary", "track"),
     geometry = sf::st_sfc(rd, tr, crs = 32613)
   )
 
-  bridged <- build_network(ln, connect = 50) # gap (30 m) <= connect
-  split <- build_network(ln, connect = 0) # bridging disabled
+  # gap (30 m) <= connect
+  bridged <- build_network(ln, connect = 50)
+  # bridging disabled
+  split <- build_network(ln, connect = 0)
   expect_true("connect" %in% igraph::E(bridged$graph)$class)
   expect_false("connect" %in% igraph::E(split$graph)$class)
   # the bridge joins trail to road into one reachable component
@@ -180,20 +189,24 @@ test_that("accessibility returns per-patch hours and an augmented graph", {
   patches <- sf::st_sf(
     id = c("road_side", "trail_end"),
     geometry = sf::st_sfc(
-      sf::st_point(c(500, 10)), # beside the road
-      sf::st_point(c(1000, 1010)), # past the far trail end
+      # beside the road
+      sf::st_point(c(500, 10)),
+      # past the far trail end
+      sf::st_point(c(1000, 1010)),
       crs = 32613
     )
   )
 
-  out <- accessibility(ln, patches) # origins = NULL -> road nodes are free
+  # origins = NULL -> road nodes are free
+  out <- accessibility(ln, patches)
   expect_named(out, c("patches", "net", "patch_nodes"))
   expect_equal(out$patch_nodes, c("patch_1", "patch_2"))
   expect_true(all(c("access_hr", "A") %in% names(out$patches)))
 
   hr <- out$patches$access_hr
   expect_true(all(is.finite(hr)))
-  expect_lt(hr[1], hr[2]) # a short off-trail hop beats walking the trail
+  # a short off-trail hop beats walking the trail
+  expect_lt(hr[1], hr[2])
   # A is the inverted [0,1] score (default invert = TRUE): more accessible ->
   # higher
   expect_true(all(out$patches$A >= 0 & out$patches$A <= 1))
@@ -222,10 +235,12 @@ test_that("contract_network collapses degree-2 runs, keeps class edges", {
 
   same <- suppressWarnings(contract_network(mk(c("primary", "primary"))))
   expect_s3_class(same, "sf")
-  expect_equal(nrow(same), 1L) # degree-2 node smoothed away
+  # degree-2 node smoothed away
+  expect_equal(nrow(same), 1L)
   # length preserved
   expect_equal(as.numeric(sum(sf::st_length(same))), 1000, tolerance = 1e-6)
-  expect_true("highway" %in% names(same)) # attributes carried through
+  # attributes carried through
+  expect_true("highway" %in% names(same))
   # sfnetwork node indices dropped
   expect_false(any(c("from", "to") %in% names(same)))
 
@@ -260,7 +275,8 @@ test_that("accessibility uses the DEM for the off-trail hop slope", {
   sloped <- accessibility(ln, patches, dem = dem)$patches$access_hr
 
   expect_true(is.finite(flat) && is.finite(sloped))
-  expect_gt(sloped, flat) # a steep off-trail hop costs more than the flat ideal
+  # a steep off-trail hop costs more than the flat ideal
+  expect_gt(sloped, flat)
 })
 
 test_that("accessibility charges the drive from a remote origin", {
@@ -273,12 +289,14 @@ test_that("accessibility charges the drive from a remote origin", {
   )
   at_jct <- sf::st_sf(
     geometry = sf::st_sfc(sf::st_point(c(1000, 0)), crs = 32613)
-  ) # trailhead
+    # trailhead
+  )
   # 1 km up the road
   far <- sf::st_sf(geometry = sf::st_sfc(sf::st_point(c(0, 0)), crs = 32613))
 
   hr_near <- accessibility(ln, patches, origins = at_jct)$patches$access_hr
   hr_far <- accessibility(ln, patches, origins = far)$patches$access_hr
   expect_true(is.finite(hr_near) && is.finite(hr_far))
-  expect_gt(hr_far, hr_near) # the extra 1 km road drive adds time
+  # the extra 1 km road drive adds time
+  expect_gt(hr_far, hr_near)
 })

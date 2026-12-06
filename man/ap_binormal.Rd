@@ -7,7 +7,8 @@
 ap_binormal(mu, pi, grid = 4000)
 }
 \arguments{
-\item{mu}{Binormal separation (>= 0). Larger \code{mu} = better discrimination.}
+\item{mu}{Binormal separation (>= 0). Larger \code{mu} = better
+discrimination.}
 
 \item{pi}{Prevalence in (0, 1) at which to price precision.}
 
@@ -17,14 +18,14 @@ ap_binormal(mu, pi, grid = 4000)
 Scalar average precision.
 }
 \description{
-Average precision implied by an equal-variance binormal ROC with separation \code{mu}
-(so \code{TPR = pnorm(qnorm(FPR) + mu)}), integrated at prevalence \code{pi} by the
-trapezoid rule. This is the summary-metric route. Pair it with
-\code{\link{ap_scalar_to_prev}} to turn a single reported PR-AUC into a full,
-prevalence-corrected PR curve shape.
+Average precision implied by an equal-variance binormal ROC with separation
+\code{mu} (so \code{TPR = pnorm(qnorm(FPR) + mu)}), integrated at prevalence
+\code{pi} by the trapezoid rule. This is the summary-metric route. Pair it
+with \code{\link{ap_scalar_to_prev}} to turn a single reported PR-AUC into a
+full, prevalence-corrected PR curve shape.
 }
 \examples{
-# average precision implied by a binormal ROC (separation mu = 1.5) at 5\% prevalence
+# average precision implied by a binormal ROC (mu = 1.5) at 5\% prevalence
 ap_binormal(mu = 1.5, pi = 0.05)
 }
 \seealso{

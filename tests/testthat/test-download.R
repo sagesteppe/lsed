@@ -26,18 +26,22 @@ test_that(".osm_ways_to_sf parses ways and classes highways road/trail/NA", {
       list(
         type = "way",
         id = 3,
-        tags = list(highway = "pedestrian"), # neither set
+        # neither set
+        tags = list(highway = "pedestrian"),
         geometry = list(list(lon = 0, lat = 2), list(lon = 1, lat = 2))
       ),
       list(type = "node", id = 99)
     )
-  ) # dropped (no geom)
+    # dropped (no geom)
+  )
 
   out <- lsed:::.osm_ways_to_sf(j, roads = "primary", trails = "path")
   expect_s3_class(out, "sf")
-  expect_equal(nrow(out), 3L) # the node is filtered out
+  # the node is filtered out
+  expect_equal(nrow(out), 3L)
   expect_type(out$osm_id, "character")
-  expect_equal(out$class, c("road", "trail", NA)) # classed against the sets
+  # classed against the sets
+  expect_equal(out$class, c("road", "trail", NA))
   expect_equal(unique(as.character(sf::st_geometry_type(out))), "LINESTRING")
   expect_equal(sf::st_crs(out), sf::st_crs(4326))
   expect_equal(attr(out, "timestamp"), "2024-01-01T00:00:00Z")
@@ -55,9 +59,12 @@ test_that(".osm_ways_to_sf returns canonical empty sf when no ways", {
 
 test_that(".gbif_occ_to_sf drops incomplete rows, keeps standard cols", {
   occ <- data.frame(
-    decimalLongitude = c(10, 20, NA, 30), # row 3 has no lon
-    decimalLatitude = c(40, 50, 60, NA), # row 4 has no lat
-    speciesKey = c(1, NA, 3, 4), # row 2 has no speciesKey
+    # row 3 has no lon
+    decimalLongitude = c(10, 20, NA, 30),
+    # row 4 has no lat
+    decimalLatitude = c(40, 50, 60, NA),
+    # row 2 has no speciesKey
+    speciesKey = c(1, NA, 3, 4),
     species = c("a", "b", "c", "d"),
     basisOfRecord = c("W", "X", "Y", "Z"),
     year = c(2000, 2001, 2002, 2003),
@@ -66,7 +73,8 @@ test_that(".gbif_occ_to_sf drops incomplete rows, keeps standard cols", {
 
   out <- lsed:::.gbif_occ_to_sf(occ, sf::st_crs(4326))
   expect_s3_class(out, "sf")
-  expect_equal(nrow(out), 1L) # only row 1 is complete
+  # only row 1 is complete
+  expect_equal(nrow(out), 1L)
   expect_equal(out$speciesKey, 1)
   expect_true(all(
     c("speciesKey", "species", "basisOfRecord", "year") %in% names(out)
@@ -79,12 +87,14 @@ test_that(".gbif_occ_to_sf tolerates missing optional columns and reprojects", {
     decimalLongitude = c(10, 20),
     decimalLatitude = c(40, 50),
     speciesKey = c(1, 2)
-  ) # no species/basis/year
+    # no species/basis/year
+  )
   out <- lsed:::.gbif_occ_to_sf(occ, sf::st_crs(3857))
   expect_equal(nrow(out), 2L)
   # only what was present
   expect_equal(setdiff(names(out), "geometry"), "speciesKey")
-  expect_equal(sf::st_crs(out)$epsg, 3857L) # transformed off 4326
+  # transformed off 4326
+  expect_equal(sf::st_crs(out)$epsg, 3857L)
 })
 
 # --- .lonlat_bbox: coerce various inputs to a lon/lat box ---------------------
@@ -93,7 +103,8 @@ test_that(".lonlat_bbox passes a numeric box through with an unknown CRS", {
   b <- lsed:::.lonlat_bbox(c(0, 0, 1, 1))
   expect_equal(b$box, c(0, 0, 1, 1))
   expect_true(is.na(b$crs))
-  expect_error(lsed:::.lonlat_bbox(c(0, 0, 1))) # must be length 4
+  # must be length 4
+  expect_error(lsed:::.lonlat_bbox(c(0, 0, 1)))
 })
 
 test_that(".lonlat_bbox reprojects sf bbox to lon/lat, reports source CRS", {
@@ -103,10 +114,12 @@ test_that(".lonlat_bbox reprojects sf bbox to lon/lat, reports source CRS", {
     crs = 32613
   ))
   b <- lsed:::.lonlat_bbox(pt)
-  expect_equal(b$crs, sf::st_crs(32613)) # source CRS retained
+  # source CRS retained
+  expect_equal(b$crs, sf::st_crs(32613))
   # UTM 13N -> ~ -105 lon
   expect_true(all(b$box[c(1, 3)] > -110 & b$box[c(1, 3)] < -100))
-  expect_true(all(b$box[c(2, 4)] > 40 & b$box[c(2, 4)] < 41)) # ~ 40.7 lat
+  # ~ 40.7 lat
+  expect_true(all(b$box[c(2, 4)] > 40 & b$box[c(2, 4)] < 41))
 })
 
 test_that(".lonlat_bbox handles terra raster/vector/extent inputs", {
@@ -186,20 +199,24 @@ test_that("osm_access pulls a small highway network from Overpass [live]", {
   net <- tryCatch(
     suppressWarnings(
       osm_access(
-        c(-105.2785, 40.0105, -105.2775, 40.0115), # ~100 m box, single tile
+        # ~100 m box, single tile
+        c(-105.2785, 40.0105, -105.2775, 40.0115),
         roads = "residential",
-        trails = character(0), # one class -> tiny response
+        # one class -> tiny response
+        trails = character(0),
         path = file.path(dir, "osm.gpkg"),
         tiles = 1L,
         timeout = 25,
         max_tries = 1L
       )
-    ), # fail fast -> skip, no retries
+      # fail fast -> skip, no retries
+    ),
     error = function(e) {
       skip(paste("Overpass unavailable:", conditionMessage(e)))
     }
   )
   expect_s3_class(net, "sf")
   expect_true(all(c("osm_id", "highway", "class") %in% names(net)))
-  expect_false(is.null(attr(net, "timestamp"))) # OSM base time carried through
+  # OSM base time carried through
+  expect_false(is.null(attr(net, "timestamp")))
 })

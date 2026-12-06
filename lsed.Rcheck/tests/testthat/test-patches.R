@@ -1,16 +1,21 @@
 # Tests for the patch / survey-unit delineation pipeline (fn_patches.R).
 #
 # The pure vector helpers (adjacency, components, snap/merge, geometric cap, the
-# stitch/attribute reducers, and both subdivide levers) run with no raster backend,
+# stitch/attribute reducers, and both subdivide levers) run with no raster
+# backend,
 # so they are tested directly. The terra- and WhiteboxTools-dependent pieces are
 # gated behind skips so the suite still runs on a machine without them.
 
 skip_if_no_wbt <- function() {
   skip_if_not_installed("whitebox")
-  # WhiteboxTools is an external binary that shells out a subprocess and writes a
-  # GeoTIFF per step; under rapid repeated invocation it intermittently panics on its
-  # own fill/sink/watershed I/O. These end-to-end pipeline tests are therefore opt-in
-  # so the default suite stays deterministic -- run them with LSED_TEST_WBT=true.
+  # WhiteboxTools is an external binary that shells out a subprocess and writes
+  # a
+  # GeoTIFF per step; under rapid repeated invocation it intermittently panics
+  # on its
+  # own fill/sink/watershed I/O. These end-to-end pipeline tests are therefore
+  # opt-in
+  # so the default suite stays deterministic -- run them with
+  # LSED_TEST_WBT=true.
   skip_if_not(
     tolower(Sys.getenv("LSED_TEST_WBT", "")) %in% c("1", "true", "yes"),
     "WhiteboxTools pipeline tests are opt-in (set LSED_TEST_WBT=true)"
@@ -22,7 +27,8 @@ skip_if_no_wbt <- function() {
   skip_if_not(isTRUE(ok), "WhiteboxTools binary not available")
 }
 
-# A small grid helper: global (1-based) cell index of 0-based (row, col), matching
+# A small grid helper: global (1-based) cell index of 0-based (row, col),
+# matching
 # the row-major convention the functions use (idx = row * nc + col + 1).
 cell_of <- function(row, col, nc) row * nc + col + 1L
 
@@ -31,10 +37,10 @@ cell_of <- function(row, col, nc) row * nc + col + 1L
 # ---------------------------------------------------------------------------
 
 test_that("rook_edges returns the four east/south edges of a full 2x2 grid", {
-  E <- lsed:::rook_edges(1:4, nc = 2, nr = 2)
+  edges <- lsed:::rook_edges(1:4, nc = 2, nr = 2)
   # undirected pairs, as a sorted set of "lo-hi" strings
   pairs <- sort(apply(
-    cbind(pmin(E$i, E$j), pmax(E$i, E$j)),
+    cbind(pmin(edges$i, edges$j), pmax(edges$i, edges$j)),
     1,
     paste,
     collapse = "-"
@@ -44,9 +50,9 @@ test_that("rook_edges returns the four east/south edges of a full 2x2 grid", {
 
 test_that("rook_edges drops edges to cells absent from the set (a hole)", {
   # 2x2 grid missing cell 3: the 1-3 (south) edge must not appear.
-  E <- lsed:::rook_edges(c(1L, 2L, 4L), nc = 2, nr = 2)
+  edges <- lsed:::rook_edges(c(1L, 2L, 4L), nc = 2, nr = 2)
   pairs <- sort(apply(
-    cbind(pmin(E$i, E$j), pmax(E$i, E$j)),
+    cbind(pmin(edges$i, edges$j), pmax(edges$i, edges$j)),
     1,
     paste,
     collapse = "-"
@@ -56,9 +62,9 @@ test_that("rook_edges drops edges to cells absent from the set (a hole)", {
 })
 
 test_that("rook_edges on a single cell yields no edges", {
-  E <- lsed:::rook_edges(1L, nc = 3, nr = 3)
-  expect_length(E$i, 0)
-  expect_length(E$j, 0)
+  edges <- lsed:::rook_edges(1L, nc = 3, nr = 3)
+  expect_length(edges$i, 0)
+  expect_length(edges$j, 0)
 })
 
 # ---------------------------------------------------------------------------
@@ -89,11 +95,11 @@ test_that("comp_labels is invariant to edge ordering", {
 test_that("snap_pieces absorbs a sub-floor piece into its neighbour", {
   # 3 cells in a row (nc=3): pieces 1,1,2; piece 1 big, piece 2 small.
   piece <- c(1L, 1L, 2L)
-  E <- lsed:::rook_edges(1:3, nc = 3, nr = 1)
+  edges <- lsed:::rook_edges(1:3, nc = 3, nr = 1)
   root <- lsed:::snap_pieces(
     piece,
-    E$i,
-    E$j,
+    edges$i,
+    edges$j,
     area = c(5, 1),
     band = c(1L, 1L),
     minac = 2
@@ -104,11 +110,11 @@ test_that("snap_pieces absorbs a sub-floor piece into its neighbour", {
 
 test_that("snap_pieces leaves above-floor pieces untouched", {
   piece <- c(1L, 1L, 2L)
-  E <- lsed:::rook_edges(1:3, nc = 3, nr = 1)
+  edges <- lsed:::rook_edges(1:3, nc = 3, nr = 1)
   root <- lsed:::snap_pieces(
     piece,
-    E$i,
-    E$j,
+    edges$i,
+    edges$j,
     area = c(5, 5),
     band = c(1L, 1L),
     minac = 2
@@ -119,11 +125,11 @@ test_that("snap_pieces leaves above-floor pieces untouched", {
 test_that("snap_pieces prefers the higher-band neighbour", {
   # cells row: piece2 | piece1(small) | piece3 ; piece1 touches both.
   piece <- c(2L, 1L, 3L)
-  E <- lsed:::rook_edges(1:3, nc = 3, nr = 1)
+  edges <- lsed:::rook_edges(1:3, nc = 3, nr = 1)
   root <- lsed:::snap_pieces(
     piece,
-    E$i,
-    E$j,
+    edges$i,
+    edges$j,
     area = c(1, 3, 3), # per-piece: p1 small
     band = c(1L, 1L, 2L), # p3 is the higher band
     minac = c(2, 0)
@@ -136,11 +142,11 @@ test_that("snap_pieces prefers the higher-band neighbour", {
 
 test_that("snap_pieces leaves a below-floor piece with no neighbour in place", {
   # cells 1 and 3 on a 3-wide row are not adjacent => no region-adjacency edge
-  E <- lsed:::rook_edges(c(1L, 3L), nc = 3, nr = 1)
+  edges <- lsed:::rook_edges(c(1L, 3L), nc = 3, nr = 1)
   root <- lsed:::snap_pieces(
     c(1L, 2L),
-    E$i,
-    E$j,
+    edges$i,
+    edges$j,
     area = c(1, 5),
     band = c(1L, 1L),
     minac = 2
@@ -150,12 +156,13 @@ test_that("snap_pieces leaves a below-floor piece with no neighbour in place", {
 
 test_that("snap_pieces idles once a piece's only neighbour is its own root", {
   # two adjacent pieces, both below the floor even after merging (1 + 1 < 5):
-  # one absorbs the other, then the loop finds no distinct neighbour root to merge.
-  E <- lsed:::rook_edges(1:2, nc = 2, nr = 1)
+  # one absorbs the other, then the loop finds no distinct neighbour root to
+  # merge.
+  edges <- lsed:::rook_edges(1:2, nc = 2, nr = 1)
   root <- lsed:::snap_pieces(
     c(1L, 2L),
-    E$i,
-    E$j,
+    edges$i,
+    edges$j,
     area = c(1, 1),
     band = c(1L, 1L),
     minac = 5
@@ -184,7 +191,8 @@ test_that("kcap makes ceil(n / capn) compact pieces and keeps all cells", {
 
 test_that("kcap fits centres on a subsample but still labels every cell", {
   set.seed(1)
-  gc <- cell_of(rep(0:49, each = 40), rep(0:39, times = 50), nc = 60) # 2000 cells
+  # 2000 cells
+  gc <- cell_of(rep(0:49, each = 40), rep(0:39, times = 50), nc = 60)
   cl <- lsed:::kcap(gc, capn = 200, nc = 60, max_pts = 100)
   expect_length(cl, 2000)
   expect_false(anyNA(cl))
@@ -201,7 +209,8 @@ test_that("papply runs serially and preserves input order", {
 })
 
 test_that("papply surfaces a failing parallel worker as an error", {
-  skip_on_os("windows") # mclapply forks only on unix; cores > 1 is serial on windows
+  # mclapply forks only on unix; cores > 1 is serial on windows
+  skip_on_os("windows")
   expect_error(
     suppressWarnings(
       # mclapply prints a worker-error warning we don't care about here
@@ -304,7 +313,7 @@ test_that("band_subpatches numbers units sequentially across patches", {
   expect_equal(u, c(1L, 1L, 2L, 2L))
 })
 
-test_that("band_subpatches caps units, labels every cell, and is deterministic", {
+test_that("band_subpatches caps units, labels every cell, deterministic", {
   g <- solid_patch()
   args <- list(
     g$cells,
@@ -355,7 +364,8 @@ test_that("band_subpatches is invariant to worker count", {
 })
 
 test_that("cap_subpatches caps units and is deterministic", {
-  # 1 acre per cell, 30-acre cap => cap_cells = 30; 100 cells split into >= 4 units.
+  # 1 acre per cell, 30-acre cap => cap_cells = 30; 100 cells split into >= 4
+  # units.
   u1 <- lsed:::cap_subpatches(
     1:100,
     memb = rep(1L, 100),
@@ -396,7 +406,8 @@ test_that("drop_slivers removes patches at/below min_area and keeps the rest", {
   skip_if_not_installed("terra")
   r <- terra::rast(nrows = 2, ncols = 3, xmin = 0, xmax = 3, ymin = 0, ymax = 2)
   terra::values(r) <- c(1, 1, 1, 2, NA, NA) # patch 1: 3 cells; patch 2: 1 cell
-  out <- lsed:::drop_slivers(r, min_area = 1.5) # cell area = 1 => patch 2 (area 1) dropped
+  # cell area = 1 => patch 2 (area 1) dropped
+  out <- lsed:::drop_slivers(r, min_area = 1.5)
   v <- terra::values(out)[, 1]
   expect_equal(sum(v == 1, na.rm = TRUE), 3L)
   expect_equal(sum(v == 2, na.rm = TRUE), 0L) # patch 2 gone
@@ -407,7 +418,8 @@ test_that("drop_slivers is a no-op when no patch falls below min_area", {
   skip_if_not_installed("terra")
   r <- terra::rast(nrows = 2, ncols = 2, xmin = 0, xmax = 2, ymin = 0, ymax = 2)
   terra::values(r) <- c(1, 1, 2, 2) # both patches 2 cells; cell area 1
-  out <- lsed:::drop_slivers(r, min_area = 0) # nothing at/below 0 => raster returned unchanged
+  # nothing at/below 0 => raster returned unchanged
+  out <- lsed:::drop_slivers(r, min_area = 0)
   expect_equal(terra::values(out)[, 1], c(1, 1, 2, 2))
 })
 
@@ -444,7 +456,8 @@ test_that("aoa_fraction reports the in-domain cell fraction per region", {
   )
   terra::values(id) <- c(1, 1, 2, 2)
   di <- terra::rast(id)
-  terra::values(di) <- c(0.5, 2, 0.1, 0.2) # region 1: 1 of 2 in; region 2: 2 of 2 in
+  # region 1: 1 of 2 in; region 2: 2 of 2 in
+  terra::values(di) <- c(0.5, 2, 0.1, 0.2)
   fr <- lsed:::aoa_fraction(di, id, aoa_thresh = 1)
   expect_named(fr, c("id", "frac_in_aoa"))
   expect_equal(fr$frac_in_aoa[fr$id == 1], 0.5)
@@ -453,7 +466,14 @@ test_that("aoa_fraction reports the in-domain cell fraction per region", {
 
 test_that("aoa_fraction reads a binary mask as 1 = in, 0 = out", {
   skip_if_not_installed("terra")
-  id <- terra::rast(nrows = 1, ncols = 4, xmin = 0, xmax = 4, ymin = 0, ymax = 1)
+  id <- terra::rast(
+    nrows = 1,
+    ncols = 4,
+    xmin = 0,
+    xmax = 4,
+    ymin = 0,
+    ymax = 1
+  )
   terra::values(id) <- c(1, 1, 2, 2)
   m <- terra::rast(id)
   terra::values(m) <- c(1, 0, 0, 0) # region 1: 1 of 2 in; region 2: none in
@@ -464,7 +484,7 @@ test_that("aoa_fraction reads a binary mask as 1 = in, 0 = out", {
   expect_equal(lsed:::aoa_fraction(m, id)$frac_in_aoa, c(1, 1))
 })
 
-test_that("crop_to_cells shrinks to localised data but leaves spread data alone", {
+test_that("crop_to_cells shrinks to localised data, leaves spread alone", {
   skip_if_not_installed("terra")
   r <- terra::rast(
     nrows = 10,
@@ -515,7 +535,8 @@ test_that("cache_rast computes then reuses a cached raster by signature", {
   sigp <- file.path(dir, "r.sig")
   calls <- 0L
   make <- function() {
-    calls <<- calls + 1L # nolint: undesirable_operator_linter. lexical-scope counter
+    # a lexical-scope counter
+    calls <<- calls + 1L # nolint: undesirable_operator_linter
     r <- terra::rast(
       nrows = 2,
       ncols = 2,
@@ -528,7 +549,8 @@ test_that("cache_rast computes then reuses a cached raster by signature", {
     r
   }
   a <- lsed:::cache_rast(tif, sigp, "sig-A", make)
-  b <- lsed:::cache_rast(tif, sigp, "sig-A", make) # same sig => cached, no recompute
+  # same sig => cached, no recompute
+  b <- lsed:::cache_rast(tif, sigp, "sig-A", make)
   expect_equal(calls, 1L)
   expect_equal(terra::values(a)[, 1], terra::values(b)[, 1])
   # a changed signature forces a recompute
@@ -540,9 +562,10 @@ test_that("cache_rast computes then reuses a cached raster by signature", {
 # lsed:::merge_offmask (post-watershed assembly; no WhiteboxTools needed)
 # ---------------------------------------------------------------------------
 
-test_that("merge_offmask keeps watershed labels and ids off-mask cells above them", {
+test_that("merge_offmask keeps watershed labels, ids off-mask cells above", {
   skip_if_not_installed("terra")
-  # 2x4 grid: two watershed basins (ids 1, 2), two suitable cells the watershed left
+  # 2x4 grid: two watershed basins (ids 1, 2), two suitable cells the watershed
+  # left
   # as background (5, 6), and two unsuitable cells (7, 8).
   seg <- terra::rast(
     nrows = 2,
@@ -558,11 +581,12 @@ test_that("merge_offmask keeps watershed labels and ids off-mask cells above the
     c(TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, FALSE)
   )
   out <- lsed:::merge_offmask(seg, mask)
-  # off-mask leftovers (cells 5-6) become a new id shifted above the max basin id (2)
+  # off-mask leftovers (cells 5-6) become a new id shifted above the max basin
+  # id (2)
   expect_equal(terra::values(out)[, 1], c(1, 1, 2, 2, 3, 3, NA, NA))
 })
 
-test_that("merge_offmask returns pure watershed labels when none drained off-mask", {
+test_that("merge_offmask returns pure watershed labels when none off-mask", {
   skip_if_not_installed("terra")
   seg <- terra::rast(
     nrows = 1,
@@ -583,8 +607,10 @@ test_that("merge_offmask returns pure watershed labels when none drained off-mas
 # the WhiteboxTools watershed is bypassed (deterministic, no external binary).
 # ---------------------------------------------------------------------------
 
-# Build an in-memory probability surface and seed cache_dir with a hand-made patch
-# raster whose signature matches what survey_units computes, so delineate_patches
+# Build an in-memory probability surface and seed cache_dir with a hand-made
+# patch
+# raster whose signature matches what survey_units computes, so
+# delineate_patches
 # (and WhiteboxTools) are never called.
 seed_patch_cache <- function(
   n = 24,
@@ -602,9 +628,11 @@ seed_patch_cache <- function(
     ymax = n
   )
   rc <- terra::rowColFromCell(pr, seq_len(terra::ncell(pr)))
-  terra::values(pr) <- 0.46 + 0.5 * (rc[, 1] + rc[, 2]) / (2 * (n - 1)) # 0.46 .. ~0.96
+  # 0.46 .. ~0.96
+  terra::values(pr) <- 0.46 + 0.5 * (rc[, 1] + rc[, 2]) / (2 * (n - 1))
   names(pr) <- "prob"
-  stopifnot(!nzchar(terra::sources(pr))) # must stay in memory for a stable signature
+  # must stay in memory for a stable signature
+  stopifnot(!nzchar(terra::sources(pr)))
 
   # two patches: top half vs bottom half, every cell assigned (no NA)
   patch <- terra::rast(pr)
@@ -623,14 +651,15 @@ seed_patch_cache <- function(
   )
 }
 
-test_that("survey_units (kmeans) runs from a seeded cache, tags AOA, caches polygons", {
+test_that("survey_units (kmeans) runs from seeded cache, tags AOA, polygons", {
   s <- seed_patch_cache()
   occ <- terra::vect(
     rbind(c(6, 6), c(18, 18)),
     type = "points",
     crs = terra::crs(s$pr)
   )
-  di <- terra::setValues(s$pr, 3 * (1 - terra::values(s$pr)[, 1])) # some in, some out
+  # some in, some out
+  di <- terra::setValues(s$pr, 3 * (1 - terra::values(s$pr)[, 1]))
   wd <- withr::local_tempdir()
   gpkg <- file.path(withr::local_tempdir(), "units.gpkg")
   run <- function() {
@@ -666,7 +695,7 @@ test_that("survey_units (kmeans) runs from a seeded cache, tags AOA, caches poly
   expect_s4_class(res2$polygons, "SpatVector")
 })
 
-test_that("survey_units (band) runs from a seeded cache and fills band attributes", {
+test_that("survey_units (band) runs from seeded cache, fills band attrs", {
   s <- seed_patch_cache()
   occ <- terra::vect(
     rbind(c(6, 6), c(18, 18)),
@@ -696,7 +725,7 @@ test_that("survey_units (band) runs from a seeded cache and fills band attribute
   expect_setequal(res$patches$patch, sort(unique(res$units$patch)))
 })
 
-test_that("survey_units takes file-path inputs and a source-aware cache signature", {
+test_that("survey_units takes file-path inputs, source-aware cache sig", {
   skip_if_not_installed("terra")
   n <- 24
   sens <- 0.45
@@ -763,15 +792,20 @@ test_that("survey_units takes file-path inputs and a source-aware cache signatur
 })
 
 # ---------------------------------------------------------------------------
-# WhiteboxTools-dependent pipeline (lsed:::delineate_patches, survey_units end to end).
+# WhiteboxTools-dependent pipeline (lsed:::delineate_patches, survey_units end
+# to end).
 # Opt-in only (LSED_TEST_WBT=true): the external binary is flaky under repeated
 # invocation, so these are excluded from the default run.
 # ---------------------------------------------------------------------------
 
-# A suitability surface for the real WhiteboxTools pipeline. The watershed needs a
-# DEM that drains to an outlet; a suitable patch marooned in NA has none (the fill
-# flattens it, so no interior sink survives). Setting the base >= sens_spec makes the
-# whole grid suitable, so the mask reaches the raster edge (a real outlet) and the two
+# A suitability surface for the real WhiteboxTools pipeline. The watershed needs
+# a
+# DEM that drains to an outlet; a suitable patch marooned in NA has none (the
+# fill
+# flattens it, so no interior sink survives). Setting the base >= sens_spec
+# makes the
+# whole grid suitable, so the mask reaches the raster edge (a real outlet) and
+# the two
 # Gaussian peaks become two drainable pits -> two basins.
 two_basin_surface <- function(n = 64) {
   skip_if_not_installed("terra")
@@ -786,7 +820,7 @@ two_basin_surface <- function(n = 64) {
   r
 }
 
-test_that("delineate_patches segments a drainable surface into aligned patches", {
+test_that("delineate_patches segments drainable surface into aligned patches", {
   skip_if_no_wbt()
   pr <- two_basin_surface()
   wd <- withr::local_tempdir()
@@ -809,7 +843,7 @@ test_that("delineate_patches segments a drainable surface into aligned patches",
   expect_true(all(!labelled | suit))
 })
 
-test_that("survey_units (kmeans) runs the whole pipeline and returns a coherent bundle", {
+test_that("survey_units (kmeans) runs full pipeline, returns coherent bundle", {
   skip_if_no_wbt()
   pr <- two_basin_surface()
   occ <- terra::vect(
@@ -848,7 +882,7 @@ test_that("survey_units (kmeans) runs the whole pipeline and returns a coherent 
   expect_equal(length(res$polygons), nrow(res$units))
 })
 
-test_that("survey_units (band) populates band attributes and caches on re-run", {
+test_that("survey_units (band) populates band attrs, caches on re-run", {
   skip_if_no_wbt()
   pr <- two_basin_surface()
   occ <- terra::vect(
@@ -876,7 +910,8 @@ test_that("survey_units (band) populates band attributes and caches on re-run", 
   res <- do.call(survey_units, args)
   expect_true("band" %in% names(res$units))
   expect_true(all(res$units$band >= 1L & res$units$band <= 4L))
-  expect_false(is.na(res$summary$n_high)) # band-only summary column is populated
+  # band-only summary column is populated
+  expect_false(is.na(res$summary$n_high))
   expect_gte(res$summary$n_units, res$summary$n_patches)
   # a second identical call reuses the cached rasters and returns the same units
   res2 <- do.call(survey_units, args)
@@ -887,10 +922,11 @@ test_that("survey_units (band) populates band attributes and caches on re-run", 
   )
 })
 
-test_that("survey_units accepts file-path inputs, tags AOA, and caches polygons", {
+test_that("survey_units accepts file-path inputs, tags AOA, caches polygons", {
   skip_if_no_wbt()
   pr <- two_basin_surface()
-  # a dissimilarity surface: in-domain (DI <= 1) only on the higher-suitability core,
+  # a dissimilarity surface: in-domain (DI <= 1) only on the higher-suitability
+  # core,
   # so some units are tagged in-AOA and some out.
   di <- terra::setValues(pr, 3 * (1 - terra::values(pr)[, 1]))
   occ <- terra::vect(

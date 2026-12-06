@@ -1,12 +1,13 @@
 #' Net benefit of thresholded predictions at a target prevalence
 #'
 #' Decision-curve net benefit of treating (surveying) every unit whose predicted
-#' probability is at least the threshold \code{pt}. The units are case-weighted to a
-#' target landscape prevalence with \code{\link{reweight}}. The net benefit is
+#' probability is at least the threshold \code{pt}. The units are case-weighted
+#' to a target landscape prevalence with \code{\link{reweight}}. The net benefit
+#' is
 #' \deqn{NB(p_t) = TP_w - FP_w \cdot \frac{p_t}{1 - p_t},}
-#' where \eqn{TP_w} and \eqn{FP_w} are the prevalence-weighted true- and false-positive
-#' fractions. This is the calibration-\emph{dependent} (per-point) route. It thresholds
-#' the probabilities as given.
+#' where \eqn{TP_w} and \eqn{FP_w} are the prevalence-weighted true- and
+#' false-positive fractions. This is the calibration-\emph{dependent}
+#' (per-point) route. It thresholds the probabilities as given.
 #'
 #' @param truth Outcomes coded 1 (presence) / 0 (absence).
 #' @param prob Predicted probabilities, same length as \code{truth}.
@@ -19,7 +20,7 @@
 #' @examples
 #' truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 #' prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-#'            0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+#' 0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 #' nb_exact(truth, prob, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2))
 #' @export
 nb_exact <- function(truth, prob, pi, pt) {
@@ -37,19 +38,20 @@ nb_exact <- function(truth, prob, pi, pt) {
 
 #' Bootstrap confidence band for the exact net-benefit curve
 #'
-#' Percentile bootstrap confidence limits for \code{\link{nb_exact}}, following the
-#' extensions of Vickers et al. (2008). Resampling is \emph{stratified by outcome} by
-#' default. Presences and absences are resampled with replacement separately, so
-#' \eqn{n_1} and \eqn{n_0} stay fixed. The prevalence case weights
-#' (\code{\link{reweight}}) therefore stay fixed too. This keeps the interval consistent
-#' with the prevalence-invariant estimand. It propagates only the sampling noise in the
-#' within-class positive rates, not the noise in the sample's own prevalence.
+#' Percentile bootstrap confidence limits for \code{\link{nb_exact}}, following
+#' the extensions of Vickers et al. (2008). Resampling is
+#' \emph{stratified by outcome} by default. Presences and absences are resampled
+#' with replacement separately, so \eqn{n_1} and \eqn{n_0} stay fixed. The
+#' prevalence case weights (\code{\link{reweight}}) therefore stay fixed too.
+#' This keeps the interval consistent with the prevalence-invariant estimand. It
+#' propagates only the sampling noise in the within-class positive rates, not
+#' the noise in the sample's own prevalence.
 #'
-#' Only a \emph{lower} band is returned by default. In decision-curve analysis the
-#' operative question is whether the model is at least as good as the best default
-#' strategy (treat-all or treat-none), so the decision-relevant uncertainty is the
-#' downside. An upper limit changes no decision. Use \code{side = "both"} for a
-#' two-sided interval.
+#' Only a \emph{lower} band is returned by default. In decision-curve analysis
+#' the operative question is whether the model is at least as good as the best
+#' default strategy (treat-all or treat-none), so the decision-relevant
+#' uncertainty is the downside. An upper limit changes no decision. Use
+#' \code{side = "both"} for a two-sided interval.
 #'
 #' Bootstrap replicates are evaluated with \code{\link[parallel]{mclapply}},
 #' which forks on Unix-alikes and falls back to serial execution on Windows. For
@@ -57,9 +59,9 @@ nb_exact <- function(truth, prob, pi, pt) {
 #' before calling.
 #'
 #' @param truth Outcomes coded 1 (presence) / 0 (absence).
-#' @param prob Predicted probabilities, same length as \code{truth}. These are assumed
-#'   honest (evaluation set or cross-validated). The band quantifies precision, not
-#'   optimism, and applies no overfit correction.
+#' @param prob Predicted probabilities, same length as \code{truth}. These are
+#'   assumed honest (evaluation set or cross-validated). The band quantifies
+#'   precision, not optimism, and applies no overfit correction.
 #' @param pi Target landscape prevalence in (0, 1).
 #' @param pt Numeric vector of threshold probabilities.
 #' @param B Number of bootstrap replicates. Default 999.
@@ -70,14 +72,14 @@ nb_exact <- function(truth, prob, pi, pt) {
 #'   over all observations (\code{FALSE}).
 #' @param cores Number of worker processes, capped at \code{B}. Defaults to
 #'   \code{getOption("mc.cores", 1L)}, i.e. serial unless you opt in. Parallel
-#'   replicates use \code{\link[parallel]{mclapply}}, which forks on Unix-alikes only.
-#'   On Windows, and in core-limited environments such as \code{R CMD check} and
-#'   vignette knitting, execution falls back to serial (or at most two cores) regardless
-#'   of this argument.
+#'   replicates use \code{\link[parallel]{mclapply}}, which forks on Unix-alikes
+#'   only. On Windows, and in core-limited environments such as
+#'   \code{R CMD check} and vignette knitting, execution falls back to serial
+#'   (or at most two cores) regardless of this argument.
 #'
-#' @return A data frame with one row per \code{pt}. Its columns are the threshold
-#'   \code{pt}, the point estimate \code{nb}, and \code{lower} (plus \code{upper} when
-#'   \code{side = "both"}).
+#' @return A data frame with one row per \code{pt}. Its columns are the
+#'   threshold \code{pt}, the point estimate \code{nb}, and \code{lower} (plus
+#'   \code{upper} when \code{side = "both"}).
 #' @references Vickers AJ, Cronin AM, Elkin EB, Gonen M (2008). Extensions to
 #'   decision curve analysis, a novel method for evaluating diagnostic tests,
 #'   prediction models and molecular markers. \emph{BMC Med Inform Decis Mak}
@@ -86,7 +88,7 @@ nb_exact <- function(truth, prob, pi, pt) {
 #' @examples
 #' truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 #' prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
-#'            0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+#' 0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 #' nb_exact_ci(truth, prob, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2), B = 199)
 #' @export
 nb_exact_ci <- function(
@@ -152,11 +154,11 @@ nb_exact_ci <- function(
 
 #' Best-achievable net benefit from an equal-variance binormal ROC
 #'
-#' Net benefit read off an equal-variance binormal ROC (separation \code{mu}) at the
-#' operating point whose slope equals the cost ratio
+#' Net benefit read off an equal-variance binormal ROC (separation \code{mu}) at
+#' the operating point whose slope equals the cost ratio
 #' \code{((1 - pi) / pi) * (pt / (1 - pt))}. Because it uses the optimal cutoff,
-#' this is the calibration-\emph{independent}, best-achievable net benefit for that ROC.
-#' It is the summary-metric counterpart of \code{\link{nb_exact}}.
+#' this is the calibration-\emph{independent}, best-achievable net benefit for
+#' that ROC. It is the summary-metric counterpart of \code{\link{nb_exact}}.
 #'
 #' @param mu Binormal separation (>= 0).
 #' @param pi Target landscape prevalence in (0, 1).
@@ -181,53 +183,56 @@ nb_binormal <- function(mu, pi, pt) {
 
 #' Plausibility band for a binormal net-benefit curve from PR-AUC uncertainty
 #'
-#' The summary route (\code{\link{nb_binormal}}) anchors an entire decision curve to a
-#' single reported PR-AUC. That value is almost always a point estimate with no stated
-#' uncertainty. This function propagates a plausible \emph{spread} in that PR-AUC into a
-#' band on the net-benefit curve. It extends \code{\link{ap_scalar_to_prev}} from a
-#' point reconstruction to an interval one.
+#' The summary route (\code{\link{nb_binormal}}) anchors an entire decision
+#' curve to a single reported PR-AUC. That value is almost always a point
+#' estimate with no stated uncertainty. This function propagates a plausible
+#' \emph{spread} in that PR-AUC into a band on the net-benefit curve. It extends
+#' \code{\link{ap_scalar_to_prev}} from a point reconstruction to an interval
+#' one.
 #'
-#' The perturbation is anchored on the PR-AUC scale, not on \code{mu} directly. A fixed
-#' shift in \code{mu} has no stable meaning across taxa or prevalences. A spread in
-#' PR-AUC is what replicate train/evaluation partitions actually show. The reported
-#' PR-AUC and its \code{spread}-perturbed endpoints are each converted to a binormal
-#' separation by inverting \code{\link{ap_binormal}} at the evaluation prevalence
-#' \code{pi0}. They are then read off \code{\link{nb_binormal}} at the target
-#' prevalence. Because \code{nb_binormal} is monotone increasing in \code{mu}, the
-#' PR-AUC endpoints map straight to the band edges.
+#' The perturbation is anchored on the PR-AUC scale, not on \code{mu} directly.
+#' A fixed shift in \code{mu} has no stable meaning across taxa or prevalences.
+#' A spread in PR-AUC is what replicate train/evaluation partitions actually
+#' show. The reported PR-AUC and its \code{spread}-perturbed endpoints are each
+#' converted to a binormal separation by inverting \code{\link{ap_binormal}} at
+#' the evaluation prevalence \code{pi0}. They are then read off
+#' \code{\link{nb_binormal}} at the target prevalence. Because
+#' \code{nb_binormal} is monotone increasing in \code{mu}, the PR-AUC endpoints
+#' map straight to the band edges.
 #'
-#' This is a \emph{plausibility} band (a sensitivity analysis over an assumed PR-AUC
-#' spread), not a confidence interval. See \code{\link{nb_exact_ci}} for the model-free 
-#' sampling band when raw predictions are available.
+#' This is a \emph{plausibility} band (a sensitivity analysis over an assumed
+#' PR-AUC spread), not a confidence interval. See \code{\link{nb_exact_ci}} for
+#' the model-free sampling band when raw predictions are available.
 #'
-#' Only a \emph{lower} band is returned by default, matching \code{\link{nb_exact_ci}}.
-#' In decision-curve analysis the decision-relevant uncertainty is the downside, meaning
-#' whether the model could be worse than a default strategy. Use \code{side = "both"}
-#' for upper and lower edges.
+#' Only a \emph{lower} band is returned by default, matching
+#' \code{\link{nb_exact_ci}}. In decision-curve analysis the decision-relevant
+#' uncertainty is the downside, meaning whether the model could be worse than a
+#' default strategy. Use \code{side = "both"} for upper and lower edges.
 #'
-#' @param pr_auc Reported PR-AUC (average precision) at the evaluation prevalence,
-#'   a single value.
+#' @param pr_auc Reported PR-AUC (average precision) at the evaluation
+#'   prevalence, a single value.
 #' @param pi Target landscape prevalence in (0, 1).
 #' @param pt Numeric vector of threshold probabilities.
-#' @param spread Half-width of the plausible PR-AUC range, in PR-AUC units
-#'   (e.g. \code{0.04} for +/- 0.04). Calibrate from replicate-model spread.
+#' @param spread Half-width of the plausible PR-AUC range, in PR-AUC units (e.g.
+#'   \code{0.04} for +/- 0.04). Calibrate from replicate-model spread.
 #' @param side \code{"lower"} (default) for a one-sided lower band, or
 #'   \code{"both"} for lower and upper edges.
 #' @param pi0 Evaluation prevalence the PR-AUC was measured at. Defaults to
 #'   \code{pi}.
-#' @param grid Integration grid passed to \code{\link{ap_binormal}} when inverting
-#'   the PR-AUC.
+#' @param grid Integration grid passed to \code{\link{ap_binormal}} when
+#'   inverting the PR-AUC.
 #'
-#' @return A data frame with one row per \code{pt}. Its columns are \code{pt}, the
-#'   central curve \code{nb}, and \code{lower} (plus \code{upper} when
+#' @return A data frame with one row per \code{pt}. Its columns are \code{pt},
+#'   the central curve \code{nb}, and \code{lower} (plus \code{upper} when
 #'   \code{side = "both"}). The fitted separations are attached as attribute
-#'   \code{"mu"}, named \code{central}, \code{lower}, and \code{upper} when two-sided.
+#'   \code{"mu"}, named \code{central}, \code{lower}, and \code{upper} when
+#'   two-sided.
 #' @seealso \code{\link{nb_binormal}}, \code{\link{nb_exact_ci}},
 #'   \code{\link{ap_scalar_to_prev}}
 #' @examples
 #' # band from a reported PR-AUC of 0.60 +/- 0.04, measured and re-priced to 5%
 #' nb_binormal_band(pr_auc = 0.60, pi = 0.05, pt = c(0.02, 0.05, 0.1, 0.2),
-#'                  spread = 0.04)
+#' spread = 0.04)
 #' @export
 nb_binormal_band <- function(
   pr_auc,

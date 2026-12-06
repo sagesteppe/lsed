@@ -12,15 +12,17 @@ unit_prob(val, grp)
 \item{grp}{Integer vector (same length) of group ids (unit or patch).}
 }
 \value{
-A data.frame with columns \code{id, prob_min, prob_max, prob_mean, n},
-  one row per group, ordered by ascending id.
+A data.frame with columns
+  \code{id, prob_min, prob_max, prob_mean, n}, one row per group, ordered by
+  ascending id.
 }
 \description{
-Grouped reduction over the per-cell probability values, returning the minimum,
-maximum, \strong{mean}, and cell count per group in one pass. The mean is the plain
-unweighted cell mean. It is identical to \code{terra::zonal(pr, id, "mean")}, because
-terra's zonal mean is unweighted and the grid is equal-area, so it is also the
-area-weighted mean. It is computed here directly from the values we already hold
-alongside min and max, with no extra raster pass.
+Grouped reduction over the per-cell probability values, returning the
+minimum, maximum, \strong{mean}, and cell count per group in one pass. The
+mean is the plain unweighted cell mean. It is identical to
+\code{terra::zonal(pr, id, "mean")}, because terra's zonal mean is unweighted
+and the grid is equal-area, so it is also the area-weighted mean. It is
+computed here directly from the values we already hold alongside min and max,
+with no extra raster pass.
 }
 \keyword{internal}

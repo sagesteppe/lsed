@@ -18,26 +18,27 @@ survey_raster(
 \arguments{
 \item{field}{A \code{survey_field}.}
 
-\item{template}{A \pkg{terra} \code{SpatRaster} whose geometry/CRS to match, or an
-\code{SpatExtent}. It is required alongside \code{res} when no template raster is
-given.}
+\item{template}{A \pkg{terra} \code{SpatRaster} whose geometry/CRS to match,
+or an \code{SpatExtent}. It is required alongside \code{res} when no
+template raster is given.}
 
 \item{res}{Cell size in map units when building from an extent (ignored if
 \code{template} is a \code{SpatRaster}).}
 
-\item{rescale}{One of \code{"quantile"}, \code{"max"} or \code{"none"}, used to bring
-the view onto \eqn{[0, 1]}. \code{"quantile"} (the default) divides by the \code{q}
-quantile, clamped to 1. \code{"max"} divides by the max, but it is hostage to a
-single survey hotspot, which flattens all other structure. \code{"none"} applies no
-rescaling.}
+\item{rescale}{One of \code{"quantile"}, \code{"max"} or \code{"none"}, used
+to bring the view onto \eqn{[0, 1]}. \code{"quantile"} (the default)
+divides by the \code{q} quantile, clamped to 1. \code{"max"} divides by the
+max, but it is hostage to a single survey hotspot, which flattens all other
+structure. \code{"none"} applies no rescaling.}
 
-\item{q}{Upper quantile for \code{rescale = "quantile"} (default \code{0.95}). About
-the top 5 percent of the surface saturates to 1. This gives the sparsity surface
-its fullest dynamic range without one hotspot owning the scale.}
+\item{q}{Upper quantile for \code{rescale = "quantile"} (default
+\code{0.95}). About the top 5 percent of the surface saturates to 1. This
+gives the sparsity surface its fullest dynamic range without one hotspot
+owning the scale.}
 
-\item{invert}{If \code{TRUE}, return survey \emph{sparsity} \eqn{1 - \tilde S}
-(requires a \code{rescale} other than \code{"none"}). This is the form the
-\code{RankIndex} consumes.}
+\item{invert}{If \code{TRUE}, return survey \emph{sparsity}
+\eqn{1 - \tilde S} (requires a \code{rescale} other than \code{"none"}).
+This is the form the \code{RankIndex} consumes.}
 
 \item{filename}{Optional output path (written via \code{terra::writeRaster}).}
 
@@ -47,8 +48,8 @@ its fullest dynamic range without one hotspot owning the scale.}
 A single-layer \code{SpatRaster}.
 }
 \description{
-Evaluates \eqn{S(x)} at the cell centres of a template, tile by tile. This is a
-\emph{view} of the continuous model at a chosen resolution, not the model itself.
-Call it again at a different resolution for a different view.
+Evaluates \eqn{S(x)} at the cell centres of a template, tile by tile. This is
+a \emph{view} of the continuous model at a chosen resolution, not the model
+itself. Call it again at a different resolution for a different view.
 }
 \keyword{internal}

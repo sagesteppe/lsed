@@ -30,13 +30,13 @@ Type 'q()' to quit R.
 [ FAIL 0 | WARN 0 | SKIP 6 | PASS 423 ]
 
 ══ Skipped tests (6) ═══════════════════════════════════════════════════════════
-• On CRAN (2): 'test-download.R:121:3', 'test-download.R:133:3'
+• On CRAN (2): 'test-download.R:163:3', 'test-download.R:180:3'
 • WhiteboxTools pipeline tests are opt-in (set LSED_TEST_WBT=true) (4):
-  'test-patches.R:790:3', 'test-patches.R:813:3', 'test-patches.R:852:3',
-  'test-patches.R:891:3'
+  'test-patches.R:824:3', 'test-patches.R:847:3', 'test-patches.R:886:3',
+  'test-patches.R:926:3'
 
 [ FAIL 0 | WARN 0 | SKIP 6 | PASS 423 ]
 > 
 > proc.time()
    user  system elapsed 
- 28.593  58.159   9.759 
+ 32.338  67.720  10.609 

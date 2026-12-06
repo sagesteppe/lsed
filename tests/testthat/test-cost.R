@@ -67,7 +67,8 @@ test_that("build_resistance sums water, ruggedness, extras (floored int)", {
   )
   expect_s4_class(res, "SpatRaster")
   expect_true(terra::is.int(res))
-  expect_gte(terra::global(res, "min", na.rm = TRUE)[[1]], 1) # floored at 1
+  # floored at 1
+  expect_gte(terra::global(res, "min", na.rm = TRUE)[[1]], 1)
   # ocean-weighted cells
   expect_gt(terra::global(res, "max", na.rm = TRUE)[[1]], 100)
 })
@@ -97,7 +98,8 @@ test_that("tobler_friction is positive and named", {
 })
 
 test_that("cost_distance accumulates from the source and inverts", {
-  fr <- terra::setValues(terra::rast(tmpl()), 1) # uniform friction
+  # uniform friction
+  fr <- terra::setValues(terra::rast(tmpl()), 1)
   src <- terra::vect(matrix(c(500, 500), ncol = 2), crs = "EPSG:3857")
   cd <- cost_distance(fr, src)
   expect_equal(terra::nlyr(cd), 1L)
@@ -143,8 +145,10 @@ test_that("cluster_region_extents returns one buffered extent per cluster", {
     px = c(890, 900, 910),
     py = c(910, 890, 900)
   )
-  expect_equal(sum(covers_lo), 1L) # the low cluster sits in exactly one extent
-  expect_equal(sum(covers_hi), 1L) # the high cluster in the other
+  # the low cluster sits in exactly one extent
+  expect_equal(sum(covers_lo), 1L)
+  # the high cluster in the other
+  expect_equal(sum(covers_hi), 1L)
 })
 
 test_that("cluster_region_extents bisects a cluster that exceeds max_cells", {
@@ -162,7 +166,8 @@ test_that("cluster_region_extents bisects a cluster that exceeds max_cells", {
   split <- cluster_region_extents(
     pts,
     k = 1,
-    buffer_m = 0, # extent too big -> split
+    # extent too big -> split
+    buffer_m = 0,
     max_cells = 50,
     res_m = 50,
     seed = 1
@@ -187,7 +192,8 @@ test_that("cluster_region_extents requires res_m when max_cells is set", {
 
 test_that("cost_distance tiles over clusters, matches untiled surface", {
   skip_if_not_installed("sf")
-  fr <- terra::setValues(terra::rast(tmpl()), 1) # uniform friction
+  # uniform friction
+  fr <- terra::setValues(terra::rast(tmpl()), 1)
   # two source clusters (k = 2 needs >= 2 points per intended centre)
   src <- terra::vect(
     matrix(

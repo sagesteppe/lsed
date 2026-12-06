@@ -35,7 +35,8 @@ test_that("rank_index rejects terms of unequal length", {
 })
 
 test_that("rank_index handles a single patch (length-1 terms)", {
-  # the one-row reshape: terms are scalars, so M starts as a vector and is matrixified;
+  # the one-row reshape: terms are scalars, so M starts as a vector and is
+  # matrixified;
   # rescale of a single value is neutral (0), index 0, the sole patch ranks 1
   out <- rank_index(Dg = 0.5, A = 0.2)
   expect_equal(nrow(out), 1L)

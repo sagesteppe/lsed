@@ -39,28 +39,29 @@ rank_download(
 \code{connect_roads}, \code{endpoint}, \code{contact}, \code{pause}).}
 }
 \value{
-A list with \code{records} (GBIF \pkg{sf}), \code{network} (OSM \pkg{sf}),
-  \code{origin} (\pkg{sf} point), \code{clusters}, and \code{doi}. This is everything
-  the calculation step needs.
+A list with \code{records} (GBIF \pkg{sf}), \code{network} (OSM
+  \pkg{sf}), \code{origin} (\pkg{sf} point), \code{clusters}, and \code{doi}.
+  This is everything the calculation step needs.
 }
 \description{
 The data-acquisition half of the unit ranking. It is kept separate from the
-calculation, so the slow, network-bound, API-dependent work runs once and its outputs
-can be re-used. It overlaps the two large downloads. GBIF's bulk download is
-\strong{requested} first and prepared server-side while we wait. The OSM road/trail
-network is fetched in that window. Only then do we come \strong{back} to collect the
-finished GBIF archive. The GBIF prep time is therefore spent fetching OSM, not
-idling.
+calculation, so the slow, network-bound, API-dependent work runs once and its
+outputs can be re-used. It overlaps the two large downloads. GBIF's bulk
+download is \strong{requested} first and prepared server-side while we wait.
+The OSM road/trail network is fetched in that window. Only then do we come
+\strong{back} to collect the finished GBIF archive. The GBIF prep time is
+therefore spent fetching OSM, not idling.
 }
 \details{
-Needs a GBIF account (see \code{\link{gbif_request}}). Everything is written to disk
-(GeoPackages), so a later \code{rank} calculation reads files, not live APIs.
+Needs a GBIF account (see \code{\link{gbif_request}}). Everything is written
+to disk (GeoPackages), so a later \code{rank} calculation reads files, not
+live APIs.
 }
 \examples{
 \dontrun{
 pts <- sf::st_as_sf(
-  data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
-  coords = c("lon", "lat"), crs = 4326
+data.frame(lon = c(-105.55, -105.50), lat = c(39.05, 39.10)),
+coords = c("lon", "lat"), crs = 4326
 )
 office <- c(-105.52, 39.02) # trip origin (lon, lat)
 # pulls GBIF records + the OSM network in parallel; writes both GeoPackages

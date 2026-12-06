@@ -30,8 +30,8 @@ survey_surface(
 )
 }
 \arguments{
-\item{coords}{Two-column matrix/data.frame of record coordinates (metres, in the
-domain's planar CRS).}
+\item{coords}{Two-column matrix/data.frame of record coordinates (metres, in
+the domain's planar CRS).}
 
 \item{species}{Vector of species labels, one per record.}
 
@@ -43,48 +43,51 @@ domain's planar CRS).}
 \item{sigma}{Kernel bandwidth \eqn{\sigma} in metres (default \code{100}).}
 
 \item{domain}{Study-domain polygon for the p95-box correction (\pkg{sf} /
-\code{SpatVector} / \code{SpatExtent}). It defaults to \code{template}'s extent
-when \code{NULL} and a raster/extent is given.}
+\code{SpatVector} / \code{SpatExtent}). It defaults to \code{template}'s
+extent when \code{NULL} and a raster/extent is given.}
 
 \item{min_records, p, damp, trunc}{Passed to \code{\link{survey_weights}} /
 \code{\link{survey_field}}.}
 
-\item{record_type, plot_types, plot_weight}{Plot-vs-opportunistic handling, passed
-to \code{\link{survey_field}}. If \code{record_type} is \code{NULL} but
-\code{origin} is given, it is derived with \code{\link{guess_record_type}}.}
+\item{record_type, plot_types, plot_weight}{Plot-vs-opportunistic handling,
+passed to \code{\link{survey_field}}. If \code{record_type} is \code{NULL}
+but \code{origin} is given, it is derived with
+\code{\link{guess_record_type}}.}
 
 \item{basis, basis_weights}{Per-record \code{basisOfRecord} and its weight
-multipliers, passed to \code{\link{survey_field}} (the default weights herbarium
-specimens 1.5x over observations).}
+multipliers, passed to \code{\link{survey_field}} (the default weights
+herbarium specimens 1.5x over observations).}
 
-\item{origin}{Optional dataset/origin labels (one per record). Used only to infer
-\code{record_type} when that is not supplied.}
+\item{origin}{Optional dataset/origin labels (one per record). Used only to
+infer \code{record_type} when that is not supplied.}
 
-\item{rescale, q}{Bring the view onto \eqn{[0, 1]} (defaults \code{"quantile"},
-\code{0.95}). See \code{\link{survey_raster}}.}
+\item{rescale, q}{Bring the view onto \eqn{[0, 1]} (defaults
+\code{"quantile"}, \code{0.95}). See \code{\link{survey_raster}}.}
 
-\item{invert}{If \code{TRUE}, return survey \emph{sparsity} \eqn{1 - \tilde S}, the
-form the \code{RankIndex} consumes (well-surveyed ground scores low). The default
-\code{FALSE} returns the intensity surface \eqn{S} itself.}
+\item{invert}{If \code{TRUE}, return survey \emph{sparsity}
+\eqn{1 - \tilde S}, the form the \code{RankIndex} consumes (well-surveyed
+ground scores low). The default \code{FALSE} returns the intensity surface
+\eqn{S} itself.}
 
 \item{weights}{Optional precomputed per-species weights (skips
 \code{\link{survey_weights}}). See \code{\link{survey_field}}.}
 
-\item{filename}{Optional output path. \code{...} passes to \code{terra::writeRaster}.}
+\item{filename}{Optional output path. \code{...} passes to
+\code{terra::writeRaster}.}
 
 \item{...}{Further arguments passed to \code{terra::writeRaster} (via
 \code{\link{survey_raster}}), e.g. \code{overwrite} or \code{gdal}.}
 }
 \value{
-A single-layer \code{SpatRaster} of \eqn{S} (or \eqn{1 - \tilde S} when
-  \code{invert = TRUE}).
+A single-layer \code{SpatRaster} of \eqn{S} (or \eqn{1 - \tilde S}
+  when \code{invert = TRUE}).
 }
 \description{
 Used to calculate the \code{S} term. It weights the records
 (\code{\link{survey_weights}}), assembles the continuous field
 (\code{\link{survey_field}}) and renders it to a raster view
-(\code{\link{survey_raster}}). The field is built once and never pre-binned. The
-raster is only a view at the resolution of \code{template}/\code{res}.
+(\code{\link{survey_raster}}). The field is built once and never pre-binned.
+The raster is only a view at the resolution of \code{template}/\code{res}.
 }
 \examples{
 \donttest{
@@ -93,8 +96,8 @@ n <- 60
 coords <- cbind(x = runif(n, 0, 2000), y = runif(n, 0, 2000))
 species <- rep(c("sp_a", "sp_b"), each = n / 2)
 template <- terra::rast(
-  nrows = 40, ncols = 40, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
-  crs = "EPSG:32613"
+nrows = 40, ncols = 40, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
+crs = "EPSG:32613"
 )
 S <- survey_surface(coords, species, template = template, sigma = 150)
 }

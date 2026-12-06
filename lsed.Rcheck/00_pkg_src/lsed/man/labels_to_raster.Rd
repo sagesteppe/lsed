@@ -19,7 +19,7 @@ labels_to_raster(template, cells, vals, name = "unit")
 A single-layer integer \code{SpatRaster}.
 }
 \description{
-Build a \code{SpatRaster} aligned to \code{template}, with \code{vals} written at
-\code{cells} and \code{NA} everywhere else.
+Build a \code{SpatRaster} aligned to \code{template}, with \code{vals}
+written at \code{cells} and \code{NA} everywhere else.
 }
 \keyword{internal}

@@ -16,32 +16,34 @@ gbif_request(
 )
 }
 \arguments{
-\item{bbox}{The area, as an \pkg{sf}/\pkg{terra} object (extent used) or numeric
-\code{c(xmin, ymin, xmax, ymax)} in lon/lat.}
+\item{bbox}{The area, as an \pkg{sf}/\pkg{terra} object (extent used) or
+numeric \code{c(xmin, ymin, xmax, ymax)} in lon/lat.}
 
 \item{taxon_key}{GBIF backbone key to restrict to (default \code{7707728},
 Tracheophyta / vascular plants).}
 
-\item{basis}{\code{basisOfRecord} values to keep (default preserved specimens +
-human observations).}
+\item{basis}{\code{basisOfRecord} values to keep (default preserved specimens
++ human observations).}
 
-\item{year_from}{Earliest year to keep (default \code{1990}). \code{NA} disables.}
+\item{year_from}{Earliest year to keep (default \code{1990}). \code{NA}
+disables.}
 
-\item{coord_uncertainty_max}{Max coordinate uncertainty in metres (default \code{NA},
-which is off, since the field is rarely populated). A number also drops records
-lacking the field.}
+\item{coord_uncertainty_max}{Max coordinate uncertainty in metres (default
+\code{NA}, which is off, since the field is rarely populated). A number
+also drops records lacking the field.}
 
-\item{user, pwd, email}{GBIF credentials (default the \code{GBIF_USER}/\code{GBIF_PWD}/
-\code{GBIF_EMAIL} environment variables).}
+\item{user, pwd, email}{GBIF credentials (default the
+\code{GBIF_USER}/\code{GBIF_PWD}/ \code{GBIF_EMAIL} environment variables).}
 }
 \value{
-The \code{occ_download} job key (pass to \code{\link{gbif_retrieve}}).
+The \code{occ_download} job key (pass to
+  \code{\link{gbif_retrieve}}).
 }
 \description{
-Submits the download predicate to GBIF and returns immediately with the job key,
-\strong{without} waiting for the server to prepare the archive. Do other work (e.g.
-the OSM pull) while GBIF builds it, then collect with \code{\link{gbif_retrieve}}.
-Arguments mirror \code{\link{gbif_records}}.
+Submits the download predicate to GBIF and returns immediately with the job
+key, \strong{without} waiting for the server to prepare the archive. Do other
+work (e.g. the OSM pull) while GBIF builds it, then collect with
+\code{\link{gbif_retrieve}}. Arguments mirror \code{\link{gbif_records}}.
 }
 \examples{
 \dontrun{

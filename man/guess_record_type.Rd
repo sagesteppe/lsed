@@ -14,36 +14,39 @@ guess_record_type(
 )
 }
 \arguments{
-\item{origin}{Character (or factor) vector of dataset/origin labels, one per record.}
+\item{origin}{Character (or factor) vector of dataset/origin labels, one per
+record.}
 
-\item{plot_patterns}{Case-insensitive regular expressions marking plot programmes.
-The defaults cover FIA, AIM, VegBank, NEON, the Carolina Vegetation Survey, NPS
-I&M, and generic plot/releve/quadrat/inventory wording. Override or extend as
-needed.}
+\item{plot_patterns}{Case-insensitive regular expressions marking plot
+programmes. The defaults cover FIA, AIM, VegBank, NEON, the Carolina
+Vegetation Survey, NPS I&M, and generic plot/releve/quadrat/inventory
+wording. Override or extend as needed.}
 
-\item{plot_label, other_label}{Labels returned for matches and non-matches (defaults
-\code{"Plot"} / \code{"Opportunistic"}). \code{NA} origins return \code{NA}.}
+\item{plot_label, other_label}{Labels returned for matches and non-matches
+(defaults \code{"Plot"} / \code{"Opportunistic"}). \code{NA} origins return
+\code{NA}.}
 }
 \value{
 A character vector the length of \code{origin}, suitable to pass as
   \code{record_type}.
 }
 \description{
-Flags records that come from structured \strong{vegetation-plot} programmes. In these
-every species present is catalogued, so the record stands for a complete local
-survey. Flagging works by pattern-matching a free-text dataset, institution or origin
-field. It is a convenience for when the user has not labelled \code{record_type} by
-hand. Always eyeball the result, since origin strings are inconsistent.
+Flags records that come from structured \strong{vegetation-plot} programmes.
+In these every species present is catalogued, so the record stands for a
+complete local survey. Flagging works by pattern-matching a free-text
+dataset, institution or origin field. It is a convenience for when the user
+has not labelled \code{record_type} by hand. Always eyeball the result, since
+origin strings are inconsistent.
 }
 \details{
-PLEASE NOTE - this is tailored for use in the United States. Users from other regions
-are kindly asked to submit new matches for their regions, they will be readily approved in
-PR's or by comments on GitHub.
+PLEASE NOTE - this is tailored for use in the United States. Users from other
+regions are kindly asked to submit new matches for their regions, they will
+be readily approved in PR's or by comments on GitHub.
 }
 \examples{
 origin <- c(
-  "FIA plot network", "iNaturalist casual grade",
-  "NEON vegetation structure", "herbarium specimen", NA
+"FIA plot network", "iNaturalist casual grade",
+"NEON vegetation structure", "herbarium specimen", NA
 )
 guess_record_type(origin) # "Plot" / "Opportunistic" (NA stays NA)
 }

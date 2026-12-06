@@ -7,23 +7,23 @@
 aoa_fraction(di = NULL, id_rast, aoa_thresh = 1, mask = NULL)
 }
 \arguments{
-\item{di}{A \code{SpatRaster} of the AOA dissimilarity index. Ignored if \code{mask}
-is given.}
+\item{di}{A \code{SpatRaster} of the AOA dissimilarity index. Ignored if
+\code{mask} is given.}
 
 \item{id_rast}{A \code{SpatRaster} of integer region ids.}
 
 \item{aoa_thresh}{In-domain threshold (DI normalised to 1 by default).}
 
-\item{mask}{Optional binary \code{SpatRaster} (1 = in the AOA, 0 = out). Takes
-precedence over \code{di}.}
+\item{mask}{Optional binary \code{SpatRaster} (1 = in the AOA, 0 = out).
+Takes precedence over \code{di}.}
 }
 \value{
 A data.frame \code{id, frac_in_aoa}.
 }
 \description{
-Fraction of each region's cells that are in-domain. Domain membership comes from
-either the dissimilarity index (\code{di <= aoa_thresh}) or a binary AOA mask
-(\code{mask == 1}; \code{0} is out-of-domain, not in-domain). It is used with a
-0.5 cut for a majority IN/OUT tag.
+Fraction of each region's cells that are in-domain. Domain membership comes
+from either the dissimilarity index (\code{di <= aoa_thresh}) or a binary AOA
+mask (\code{mask == 1}; \code{0} is out-of-domain, not in-domain). It is used
+with a 0.5 cut for a majority IN/OUT tag.
 }
 \keyword{internal}

@@ -23,43 +23,49 @@ band_subpatches(
 \item{cells}{Integer vector of the global cell indices of all suitable cells
 (i.e. \code{which(!is.na(values(patch_id)))}).}
 
-\item{memb}{Integer vector (same length as \code{cells}) of the parent patch id
-per suitable cell.}
+\item{memb}{Integer vector (same length as \code{cells}) of the parent patch
+id per suitable cell.}
 
 \item{pval}{Numeric vector of probability values at the suitable cells,
-\strong{aligned to \code{cells}} (i.e. \code{pr[cells][, 1]}), not the whole
-surface. Reading only these cells avoids materialising the full raster.}
+\strong{aligned to \code{cells}} (i.e. \code{pr[cells][, 1]}), not the
+whole surface. Reading only these cells avoids materialising the full
+raster.}
 
 \item{nc, nr}{Columns and rows of the parent raster.}
 
 \item{cell_area}{Area of one cell (m^2).}
 
-\item{band_brks}{Numeric band edges on the raw surface (length = n bands + 1),
-passed to \code{cut(right = FALSE)}.}
+\item{band_brks}{Numeric band edges on the raw surface (length = n bands +
+1), passed to \code{cut(right = FALSE)}.}
 
-\item{band_minac}{Numeric per-band minimum size (acres) for \code{\link{snap_pieces}}.}
+\item{band_minac}{Numeric per-band minimum size (acres) for
+\code{\link{snap_pieces}}.}
 
 \item{trig_ac}{Only patches larger than this (acres) are banded.}
 
 \item{cap_cells}{Maximum final unit size in cells (geometric cap).}
 
-\item{seed}{Base random seed. Each patch is seeded \code{seed + patch id}, so its
-split is reproducible and \strong{independent of patch order / core count}.}
+\item{seed}{Base random seed. Each patch is seeded \code{seed + patch id}, so
+its split is reproducible and
+\strong{independent of patch order / core count}.}
 
-\item{cores}{Integer worker count for \code{\link{papply}} (\code{1} = serial).}
+\item{cores}{Integer worker count for \code{\link{papply}} (\code{1} =
+serial).}
 }
 \value{
 Integer vector (same length as \code{cells}) of subpatch unit ids.
 }
 \description{
-Each patch larger than \code{trig_ac} acres is processed in four steps. Its cells are
-cut into fixed suitability \emph{bands} on the raw surface. Same-band connected
-pieces are found. Sub-threshold pieces are snapped into their highest-band contiguous
-neighbour (\code{\link{snap_pieces}}). Any surviving unit above \code{cap_cells} is
-then geometrically capped (\code{\link{kcap}}). Patches at or below \code{trig_ac}
-pass through as a single unit. Units are numbered sequentially across all patches.
+Each patch larger than \code{trig_ac} acres is processed in four steps. Its
+cells are cut into fixed suitability \emph{bands} on the raw surface.
+Same-band connected pieces are found. Sub-threshold pieces are snapped into
+their highest-band contiguous neighbour (\code{\link{snap_pieces}}). Any
+surviving unit above \code{cap_cells} is then geometrically capped
+(\code{\link{kcap}}). Patches at or below \code{trig_ac} pass through as a
+single unit. Units are numbered sequentially across all patches.
 }
 \seealso{
-\code{\link{delineate_patches}}, \code{\link{snap_pieces}}, \code{\link{kcap}}
+\code{\link{delineate_patches}}, \code{\link{snap_pieces}},
+  \code{\link{kcap}}
 }
 \keyword{internal}

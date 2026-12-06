@@ -1,8 +1,11 @@
 test_that("perfect, reversed, and uninformative rankings hit 1, 0, 0.5", {
   truth <- c(0, 0, 1, 1)
-  expect_equal(roc_auc(truth, prob = c(1, 2, 3, 4)), 1) # presences outscore
-  expect_equal(roc_auc(truth, prob = c(4, 3, 2, 1)), 0) # absences outscore
-  expect_equal(roc_auc(truth, prob = c(1, 1, 1, 1)), 0.5) # all tied
+  # presences outscore
+  expect_equal(roc_auc(truth, prob = c(1, 2, 3, 4)), 1)
+  # absences outscore
+  expect_equal(roc_auc(truth, prob = c(4, 3, 2, 1)), 0)
+  # all tied
+  expect_equal(roc_auc(truth, prob = c(1, 1, 1, 1)), 0.5)
 })
 
 test_that("a missing class returns NA", {

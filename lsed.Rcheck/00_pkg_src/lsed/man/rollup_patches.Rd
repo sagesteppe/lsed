@@ -7,21 +7,23 @@
 rollup_patches(ap, cell_area)
 }
 \arguments{
-\item{ap}{A per-unit data.frame with (at least) columns \code{patch}, \code{n},
-\code{prob_min}, \code{prob_max}, \code{prob_mean} (e.g. the units table built
-in \code{\link{survey_units}}).}
+\item{ap}{A per-unit data.frame with (at least) columns \code{patch},
+\code{n}, \code{prob_min}, \code{prob_max}, \code{prob_mean} (e.g. the
+units table built in \code{\link{survey_units}}).}
 
 \item{cell_area}{Area of one cell (m^2).}
 }
 \value{
-A data.frame with columns \code{patch, prob_min, prob_max, prob_mean, n,
-  acres}, one row per patch, ordered by ascending patch id.
+A data.frame with columns
+  \code{patch, prob_min, prob_max, prob_mean, n, acres}, one row per patch,
+  ordered by ascending patch id.
 }
 \description{
-Aggregate the per-unit attribute table to one row per parent patch. Patch stats are
-exact aggregates of their units' stats. They are the min of the mins, the max of the
-maxes, the n-weighted mean of the means, and the summed cell count. An un-split patch
-(a single unit) is therefore a straight copy, and no patch is re-reduced from the
-cell values a second time. Acreage is recomputed from the summed cell count.
+Aggregate the per-unit attribute table to one row per parent patch. Patch
+stats are exact aggregates of their units' stats. They are the min of the
+mins, the max of the maxes, the n-weighted mean of the means, and the summed
+cell count. An un-split patch (a single unit) is therefore a straight copy,
+and no patch is re-reduced from the cell values a second time. Acreage is
+recomputed from the summed cell count.
 }
 \keyword{internal}

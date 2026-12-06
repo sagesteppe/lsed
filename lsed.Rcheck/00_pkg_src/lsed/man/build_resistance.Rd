@@ -24,21 +24,24 @@ build_resistance(
 \arguments{
 \item{base_raster}{\code{SpatRaster} giving template geometry/resolution.}
 
-\item{resistance_surface}{Optional precomputed resistance. If given, the builder
-arguments are ignored, and its geometry must match \code{base_raster}.}
+\item{resistance_surface}{Optional precomputed resistance. If given, the
+builder arguments are ignored, and its geometry must match
+\code{base_raster}.}
 
 \item{oceans, lakes, rivers}{Binary (0/1) \code{SpatRaster}s of water features.}
 
-\item{tri}{Continuous terrain-ruggedness \code{SpatRaster} (z-scored internally).}
+\item{tri}{Continuous terrain-ruggedness \code{SpatRaster} (z-scored
+internally).}
 
-\item{habitat}{Continuous \code{SpatRaster} whose \emph{high} values raise cost. For
-a dispersal surface, pass inverted suitability (e.g. \code{1 - suitability}) so
-movement through good habitat is cheap.}
+\item{habitat}{Continuous \code{SpatRaster} whose \emph{high} values raise
+cost. For a dispersal surface, pass inverted suitability (e.g.
+\code{1 - suitability}) so movement through good habitat is cheap.}
 
-\item{w_ocean, w_lakes, w_rivers, w_tri, w_habitat}{Weights applied to each layer.}
+\item{w_ocean, w_lakes, w_rivers, w_tri, w_habitat}{Weights applied to each
+layer.}
 
-\item{addtl_r}{Extra \code{SpatRaster} stack. \code{addtl_w} holds their weights,
-with the same length as \code{terra::nlyr(addtl_r)}.}
+\item{addtl_r}{Extra \code{SpatRaster} stack. \code{addtl_w} holds their
+weights, with the same length as \code{terra::nlyr(addtl_r)}.}
 
 \item{addtl_w}{See \code{addtl_r}.}
 }
@@ -46,17 +49,18 @@ with the same length as \code{terra::nlyr(addtl_r)}.}
 An integer \code{SpatRaster} of movement cost (minimum 1).
 }
 \description{
-Borrowed from \pkg{safeHavens} (\url{https://sagesteppe.github.io/safeHavens/})
-\code{buildResistanceSurface()} (terra-only). It sums
-weighted, optional layers into a per-cell cost of movement. The layers are water
-features, terrain ruggedness, habitat and any extras. Feed the result to 
+Borrowed from \pkg{safeHavens}
+(\url{https://sagesteppe.github.io/safeHavens/})
+\code{buildResistanceSurface()} (terra-only). It sums weighted, optional
+layers into a per-cell cost of movement. The layers are water features,
+terrain ruggedness, habitat and any extras. Feed the result to
 \code{\link{cost_distance}} for \strong{Dr}.
 }
 \examples{
 \donttest{
 template <- terra::rast(
-  nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
-  crs = "EPSG:32613"
+nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
+crs = "EPSG:32613"
 )
 set.seed(1)
 suit <- terra::setValues(template, runif(terra::ncell(template)))

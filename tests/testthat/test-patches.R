@@ -130,8 +130,10 @@ test_that("snap_pieces prefers the higher-band neighbour", {
     piece,
     edges$i,
     edges$j,
-    area = c(1, 3, 3), # per-piece: p1 small
-    band = c(1L, 1L, 2L), # p3 is the higher band
+    # per-piece: p1 small
+    area = c(1, 3, 3),
+    # p3 is the higher band
+    band = c(1L, 1L, 2L),
     minac = c(2, 0)
   )
   # p1 merges into p3 (higher band), not p2
@@ -151,7 +153,8 @@ test_that("snap_pieces leaves a below-floor piece with no neighbour in place", {
     band = c(1L, 1L),
     minac = 2
   )
-  expect_equal(root, c(1L, 2L)) # the isolated piece 1 has nowhere to go
+  # the isolated piece 1 has nowhere to go
+  expect_equal(root, c(1L, 2L))
 })
 
 test_that("snap_pieces idles once a piece's only neighbour is its own root", {
@@ -181,12 +184,15 @@ test_that("kcap returns a single cluster when at or below the cap", {
 
 test_that("kcap makes ceil(n / capn) compact pieces and keeps all cells", {
   set.seed(1)
-  gc <- cell_of(rep(0:9, each = 10), rep(0:9, times = 10), nc = 20) # 100 cells
+  # 100 cells
+  gc <- cell_of(rep(0:9, each = 10), rep(0:9, times = 10), nc = 20)
   cl <- lsed:::kcap(gc, capn = 25, nc = 20)
   expect_length(cl, 100)
   expect_lte(length(unique(cl)), ceiling(100 / 25))
-  expect_equal(sort(unique(cl)), seq_along(unique(cl))) # labels are consecutive
-  expect_lte(max(tabulate(cl)), 25 * 1.5) # roughly, not strictly, bounded
+  # labels are consecutive
+  expect_equal(sort(unique(cl)), seq_along(unique(cl)))
+  # roughly, not strictly, bounded
+  expect_lte(max(tabulate(cl)), 25 * 1.5)
 })
 
 test_that("kcap fits centres on a subsample but still labels every cell", {
@@ -252,7 +258,8 @@ test_that("rollup_patches aggregates units to parent patches exactly", {
     prob_max = c(0.5, 0.6, 0.7),
     prob_mean = c(0.3, 0.4, 0.5)
   )
-  pp <- lsed:::rollup_patches(ap, cell_area = 4046.856) # acres == n
+  # acres == n
+  pp <- lsed:::rollup_patches(ap, cell_area = 4046.856)
   expect_equal(pp$patch, c(1L, 2L))
   expect_equal(pp$prob_min, c(0.1, 0.3))
   expect_equal(pp$prob_max, c(0.6, 0.7))
@@ -275,25 +282,29 @@ solid_patch <- function(nc = 10, nr = 10) {
     cells = cells,
     nc = nc,
     nr = nr,
-    pval = 0.4 + 0.5 * (row + col) / (nc + nr - 2) # 0.4 .. 0.9 ramp
+    # 0.4 .. 0.9 ramp
+    pval = 0.4 + 0.5 * (row + col) / (nc + nr - 2)
   )
 }
 
 test_that("band_subpatches passes a small patch through as a single unit", {
-  g <- solid_patch(2, 2) # 4 cells
+  # 4 cells
+  g <- solid_patch(2, 2)
   u <- lsed:::band_subpatches(
     g$cells,
     memb = rep(1L, 4),
     pval = g$pval,
     nc = 2,
     nr = 2,
-    cell_area = 4046.856, # 1 acre per cell
+    # 1 acre per cell
+    cell_area = 4046.856,
     band_brks = c(0.4, 0.55, 0.7, 0.85, 1.0001),
     band_minac = c(2, 1, 0.5, 0),
     trig_ac = 20,
     cap_cells = 100
   )
-  expect_equal(u, rep(1L, 4)) # below trig_ac => untouched
+  # below trig_ac => untouched
+  expect_equal(u, rep(1L, 4))
 })
 
 test_that("band_subpatches numbers units sequentially across patches", {
@@ -331,9 +342,12 @@ test_that("band_subpatches caps units, labels every cell, deterministic", {
   u2 <- do.call(lsed:::band_subpatches, args)
   expect_length(u1, 100)
   expect_true(all(u1 >= 1L))
-  expect_setequal(unique(u1), seq_len(max(u1))) # labels are 1..K with no gaps
-  expect_lte(max(tabulate(u1)), 30) # geometric cap respected
-  expect_equal(u1, u2) # deterministic
+  # labels are 1..K with no gaps
+  expect_setequal(unique(u1), seq_len(max(u1)))
+  # geometric cap respected
+  expect_lte(max(tabulate(u1)), 30)
+  # deterministic
+  expect_equal(u1, u2)
 })
 
 test_that("band_subpatches is invariant to worker count", {
@@ -405,19 +419,23 @@ test_that("cap_subpatches passes an under-cap patch through as one unit", {
 test_that("drop_slivers removes patches at/below min_area and keeps the rest", {
   skip_if_not_installed("terra")
   r <- terra::rast(nrows = 2, ncols = 3, xmin = 0, xmax = 3, ymin = 0, ymax = 2)
-  terra::values(r) <- c(1, 1, 1, 2, NA, NA) # patch 1: 3 cells; patch 2: 1 cell
+  # patch 1: 3 cells; patch 2: 1 cell
+  terra::values(r) <- c(1, 1, 1, 2, NA, NA)
   # cell area = 1 => patch 2 (area 1) dropped
   out <- lsed:::drop_slivers(r, min_area = 1.5)
   v <- terra::values(out)[, 1]
   expect_equal(sum(v == 1, na.rm = TRUE), 3L)
-  expect_equal(sum(v == 2, na.rm = TRUE), 0L) # patch 2 gone
-  expect_true(is.na(v[4])) # its cell is now NA
+  # patch 2 gone
+  expect_equal(sum(v == 2, na.rm = TRUE), 0L)
+  # its cell is now NA
+  expect_true(is.na(v[4]))
 })
 
 test_that("drop_slivers is a no-op when no patch falls below min_area", {
   skip_if_not_installed("terra")
   r <- terra::rast(nrows = 2, ncols = 2, xmin = 0, xmax = 2, ymin = 0, ymax = 2)
-  terra::values(r) <- c(1, 1, 2, 2) # both patches 2 cells; cell area 1
+  # both patches 2 cells; cell area 1
+  terra::values(r) <- c(1, 1, 2, 2)
   # nothing at/below 0 => raster returned unchanged
   out <- lsed:::drop_slivers(r, min_area = 0)
   expect_equal(terra::values(out)[, 1], c(1, 1, 2, 2))
@@ -476,7 +494,8 @@ test_that("aoa_fraction reads a binary mask as 1 = in, 0 = out", {
   )
   terra::values(id) <- c(1, 1, 2, 2)
   m <- terra::rast(id)
-  terra::values(m) <- c(1, 0, 0, 0) # region 1: 1 of 2 in; region 2: none in
+  # region 1: 1 of 2 in; region 2: none in
+  terra::values(m) <- c(1, 0, 0, 0)
   fr <- lsed:::aoa_fraction(id_rast = id, mask = m)
   expect_equal(fr$frac_in_aoa[fr$id == 1], 0.5)
   expect_equal(fr$frac_in_aoa[fr$id == 2], 0)
@@ -599,7 +618,8 @@ test_that("merge_offmask returns pure watershed labels when none off-mask", {
   terra::values(seg) <- c(1, 1, 2, 2)
   mask <- terra::setValues(seg, rep(TRUE, 4))
   out <- lsed:::merge_offmask(seg, mask)
-  expect_equal(terra::values(out)[, 1], c(1, 1, 2, 2)) # nothing to add
+  # nothing to add
+  expect_equal(terra::values(out)[, 1], c(1, 1, 2, 2))
 })
 
 # ---------------------------------------------------------------------------
@@ -670,7 +690,8 @@ test_that("survey_units (kmeans) runs from seeded cache, tags AOA, polygons", {
       sens_spec = s$sens_spec,
       delta = s$delta,
       min_area = s$min_area,
-      max_area_ac = 0.05, # ~202-cell cap => each 288-cell patch splits
+      # ~202-cell cap => each 288-cell patch splits
+      max_area_ac = 0.05,
       aoa_di = di,
       aoa_thresh = 1,
       work_dir = wd,
@@ -681,12 +702,14 @@ test_that("survey_units (kmeans) runs from seeded cache, tags AOA, polygons", {
   }
   res <- run()
   expect_equal(res$summary$n_patches, 2)
-  expect_gt(res$summary$n_units, res$summary$n_patches) # the cap forced splits
+  # the cap forced splits
+  expect_gt(res$summary$n_units, res$summary$n_patches)
   expect_equal(res$summary$n_units, max(res$units$unit))
   expect_lte(max(res$units$acres), 0.05 + 1e-6)
   expect_true(all(c("frac_in_aoa", "in_aoa") %in% names(res$units)))
   expect_false(is.na(res$summary$n_in_aoa))
-  expect_gt(res$summary$n_units_occ, 0) # the two points sit on units
+  # the two points sit on units
+  expect_gt(res$summary$n_units_occ, 0)
   expect_equal(length(res$polygons), nrow(res$units))
   expect_true(file.exists(gpkg))
   # second call reuses the unit + polygon caches and matches
@@ -720,7 +743,8 @@ test_that("survey_units (band) runs from seeded cache, fills band attrs", {
   )
   expect_true("band" %in% names(res$units))
   expect_true(all(res$units$band >= 1L & res$units$band <= 4L))
-  expect_false(is.na(res$summary$n_high)) # band-only summary column populated
+  # band-only summary column populated
+  expect_false(is.na(res$summary$n_high))
   expect_equal(res$summary$n_units, max(res$units$unit))
   expect_setequal(res$patches$patch, sort(unique(res$units$patch)))
 })
@@ -774,19 +798,22 @@ test_that("survey_units takes file-path inputs, source-aware cache sig", {
   wd <- withr::local_tempdir()
   res <- survey_units(
     pr_path,
-    occ_path, # character paths exercise the rast()/vect() coercion
+    # character paths exercise the rast()/vect() coercion
+    occ_path,
     method = "kmeans",
     sens_spec = sens,
     delta = delta,
     min_area = minar,
     max_area_ac = 0.05,
-    aoa_di = di_path, # character path exercises the aoa rast() coercion
+    # character path exercises the aoa rast() coercion
+    aoa_di = di_path,
     aoa_thresh = 1,
     work_dir = wd,
     cache_dir = cache,
     seed = 1
   )
-  expect_equal(res$summary$n_patches, 2) # cache hit => no watershed was run
+  # cache hit => no watershed was run
+  expect_equal(res$summary$n_patches, 2)
   expect_true(all(c("frac_in_aoa", "in_aoa") %in% names(res$units)))
   expect_false(is.na(res$summary$n_in_aoa))
 })
@@ -836,7 +863,8 @@ test_that("delineate_patches segments drainable surface into aligned patches", {
   expect_equal(terra::res(pid), terra::res(pr))
   ids <- terra::unique(pid)[, 1]
   ids <- ids[!is.na(ids)]
-  expect_gte(length(ids), 2) # the two peaks are distinct basins
+  # the two peaks are distinct basins
+  expect_gte(length(ids), 2)
   # a labelled cell is always a suitable cell
   suit <- terra::values(pr)[, 1] >= 0.45
   labelled <- !is.na(terra::values(pid)[, 1])
@@ -859,7 +887,8 @@ test_that("survey_units (kmeans) runs full pipeline, returns coherent bundle", {
     sens_spec = 0.45,
     delta = 0.05,
     min_area = 50,
-    max_area_ac = 0.1, # ~404-cell cap => each basin splits into several units
+    # ~404-cell cap => each basin splits into several units
+    max_area_ac = 0.1,
     work_dir = wd,
     seed = 1
   )
@@ -870,7 +899,8 @@ test_that("survey_units (kmeans) runs full pipeline, returns coherent bundle", {
   expect_s4_class(res$unit_raster, "SpatRaster")
   expect_s4_class(res$polygons, "SpatVector")
   expect_gte(res$summary$n_patches, 2)
-  expect_gt(res$summary$n_units, res$summary$n_patches) # the cap forced splits
+  # the cap forced splits
+  expect_gt(res$summary$n_units, res$summary$n_patches)
   expect_equal(res$summary$n_units, max(res$units$unit))
   # occupancy: the two presences sit on patches, so some units are occupied
   expect_gt(res$summary$n_units_occ, 0)
@@ -948,13 +978,15 @@ test_that("survey_units accepts file-path inputs, tags AOA, caches polygons", {
   call_it <- function() {
     survey_units(
       pr_path,
-      occ_path, # character paths exercise the rast()/vect() coercion
+      # character paths exercise the rast()/vect() coercion
+      occ_path,
       method = "kmeans",
       sens_spec = 0.45,
       delta = 0.05,
       min_area = 50,
       max_area_ac = 0.1,
-      aoa_di = di_path, # path exercises the rast() coercion inside survey_units
+      # path exercises the rast() coercion inside survey_units
+      aoa_di = di_path,
       aoa_thresh = 1,
       work_dir = wd,
       out_gpkg = gpkg,
@@ -962,14 +994,16 @@ test_that("survey_units accepts file-path inputs, tags AOA, caches polygons", {
     )
   }
 
-  res <- call_it() # first call: computes and writes the gpkg
+  # first call: computes and writes the gpkg
+  res <- call_it()
   expect_true(all(c("frac_in_aoa", "in_aoa") %in% names(res$units)))
   expect_true(all(res$units$frac_in_aoa >= 0 & res$units$frac_in_aoa <= 1))
   expect_type(res$units$in_aoa, "logical")
   expect_false(is.na(res$summary$n_in_aoa))
   expect_true(file.exists(gpkg))
 
-  res2 <- call_it() # second call: reads the cached gpkg back
+  # second call: reads the cached gpkg back
+  res2 <- call_it()
   expect_s4_class(res2$polygons, "SpatVector")
   expect_equal(length(res2$polygons), length(res$polygons))
 })

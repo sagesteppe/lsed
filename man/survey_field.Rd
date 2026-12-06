@@ -26,53 +26,56 @@ survey_field(
 
 \item{species}{Vector of species labels (one per record).}
 
-\item{sigma}{Kernel bandwidth \eqn{\sigma} in map units (metres), the radius over
-which one record counts ground as surveyed (default \code{100}).}
+\item{sigma}{Kernel bandwidth \eqn{\sigma} in map units (metres), the radius
+over which one record counts ground as surveyed (default \code{100}).}
 
-\item{record_type}{Optional per-record label splitting the two detection processes.
-Records whose label is in \code{plot_types} are treated as
-\strong{vegetation plots}. A vegetation plot is a complete floristic inventory at
-one spot (FIA, AIM, VegBank, ...), so absence there is strong evidence. Plot
-records are \emph{deduplicated by coordinate}, because the many species-rows of one
-plot are a single survey event, not many. Each surviving plot point carries
-\code{plot_weight}. Plot records are also held out of the opportunistic frequency
-counts. \code{NULL} treats every record as opportunistic. See
-\code{\link{guess_record_type}} to derive this from a dataset/origin column.}
+\item{record_type}{Optional per-record label splitting the two detection
+processes. Records whose label is in \code{plot_types} are treated as
+\strong{vegetation plots}. A vegetation plot is a complete floristic
+inventory at one spot (FIA, AIM, VegBank, ...), so absence there is strong
+evidence. Plot records are \emph{deduplicated by coordinate}, because the
+many species-rows of one plot are a single survey event, not many. Each
+surviving plot point carries \code{plot_weight}. Plot records are also held
+out of the opportunistic frequency counts. \code{NULL} treats every record
+as opportunistic. See \code{\link{guess_record_type}} to derive this from a
+dataset/origin column.}
 
 \item{plot_types}{Labels in \code{record_type} that mark a plot (default
 \code{"Plot"}, matched case-insensitively).}
 
-\item{plot_weight}{Per-record weight for a deduplicated plot point (default \code{1},
-the ceiling of the opportunistic weights, which sit in \eqn{(0, 1]}). Raise it to
-let plots dominate further.}
+\item{plot_weight}{Per-record weight for a deduplicated plot point (default
+\code{1}, the ceiling of the opportunistic weights, which sit in
+\eqn{(0, 1]}). Raise it to let plots dominate further.}
 
 \item{basis}{Optional per-record \code{basisOfRecord} labels (as from
-\code{\link{gbif_records}}). Used to give more weight to deliberate collections.}
+\code{\link{gbif_records}}). Used to give more weight to deliberate
+collections.}
 
-\item{basis_weights}{Named multipliers applied per opportunistic record by its
-\code{basis} (default \code{c(PRESERVED_SPECIMEN = 1.5)}, because a herbarium
-specimen marks survey effort ~50\% more strongly than an iNaturalist photo). Any
-basis not named here is neutral (1). The \eqn{n_j \ge 5} floor keeps even a boosted
-opportunistic weight below the plot ceiling.}
+\item{basis_weights}{Named multipliers applied per opportunistic record by
+its \code{basis} (default \code{c(PRESERVED_SPECIMEN = 1.5)}, because a
+herbarium specimen marks survey effort ~50\% more strongly than an
+iNaturalist photo). Any basis not named here is neutral (1). The
+\eqn{n_j \ge 5} floor keeps even a boosted opportunistic weight below the
+plot ceiling.}
 
-\item{weights}{Optional per-species weights. Give a \code{data.frame} as returned by
-\code{\link{survey_weights}} (matched on \code{species}), a named numeric vector,
-or \code{NULL} to compute them from
-\code{domain}/\code{min_records}/\code{p}/\code{damp}. Applied to the opportunistic
-records only.}
+\item{weights}{Optional per-species weights. Give a \code{data.frame} as
+returned by \code{\link{survey_weights}} (matched on \code{species}), a
+named numeric vector, or \code{NULL} to compute them from
+\code{domain}/\code{min_records}/\code{p}/\code{damp}. Applied to the
+opportunistic records only.}
 
 \item{domain, min_records, p, damp}{Passed to \code{\link{survey_weights}} when
-\code{weights} is \code{NULL}. Records of any species absent from the weight set
-are dropped from the field. This covers species below the floor and species omitted
-by the caller.}
+\code{weights} is \code{NULL}. Records of any species absent from the
+weight set are dropped from the field. This covers species below the floor
+and species omitted by the caller.}
 
 \item{trunc}{Kernel support in units of \eqn{\sigma} (default \code{4}).}
 }
 \value{
-An object of class \code{survey_field}. It is a list with \code{coords},
-  \code{species} (plot points labelled \code{"__plot__"}), per-record \code{w},
-  \code{sigma}, \code{trunc}, the opportunistic per-species \code{weights} table and
-  \code{plot_weight}.
+An object of class \code{survey_field}. It is a list with
+  \code{coords}, \code{species} (plot points labelled \code{"__plot__"}),
+  per-record \code{w}, \code{sigma}, \code{trunc}, the opportunistic
+  per-species \code{weights} table and \code{plot_weight}.
 }
 \description{
 Bundles the records, their per-record weights and the bandwidth into a

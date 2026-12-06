@@ -21,7 +21,8 @@ bootstrap_correction(
 \arguments{
 \item{points}{An \code{sf} point layer carrying a residual column.}
 
-\item{newdata}{Prediction locations (\code{sf} points or a \code{SpatRaster}).}
+\item{newdata}{Prediction locations (\code{sf} points or a
+\code{SpatRaster}).}
 
 \item{resid}{Name of the residual column (default \code{"resid"}).}
 
@@ -29,21 +30,21 @@ bootstrap_correction(
 
 \item{n}{Number of bootstrap resamples.}
 
-\item{aoa}{Area-of-applicability restricting where the correction is produced (a DI
-\code{SpatRaster} or polygon, see \code{residual_krige}). \code{NULL} predicts
-everywhere.}
+\item{aoa}{Area-of-applicability restricting where the correction is produced
+(a DI \code{SpatRaster} or polygon, see \code{residual_krige}). \code{NULL}
+predicts everywhere.}
 
 \item{aoa_thresh}{In-domain DI threshold for a raster \code{aoa} (default 1).}
 
 \item{jitter}{Metres of jitter applied to resampled points to break ties.}
 
-\item{seed}{Optional RNG seed. For \code{cores > 1} an L'Ecuyer-CMRG stream is
-used so the forked resamples are reproducible.}
+\item{seed}{Optional RNG seed. For \code{cores > 1} an L'Ecuyer-CMRG stream
+is used so the forked resamples are reproducible.}
 
-\item{cores}{Worker processes for the resample loop, capped at \code{n}. Defaults
-to \code{getOption("mc.cores", 1L)} (serial unless you opt in). Uses
-\code{\link[parallel]{mclapply}}, which forks on Unix-alikes and degrades to
-serial on Windows.}
+\item{cores}{Worker processes for the resample loop, capped at \code{n}.
+Defaults to \code{getOption("mc.cores", 1L)} (serial unless you opt in).
+Uses \code{\link[parallel]{mclapply}}, which forks on Unix-alikes and
+degrades to serial on Windows.}
 
 \item{...}{Passed to \code{\link[gstat]{krige}}.}
 }
@@ -53,8 +54,8 @@ serial on Windows.}
   restricted to \code{aoa}.
 }
 \description{
-Resamples the points with replacement \code{n} times, re-kriges each draw onto
-\code{newdata}, and summarises the ensemble. Duplicate coordinates from resampling
-are jittered slightly so the kriging system stays non-singular.
+Resamples the points with replacement \code{n} times, re-kriges each draw
+onto \code{newdata}, and summarises the ensemble. Duplicate coordinates from
+resampling are jittered slightly so the kriging system stays non-singular.
 }
 \keyword{internal}

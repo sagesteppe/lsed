@@ -17,17 +17,18 @@ residual_krige(
 \arguments{
 \item{points}{An \code{sf} point layer carrying a residual column.}
 
-\item{newdata}{Where to predict, as an \code{sf} point layer or a \code{terra}
-\code{SpatRaster} template (non-\code{NA} cell centres are used and a raster is
-returned). Keep raster templates coarse, because kriging every cell of a fine grid
-is expensive.}
+\item{newdata}{Where to predict, as an \code{sf} point layer or a
+\code{terra} \code{SpatRaster} template (non-\code{NA} cell centres are
+used and a raster is returned). Keep raster templates coarse, because
+kriging every cell of a fine grid is expensive.}
 
 \item{resid}{Name of the residual column (default \code{"resid"}).}
 
-\item{model}{A fitted variogram model (e.g. \code{residual_variogram()$model}).}
+\item{model}{A fitted variogram model (e.g.
+\code{residual_variogram()$model}).}
 
-\item{aoa}{Area of applicability restricting where the correction is produced. Use a
-\code{SpatRaster} dissimilarity-index surface (in-AOA where
+\item{aoa}{Area of applicability restricting where the correction is
+produced. Use a \code{SpatRaster} dissimilarity-index surface (in-AOA where
 \code{di <= aoa_thresh}) or an \code{sf}/\code{SpatVector} polygon (see
 \code{restrict_to_aoa}). \code{NULL} predicts everywhere in \code{newdata}.}
 
@@ -36,9 +37,10 @@ is expensive.}
 \item{...}{Passed to \code{\link[gstat]{krige}} (e.g. \code{nmax}).}
 }
 \value{
-\code{newdata} with the kriged correction (\code{var1.pred}) and variance
-  (\code{var1.var}). A \code{SpatRaster} of both is returned when \code{newdata} is a
-  raster. Locations outside \code{aoa} are dropped (points) or \code{NA} (raster).
+\code{newdata} with the kriged correction (\code{var1.pred}) and
+  variance (\code{var1.var}). A \code{SpatRaster} of both is returned when
+  \code{newdata} is a raster. Locations outside \code{aoa} are dropped
+  (points) or \code{NA} (raster).
 }
 \description{
 Ordinary kriging of residuals onto new locations (the correction surface)

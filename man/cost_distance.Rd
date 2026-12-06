@@ -17,8 +17,9 @@ cost_distance(
 )
 }
 \arguments{
-\item{friction}{Movement-cost \code{SpatRaster} (e.g. \code{\link{build_resistance}}
-or \code{\link{tobler_friction}}). Values must be positive.}
+\item{friction}{Movement-cost \code{SpatRaster} (e.g.
+\code{\link{build_resistance}} or \code{\link{tobler_friction}}). Values
+must be positive.}
 
 \item{sources}{Source features (\pkg{sf} or \code{SpatVector}). Use occupied
 populations for \strong{Dr} and the road/trail network for \strong{A}.}
@@ -29,32 +30,35 @@ populations for \strong{Dr} and the road/trail network for \strong{A}.}
 \code{FALSE}).}
 
 \item{k, buffer_m, max_cells, seed}{Tiling controls, passed to
-\code{\link{cluster_region_extents}} (\code{res_m} is taken from \code{friction}).}
+\code{\link{cluster_region_extents}} (\code{res_m} is taken from
+\code{friction}).}
 
-\item{invert}{If \code{TRUE}, return \eqn{1 - \tilde d} (near/accessible = high).}
+\item{invert}{If \code{TRUE}, return \eqn{1 - \tilde d} (near/accessible =
+high).}
 }
 \value{
 A single-layer \code{SpatRaster} on \eqn{[0, 1]}.
 }
 \description{
-Accumulated least-cost distance from \code{sources} over a \code{friction} surface
-(\code{\link[terra]{costDist}}), rescaled to \eqn{[0, 1]}. Sources are burned into
-the friction as zero-cost targets. With \code{tile = TRUE} the work is split into
-buffered regions around source clusters (\code{\link{cluster_region_extents}}) and
-mosaicked by minimum cost, keeping large domains in memory. The buffer and the
-min-mosaic absorb tile-edge effects.
+Accumulated least-cost distance from \code{sources} over a \code{friction}
+surface (\code{\link[terra]{costDist}}), rescaled to \eqn{[0, 1]}. Sources
+are burned into the friction as zero-cost targets. With \code{tile = TRUE}
+the work is split into buffered regions around source clusters
+(\code{\link{cluster_region_extents}}) and mosaicked by minimum cost, keeping
+large domains in memory. The buffer and the min-mosaic absorb tile-edge
+effects.
 }
 \examples{
 \donttest{
 template <- terra::rast(
-  nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
-  crs = "EPSG:32613"
+nrows = 20, ncols = 20, xmin = 0, xmax = 2000, ymin = 0, ymax = 2000,
+crs = "EPSG:32613"
 )
 set.seed(1)
 friction <- terra::setValues(template, runif(terra::ncell(template), 1, 10))
 pops <- sf::st_as_sf(
-  data.frame(x = c(500, 1500), y = c(500, 1500)),
-  coords = c("x", "y"), crs = 32613
+data.frame(x = c(500, 1500), y = c(500, 1500)),
+coords = c("x", "y"), crs = 32613
 )
 Dr <- cost_distance(friction, pops, invert = TRUE) # accessible = high
 }

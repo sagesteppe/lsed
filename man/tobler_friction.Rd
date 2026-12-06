@@ -14,16 +14,16 @@ A \code{SpatRaster} of relative travel cost (higher = slower going).
 }
 \description{
 An isotropic friction from Tobler's hiking function. Walking speed is
-\eqn{W = 6\,e^{-3.5\,|S + 0.05|}} km/h on slope \eqn{S} (rise/run), so cost per unit
-distance is \eqn{1/W}. The function is symmetric (it uses \eqn{|S|}), which suits
-access because a visit is a round trip. Feed it to \code{\link{cost_distance}} from
-roads/trails.
+\eqn{W = 6\,e^{-3.5\,|S + 0.05|}} km/h on slope \eqn{S} (rise/run), so cost
+per unit distance is \eqn{1/W}. The function is symmetric (it uses
+\eqn{|S|}), which suits access because a visit is a round trip. Feed it to
+\code{\link{cost_distance}} from roads/trails.
 }
 \examples{
 \donttest{
 dem <- terra::rast(
-  nrows = 30, ncols = 30, xmin = 0, xmax = 3000, ymin = 0, ymax = 3000,
-  crs = "EPSG:32613"
+nrows = 30, ncols = 30, xmin = 0, xmax = 3000, ymin = 0, ymax = 3000,
+crs = "EPSG:32613"
 )
 set.seed(1)
 terra::values(dem) <- 1000 + 200 * runif(terra::ncell(dem))

@@ -7,7 +7,8 @@
 #' summaries (recall, precision, net benefit) computed with these weights behave
 #' as if the sample had been drawn at prevalence \code{pi}.
 #'
-#' @param truth Integer/numeric vector of outcomes coded 1 (presence) / 0 (absence).
+#' @param truth Integer/numeric vector of outcomes coded 1 (presence) / 0
+#'   (absence).
 #' @param pi Target landscape prevalence in (0, 1).
 #'
 #' @return Numeric vector of weights, the same length as \code{truth}.

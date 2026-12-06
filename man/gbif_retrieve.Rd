@@ -15,9 +15,9 @@ gbif_retrieve(key, path = NULL, download_dir = NULL, crs = NULL, poll = 30)
 An \pkg{sf} of points. The attributes are \code{path} and \code{doi}.
 }
 \description{
-Waits for the \code{\link{gbif_request}} job to finish preparing (usually already
-done if you did other work in between), downloads the archive, imports it, and
-writes \pkg{sf} points.
+Waits for the \code{\link{gbif_request}} job to finish preparing (usually
+already done if you did other work in between), downloads the archive,
+imports it, and writes \pkg{sf} points.
 }
 \examples{
 \dontrun{

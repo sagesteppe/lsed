@@ -20,10 +20,11 @@ cluster_region_extents(
 
 \item{buffer_m}{Buffer (metres) added around each cluster's bbox.}
 
-\item{max_cells}{Cap on a leaf's cropped-extent cell count. \code{NULL} disables
-recursion, giving exactly \code{k} clusters.}
+\item{max_cells}{Cap on a leaf's cropped-extent cell count. \code{NULL}
+disables recursion, giving exactly \code{k} clusters.}
 
-\item{res_m}{Raster resolution (metres/cell). Required when \code{max_cells} is set.}
+\item{res_m}{Raster resolution (metres/cell). Required when \code{max_cells}
+is set.}
 
 \item{seed}{Kmeans seed. \code{NULL} leaves the RNG untouched.}
 }
@@ -31,18 +32,19 @@ recursion, giving exactly \code{k} clusters.}
 A list of \code{SpatExtent}.
 }
 \description{
-Builds \code{k} kmeans clusters of the source points. It then recursively bisects 
-any cluster whose bounding-box+buffer exceeds \code{max_cells}, and returns one 
-\code{SpatExtent} per leaf. \code{seed} fixes the kmeans so splits are reproducible.
+Builds \code{k} kmeans clusters of the source points. It then recursively
+bisects any cluster whose bounding-box+buffer exceeds \code{max_cells}, and
+returns one \code{SpatExtent} per leaf. \code{seed} fixes the kmeans so
+splits are reproducible.
 }
 \examples{
 \donttest{
 set.seed(1)
 pts <- sf::st_as_sf(
-  data.frame(x = runif(20, 0, 5000), y = runif(20, 0, 5000)),
-  coords = c("x", "y"), crs = 32613
+data.frame(x = runif(20, 0, 5000), y = runif(20, 0, 5000)),
+coords = c("x", "y"), crs = 32613
 )
-cluster_region_extents(pts, k = 2, buffer_m = 500) # one SpatExtent per cluster
+cluster_region_extents(pts, k = 2, buffer_m = 500) # one per cluster
 }
 }
 \keyword{internal}

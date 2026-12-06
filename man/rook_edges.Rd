@@ -12,12 +12,12 @@ rook_edges(gc, nc, nr)
 \item{nc, nr}{Number of columns and rows in the parent raster.}
 }
 \value{
-A list with integer vectors \code{i} and \code{j}, the local index pairs of
-  adjacent cells.
+A list with integer vectors \code{i} and \code{j}, the local index
+  pairs of adjacent cells.
 }
 \description{
-East/south neighbour edges among a set of global cell indices, returned as local
-index pairs (positions within \code{gc}). East+south only, since each undirected
-rook edge is counted once from its lower-index endpoint.
+East/south neighbour edges among a set of global cell indices, returned as
+local index pairs (positions within \code{gc}). East+south only, since each
+undirected rook edge is counted once from its lower-index endpoint.
 }
 \keyword{internal}

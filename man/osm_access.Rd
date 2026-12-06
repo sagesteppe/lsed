@@ -23,83 +23,85 @@ osm_access(
 )
 }
 \arguments{
-\item{bbox}{The domain, as an \pkg{sf}/\pkg{terra} object (its extent is used) or a
-numeric \code{c(xmin, ymin, xmax, ymax)} in lon/lat (EPSG:4326).}
+\item{bbox}{The domain, as an \pkg{sf}/\pkg{terra} object (its extent is
+used) or a numeric \code{c(xmin, ymin, xmax, ymax)} in lon/lat (EPSG:4326).}
 
-\item{crs}{Output CRS (anything \code{sf::st_crs} accepts). Defaults to the input
-object's CRS, else lon/lat.}
+\item{crs}{Output CRS (anything \code{sf::st_crs} accepts). Defaults to the
+input object's CRS, else lon/lat.}
 
-\item{roads, trails}{OSM \code{highway} values to treat as each class. The returned
-lines carry a \code{class} column ("road"/"trail"). Set either to
+\item{roads, trails}{OSM \code{highway} values to treat as each class. The
+returned lines carry a \code{class} column ("road"/"trail"). Set either to
 \code{character(0)} to skip it.}
 
-\item{path}{File to write the merged network to (GeoPackage). \code{NULL} (default)
-writes \code{osm_access.gpkg} in the working directory.}
+\item{path}{File to write the merged network to (GeoPackage). \code{NULL}
+(default) writes \code{osm_access.gpkg} in the working directory.}
 
-\item{cache_dir}{Directory for per-tile checkpoints (one \code{.rds} per tile).
-\code{NULL} (default) uses a folder named after \code{path} beside it. Existing
-tiles here are reused unless \code{overwrite = TRUE}. Delete it to force a fresh
-pull.}
+\item{cache_dir}{Directory for per-tile checkpoints (one \code{.rds} per
+tile). \code{NULL} (default) uses a folder named after \code{path} beside
+it. Existing tiles here are reused unless \code{overwrite = TRUE}. Delete
+it to force a fresh pull.}
 
 \item{overwrite}{Refetch and overwrite cached tiles (default \code{FALSE}).}
 
-\item{endpoint}{Overpass API URL (default the public instance). Override it for your
-own.}
+\item{endpoint}{Overpass API URL (default the public instance). Override it
+for your own.}
 
-\item{contact}{Optional contact string appended to the User-Agent (opt-in, e.g. a
-project URL or email you choose to share). \code{NULL} sends none.}
+\item{contact}{Optional contact string appended to the User-Agent (opt-in,
+e.g. a project URL or email you choose to share). \code{NULL} sends none.}
 
-\item{tiles}{Split the bbox into a \code{tiles} x \code{tiles} grid of requests
-(default \code{1}).}
+\item{tiles}{Split the bbox into a \code{tiles} x \code{tiles} grid of
+requests (default \code{1}).}
 
-\item{exclude}{Optional geometry (\pkg{sf}/\pkg{sfc}, any CRS) of ground already
-covered elsewhere. Any tile falling \emph{entirely} within it is skipped and never
-fetched, so overlapping pulls don't re-query the API. Its benefit grows as tiles
-shrink toward the excluded regions' size.}
+\item{exclude}{Optional geometry (\pkg{sf}/\pkg{sfc}, any CRS) of ground
+already covered elsewhere. Any tile falling \emph{entirely} within it is
+skipped and never fetched, so overlapping pulls don't re-query the API. Its
+benefit grows as tiles shrink toward the excluded regions' size.}
 
-\item{pause}{Minimum seconds between requests (default \code{1}). It is also the base
-of the retry backoff.}
+\item{pause}{Minimum seconds between requests (default \code{1}). It is also
+the base of the retry backoff.}
 
 \item{max_tries}{Attempts per tile before giving up (default \code{4}).}
 
-\item{timeout}{Overpass server-side \code{[timeout:]} seconds (default \code{50}).}
+\item{timeout}{Overpass server-side \code{[timeout:]} seconds (default
+\code{50}).}
 }
 \value{
-An \pkg{sf} object of \code{LINESTRING}s with \code{osm_id}, \code{highway}
-  and \code{class} columns, in \code{crs}. The attributes are \code{timestamp} (OSM
-  base time) and \code{path} (where it was written). Pass it straight to
-  \code{\link{cost_distance}} as \code{sources}.
+An \pkg{sf} object of \code{LINESTRING}s with \code{osm_id},
+  \code{highway} and \code{class} columns, in \code{crs}. The attributes are
+  \code{timestamp} (OSM base time) and \code{path} (where it was written).
+  Pass it straight to \code{\link{cost_distance}} as \code{sources}.
 }
 \description{
 A convenience fetcher for the \strong{A} (accessibility) and \strong{C}
-(complementarity) terms. It pulls the OpenStreetMap highway network inside a bounding
-box from an Overpass endpoint. It returns the network as \pkg{sf} lines, ready to
-pass as \code{sources} to \code{\link{cost_distance}}. OpenTrailMap and similar
-viewers are just renderers of this same OSM data.
+(complementarity) terms. It pulls the OpenStreetMap highway network inside a
+bounding box from an Overpass endpoint. It returns the network as \pkg{sf}
+lines, ready to pass as \code{sources} to \code{\link{cost_distance}}.
+OpenTrailMap and similar viewers are just renderers of this same OSM data.
 }
 \details{
-\strong{Be a good citizen.} Public Overpass instances are a shared, volunteer-run
-resource with a tight usage policy. This helper makes only modest promises and
-tries to behave:
+\strong{Be a good citizen.} Public Overpass instances are a shared,
+volunteer-run resource with a tight usage policy. This helper makes only
+modest promises and tries to behave:
 \itemize{
-  \item \strong{Batches} a large domain into \code{tiles}^2 smaller queries rather
-    than one giant one.
-  \item \strong{Checkpoints} every tile to \code{cache_dir} the moment it returns. On
-    a re-run it \strong{skips} any tile already cached, so an interrupted or retried
-    pull resumes instead of re-hammering the API.
-  \item \strong{Breathes} between calls (\code{req_throttle}) and \strong{backs off}
-    exponentially on transient failures / rate limits (429/502/503/504, honouring
-    any \code{Retry-After}).
-  \item Sends a plain \strong{User-Agent} and never your identity. If you have a
-    contact address you are willing to share per OSM etiquette, pass it in
-    \code{contact}. It is \emph{opt-in} and never read from your session.
+\item \strong{Batches} a large domain into \code{tiles}^2 smaller queries
+  rather than one giant one.
+\item \strong{Checkpoints} every tile to \code{cache_dir} the moment it
+  returns. On a re-run it \strong{skips} any tile already cached, so an
+  interrupted or retried pull resumes instead of re-hammering the API.
+\item \strong{Breathes} between calls (\code{req_throttle}) and
+  \strong{backs off} exponentially on transient failures / rate limits
+  (429/502/503/504, honouring any \code{Retry-After}).
+\item Sends a plain \strong{User-Agent} and never your identity. If you have
+  a contact address you are willing to share per OSM etiquette, pass it in
+  \code{contact}. It is \emph{opt-in} and never read from your session.
 }
-For large requests, run your \strong{own Overpass instance} (or a provider you have
-an account with) and point \code{endpoint} at it. Do not hammer the public API.
+For large requests, run your \strong{own Overpass instance} (or a provider
+you have an account with) and point \code{endpoint} at it. Do not hammer the
+public API.
 
 Data is \eqn{\copyright} OpenStreetMap contributors, under the \strong{ODbL}.
-Attribute it. Snapshot the result (the \code{timestamp} attribute records the OSM
-base time) so analyses stay reproducible as OSM changes.
+Attribute it. Snapshot the result (the \code{timestamp} attribute records the
+OSM base time) so analyses stay reproducible as OSM changes.
 }
 \examples{
 \dontrun{
