@@ -300,3 +300,39 @@ test_that("accessibility charges the drive from a remote origin", {
   # the extra 1 km road drive adds time
   expect_gt(hr_far, hr_near)
 })
+
+test_that("build_network treats lines with no class or highway as trails", {
+  skip_if_not_installed("sf")
+  skip_if_not_installed("sfnetworks")
+  ln <- make_lines()[, "geometry"]
+  expect_no_warning(net <- build_network(ln, trail_speed = 4))
+  expect_equal(net$edges$class, c("trail", "trail"))
+  expect_true(all(is.na(net$edges$highway)))
+  expect_equal(net$edges$speed, c(4, 4))
+})
+
+test_that("accessibility uses any node as an origin when there are no roads", {
+  skip_if_not_installed("sf")
+  skip_if_not_installed("sfnetworks")
+  ln <- make_lines()
+  ln$class <- "trail"
+  p <- sf::st_sf(geometry = sf::st_sfc(sf::st_point(c(500, 10)), crs = 32613))
+  out <- accessibility(ln, p)
+  expect_true(is.finite(out$patches$access_hr))
+})
+
+test_that("accessibility errors when no edge can be reached", {
+  skip_if_not_installed("sf")
+  skip_if_not_installed("sfnetworks")
+  # a closed ring is a single self-loop, dropped by build_network
+  ring <- sf::st_sf(
+    class = "trail",
+    highway = "path",
+    geometry = sf::st_sfc(
+      sf::st_linestring(rbind(c(0, 0), c(100, 0), c(100, 100), c(0, 0))),
+      crs = 32613
+    )
+  )
+  p <- sf::st_sf(geometry = sf::st_sfc(sf::st_point(c(50, 10)), crs = 32613))
+  expect_error(accessibility(ring, p), "no network edge is reachable")
+})

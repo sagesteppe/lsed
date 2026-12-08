@@ -154,12 +154,14 @@ build_network <- function(
   )
   rownames(nodes) <- nodes$name
 
-  cls <- if (!is.null(esf$class)) {
+  # names(), not esf$class: the edges are a tibble, which warns on a missing
+  # column
+  cls <- if ("class" %in% names(esf)) {
     as.character(esf$class)
   } else {
     rep("trail", nrow(esf))
   }
-  hw <- if (!is.null(esf$highway)) {
+  hw <- if ("highway" %in% names(esf)) {
     as.character(esf$highway)
   } else {
     rep(NA_character_, nrow(esf))
@@ -323,7 +325,6 @@ accessibility <- function(
   net <- build_network(lines, road_speed, trail_speed, snap, connect, speeds)
   g <- net$graph
   nodes <- net$nodes
-  node_pts <- sf::st_as_sf(nodes, coords = c("x", "y"), crs = sf::st_crs(lines))
 
   # origins: field-office points snapped to nearest ROAD node (free), else all
   # roads.
@@ -358,7 +359,6 @@ accessibility <- function(
   if (!length(reach)) {
     stop("no network nodes are reachable from the origin(s)")
   }
-  reach_xy <- as.matrix(nodes[reach, c("x", "y")])
 
   # patch centroids
   patches <- sf::st_transform(patches, sf::st_crs(lines))
@@ -394,7 +394,8 @@ accessibility <- function(
     sf::st_as_sf(cen),
     sf::st_sf(geometry = egeo[usable])
   )]
-  seg <- sf::st_nearest_points(cen, egeo[nn], by_element = TRUE) # patch -> proj
+  # patch -to> proj
+  seg <- sf::st_nearest_points(cen, egeo[nn], by_element = TRUE) 
   hop_m <- as.numeric(sf::st_length(seg))
   proj <- sf::st_cast(seg, "POINT")[seq(2, 2 * length(nn), by = 2)]
   proj_xy <- sf::st_coordinates(proj)[, 1:2, drop = FALSE]

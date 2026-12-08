@@ -620,6 +620,10 @@ survey_raster <- function(
       stop("supply 'res' when building from an extent")
     }
     r <- terra::rast(ext, resolution = res)
+    # a bare extent has no CRS; any other template (e.g. a SpatVector) does
+    if (!inherits(template, "SpatExtent")) {
+      terra::crs(r) <- terra::crs(template)
+    }
   }
   names(r) <- "S"
 

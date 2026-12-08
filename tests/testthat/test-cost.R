@@ -215,3 +215,16 @@ test_that("cost_distance tiles over clusters, matches untiled surface", {
   d <- terra::values(tiled) - terra::values(full)
   expect_lt(max(abs(d), na.rm = TRUE), 1e-6)
 })
+
+test_that("cost_distance with a single tile returns that tile", {
+  skip_if_not_installed("sf")
+  fr <- terra::setValues(terra::rast(tmpl()), 1)
+  src <- terra::vect(
+    matrix(c(80, 80, 100, 100, 120, 120), ncol = 2, byrow = TRUE),
+    crs = "EPSG:3857"
+  )
+  full <- cost_distance(fr, src, tile = FALSE)
+  one <- cost_distance(fr, src, tile = TRUE, k = 1, buffer_m = 3000)
+  d <- terra::values(one) - terra::values(full)
+  expect_lt(max(abs(d), na.rm = TRUE), 1e-6)
+})

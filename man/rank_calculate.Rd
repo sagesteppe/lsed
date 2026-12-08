@@ -6,7 +6,7 @@
 \usage{
 rank_calculate(
   patches,
-  occ,
+  occ = NULL,
   suitability,
   records = NULL,
   network = NULL,
@@ -25,7 +25,10 @@ rank_calculate(
   speeds = osm_speeds,
   cluster_eps_km = NULL,
   cluster_buffer_m = 1500,
-  weights = NULL
+  weights = NULL,
+  surveyed = NULL,
+  occ_col = "occ",
+  lower = NULL
 )
 }
 \arguments{
@@ -33,7 +36,10 @@ rank_calculate(
 \code{area_col} for \strong{C}.}
 
 \item{occ}{Known-population points (\pkg{sf} or \code{SpatVector}). They are
-the sources for \strong{Dg} and \strong{Dr}.}
+the sources for \strong{Dg} and \strong{Dr}. May be \code{NULL} when
+\code{surveyed} is given, in which case its presences are used. If both are
+given, \code{occ} is used for the sources and \code{surveyed} only sets the
+unit status.}
 
 \item{suitability}{Habitat-suitability \code{SpatRaster} (or path). It is the
 template for the raster terms and, inverted, the dispersal resistance.}
@@ -88,10 +94,30 @@ its local trails (default \code{1500}).}
 
 \item{weights}{Per-term multipliers for \code{\link{rank_index}} (default
 equal).}
+
+\item{surveyed}{Optional \pkg{sf} of ground-truthed points (see Details),
+with the flag column \code{occ_col}. \code{NULL} (default) ranks every
+unit and adds no \code{status} column.}
+
+\item{occ_col}{Name of the logical (or 0/1) presence flag in \code{surveyed}
+(default \code{"occ"}). Points with \code{NA} are ignored.}
+
+\item{lower}{Optional two-layer \code{SpatRaster} (or path) from
+\code{\link{suitability_lower}}. When given, \strong{P} is its unit-mean
+lower bound and \code{prob_col} is ignored (see Details). \code{NULL}
+(default) uses \code{prob_col}.}
 }
 \value{
 \code{patches} with the rescaled term columns, \code{index} and
-  \code{rank} appended (an \pkg{sf}).
+  \code{rank} appended (an \pkg{sf}). When \code{surveyed} is given, a
+  \code{status} column (\code{"present"}, \code{"absent"},
+  \code{"candidate"}) is added after the original columns, and surveyed
+  units have \code{NA} \code{index} and \code{rank}. The term weights used
+  are on attribute \code{weights}, as from \code{\link{rank_index}}. When
+  \code{lower} is given, a \code{prob_lower} column (the unit-mean bound,
+  before rescaling) is added after the original columns, and the bound's
+  level is on attribute \code{P_level} (\code{NA} if \code{lower} carries no
+  level).
 }
 \description{
 The calculations for unit ranking. Using the data acquired by
@@ -103,8 +129,40 @@ module wrote, making it fast to re-run while tuning weights.
 \details{
 Terms are computed only when their inputs are supplied. Omit \code{records}
 to drop \strong{S}. Omit \code{network} and \code{origin} to drop \strong{A}
-and \strong{C}. \strong{Dg} and \strong{Dr} need only \code{occ} and
-\code{suitability}.
+and \strong{C}. \strong{Dg} and \strong{Dr} need only known populations
+(\code{occ}, or the presences in \code{surveyed}) and \code{suitability}.
+
+\strong{Surveyed units.} Supply \code{surveyed}, one \pkg{sf} of
+ground-truthed points with a logical flag column (\code{occ_col}; \code{TRUE}
+= presence, \code{FALSE} = confirmed absence), to take already-visited units
+out of the competition. The presences are filtered out of it as the sources
+for \strong{Dg} and \strong{Dr} (so one object serves both purposes), and
+every unit the points fall in is marked \code{"present"} (any presence) or
+\code{"absent"}. Surveyed units then:
+\itemize{
+\item contribute no area to \strong{C} (they stay in the routing graph, but
+  a block that is already surveyed is no new survey area to assemble a day
+  around);
+\item are left out of \code{\link{rank_index}}, so the term rescaling and
+  the ranking are over the remaining \emph{candidates} only and
+  \code{rank} runs 1..N without gaps. Their \code{index} and \code{rank}
+  are \code{NA}; their term columns are rescaled against the candidates'
+  range (clamped to \eqn{[0,1]}) so they can still be inspected.
+}
+If every unit is surveyed there is nothing to rank: a warning is given and
+every term, \code{index} and \code{rank} value is \code{NA}.
+
+\strong{Uncertainty in P.} Supply \code{lower}, the output of
+\code{\link{suitability_lower}}, to enter \strong{P} as a lower confidence
+bound on suitability rather than the prediction itself, so that an
+uncertain unit scores below an equally suitable but certain one. \strong{P}
+is then the mean of the cell bounds over each unit (the cell value for point
+units), replaces \code{prob_col}, and keeps \strong{P}'s weight. Dg and Dr
+still use \code{suitability}, so the penalty enters one term only. The
+\code{estimate} layer of \code{lower} must reproduce \code{suitability} (on
+the same grid, within 1e-4 in at least 99\% of sampled cells); a mismatch is
+an error, as it usually means a calibrated surface was paired with an
+uncalibrated SE, or the two came from different models.
 }
 \examples{
 \dontrun{
@@ -119,6 +177,18 @@ network = inputs$network,
 origin = inputs$origin
 )
 head(scored[order(scored$rank), ])
+
+# penalise uncertain units: P from a lower bound on the raw vote fraction,
+# calibrated to match the (Platt-corrected) suitability surface
+lo <- suitability_lower(raw_vote_rast, raw_se_rast, level = 0.8,
+transform = platt)
+scored_lo <- rank_calculate(
+patches = patches,
+occ = known_populations,
+suitability = suitability_rast,
+lower = lo
+)
+attr(scored_lo, "P_level")
 }
 }
 \seealso{
