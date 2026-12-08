@@ -100,6 +100,14 @@ reference:
   - rank_download
   - rank_calculate
 
+- title: RankIndex — uncertainty in suitability (P)
+  desc: >
+    Penalise uncertain predictions: build a one-sided lower confidence bound on
+    suitability from its standard error, cell by cell, and pass it to
+    rank_calculate() to rank on the bound instead of the prediction.
+  contents:
+  - suitability_lower
+
 - title: Data acquisition (GBIF & OSM)
   desc: >
     Fetch the external inputs — target-group occurrences from GBIF's bulk download
