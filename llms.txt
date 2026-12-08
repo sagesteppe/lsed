@@ -237,6 +237,15 @@ API-bound acquisition is reused while weights are tuned.
 - [`rank_calculate()`](https://sagesteppe.github.io/lsed/reference/rank_calculate.md)
   : Score units from the downloaded inputs (calculate module)
 
+## RankIndex — uncertainty in suitability (P)
+
+Penalise uncertain predictions: build a one-sided lower confidence bound
+on suitability from its standard error, cell by cell, and pass it to
+rank_calculate() to rank on the bound instead of the prediction.
+
+- [`suitability_lower()`](https://sagesteppe.github.io/lsed/reference/suitability_lower.md)
+  : Lower bound on predicted suitability from its standard error
+
 ## Data acquisition (GBIF & OSM)
 
 Fetch the external inputs — target-group occurrences from GBIF’s bulk

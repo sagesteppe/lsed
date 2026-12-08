@@ -13,7 +13,7 @@ while tuning weights.
 ``` r
 rank_calculate(
   patches,
-  occ,
+  occ = NULL,
   suitability,
   records = NULL,
   network = NULL,
@@ -32,7 +32,10 @@ rank_calculate(
   speeds = osm_speeds,
   cluster_eps_km = NULL,
   cluster_buffer_m = 1500,
-  weights = NULL
+  weights = NULL,
+  surveyed = NULL,
+  occ_col = "occ",
+  lower = NULL
 )
 ```
 
@@ -46,7 +49,9 @@ rank_calculate(
 - occ:
 
   Known-population points (sf or `SpatVector`). They are the sources for
-  **Dg** and **Dr**.
+  **Dg** and **Dr**. May be `NULL` when `surveyed` is given, in which
+  case its presences are used. If both are given, `occ` is used for the
+  sources and `surveyed` only sets the unit status.
 
 - suitability:
 
@@ -139,16 +144,78 @@ rank_calculate(
   [`rank_index`](https://sagesteppe.github.io/lsed/reference/rank_index.md)
   (default equal).
 
+- surveyed:
+
+  Optional sf of ground-truthed points (see Details), with the flag
+  column `occ_col`. `NULL` (default) ranks every unit and adds no
+  `status` column.
+
+- occ_col:
+
+  Name of the logical (or 0/1) presence flag in `surveyed` (default
+  `"occ"`). Points with `NA` are ignored.
+
+- lower:
+
+  Optional two-layer `SpatRaster` (or path) from
+  [`suitability_lower`](https://sagesteppe.github.io/lsed/reference/suitability_lower.md).
+  When given, **P** is its unit-mean lower bound and `prob_col` is
+  ignored (see Details). `NULL` (default) uses `prob_col`.
+
 ## Value
 
 `patches` with the rescaled term columns, `index` and `rank` appended
-(an sf).
+(an sf). When `surveyed` is given, a `status` column (`"present"`,
+`"absent"`, `"candidate"`) is added after the original columns, and
+surveyed units have `NA` `index` and `rank`. The term weights used are
+on attribute `weights`, as from
+[`rank_index`](https://sagesteppe.github.io/lsed/reference/rank_index.md).
+When `lower` is given, a `prob_lower` column (the unit-mean bound,
+before rescaling) is added after the original columns, and the bound's
+level is on attribute `P_level` (`NA` if `lower` carries no level).
 
 ## Details
 
 Terms are computed only when their inputs are supplied. Omit `records`
 to drop **S**. Omit `network` and `origin` to drop **A** and **C**.
-**Dg** and **Dr** need only `occ` and `suitability`.
+**Dg** and **Dr** need only known populations (`occ`, or the presences
+in `surveyed`) and `suitability`.
+
+**Surveyed units.** Supply `surveyed`, one sf of ground-truthed points
+with a logical flag column (`occ_col`; `TRUE` = presence, `FALSE` =
+confirmed absence), to take already-visited units out of the
+competition. The presences are filtered out of it as the sources for
+**Dg** and **Dr** (so one object serves both purposes), and every unit
+the points fall in is marked `"present"` (any presence) or `"absent"`.
+Surveyed units then:
+
+- contribute no area to **C** (they stay in the routing graph, but a
+  block that is already surveyed is no new survey area to assemble a day
+  around);
+
+- are left out of
+  [`rank_index`](https://sagesteppe.github.io/lsed/reference/rank_index.md),
+  so the term rescaling and the ranking are over the remaining
+  *candidates* only and `rank` runs 1..N without gaps. Their `index` and
+  `rank` are `NA`; their term columns are rescaled against the
+  candidates' range (clamped to \\\[0,1\]\\) so they can still be
+  inspected.
+
+If every unit is surveyed there is nothing to rank: a warning is given
+and every term, `index` and `rank` value is `NA`.
+
+**Uncertainty in P.** Supply `lower`, the output of
+[`suitability_lower`](https://sagesteppe.github.io/lsed/reference/suitability_lower.md),
+to enter **P** as a lower confidence bound on suitability rather than
+the prediction itself, so that an uncertain unit scores below an equally
+suitable but certain one. **P** is then the mean of the cell bounds over
+each unit (the cell value for point units), replaces `prob_col`, and
+keeps **P**'s weight. Dg and Dr still use `suitability`, so the penalty
+enters one term only. The `estimate` layer of `lower` must reproduce
+`suitability` (on the same grid, within 1e-4 in at least 99% of sampled
+cells); a mismatch is an error, as it usually means a calibrated surface
+was paired with an uncalibrated SE, or the two came from different
+models.
 
 ## See also
 
@@ -170,5 +237,17 @@ network = inputs$network,
 origin = inputs$origin
 )
 head(scored[order(scored$rank), ])
+
+# penalise uncertain units: P from a lower bound on the raw vote fraction,
+# calibrated to match the (Platt-corrected) suitability surface
+lo <- suitability_lower(raw_vote_rast, raw_se_rast, level = 0.8,
+transform = platt)
+scored_lo <- rank_calculate(
+patches = patches,
+occ = known_populations,
+suitability = suitability_rast,
+lower = lo
+)
+attr(scored_lo, "P_level")
 } # }
 ```
