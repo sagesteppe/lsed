@@ -6,6 +6,25 @@
 #' \eqn{w_k} default to 1. Each term is a per-unit vector, with units in the
 #' same order. The result is a data.frame of the rescaled components plus the
 #' combined \code{index} and its \code{rank}.
+#' \code{\link{rank_calculate}} builds all of them and calls this function, so
+#' most users never call it directly.
+#'
+#' \describe{
+#' \item{\strong{P}}{Predicted suitability, the unit mean from
+#'   \code{\link{survey_units}}, or its lower confidence bound from
+#'   \code{\link{suitability_lower}}.}
+#' \item{\strong{Dg}}{Geographic distance to the nearest known population,
+#'   \code{\link{geo_distance}}.}
+#' \item{\strong{Dr}}{Resistance distance to the nearest known population,
+#'   \code{\link{cost_distance}} over \code{\link{build_resistance}}.}
+#' \item{\strong{S}}{Survey effort, inverted so less-surveyed units score
+#'   higher, \code{\link{survey_surface}}.}
+#' \item{\strong{A}}{Accessibility from the road and trail network,
+#'   \code{\link{accessibility}}.}
+#' \item{\strong{C}}{Complementarity, the travel cost of gathering a day's
+#'   worth of neighbouring unit area, inverted so well-connected units score
+#'   higher, \code{\link{complementarity}}.}
+#' }
 #'
 #' \itemize{
 #' \item \strong{Rescaled.} Every input is min-max rescaled to \eqn{[0,1]} so
@@ -26,7 +45,14 @@
 #'
 #' @param ... Named per-unit term vectors, e.g.
 #'   \code{P = p, Dg = dg, Dr = dr, S = s, A = a, C = c}, all of equal length. A
-#'   single named list or data.frame may be passed instead.
+#'   named list or data.frame may be passed unnamed instead, alone or alongside
+#'   further named vectors (e.g. \code{rank_index(terms_df, Hab = h)}); its
+#'   columns become terms. Terms are not
+#'   limited to the six above: any named numeric vector is scored and weighted
+#'   the same way, so a hand-made term (e.g. \code{Hab = habitat_score}) can be
+#'   added. Orient it so higher means higher priority (negate it if not).
+#'   \code{index}, \code{rank}, \code{weights} and \code{rescale} cannot be used
+#'   as term names.
 #' @param weights Optional named numeric of per-term multipliers. Names must
 #'   match the supplied terms. Partial is fine, and unlisted terms get \code{1}.
 #' @param rescale Min-max each term to \eqn{[0,1]} first (default \code{TRUE}).
@@ -44,20 +70,51 @@
 #' # up-weight accessibility; a unit missing a term is scored on the rest
 #' Dg[2] <- NA
 #' rank_index(P = P, Dg = Dg, A = A, weights = c(A = 2))
+#'
+#' # add a hand-made term: here a habitat-condition score, where 1 is pristine
+#' # and 5 is degraded. Low is better, so negate it before passing it in.
+#' cond <- c(1, 4, 2, 5, 3, 1)
+#' rank_index(P = P, Dg = Dg, A = A, Hab = -cond, weights = c(Hab = 1.5))
 #' @export
 rank_index <- function(..., weights = NULL, rescale = TRUE) {
   terms <- list(...)
-  if (
-    length(terms) == 1L &&
-      is.null(names(terms)) &&
-      (is.data.frame(terms[[1]]) || is.list(terms[[1]]))
-  ) {
-    terms <- as.list(terms[[1]])
+  # Unpack unnamed lists / data.frames in place, so a table of terms can be
+  # combined with extra named vectors: rank_index(df, Hab = h).
+  nms <- names(terms)
+  if (is.null(nms)) {
+    nms <- rep("", length(terms))
+  }
+  unpack <- !nzchar(nms) & vapply(terms, is.list, logical(1))
+  if (any(unpack)) {
+    terms <- do.call(
+      c,
+      lapply(seq_along(terms), function(i) {
+        if (unpack[i]) as.list(terms[[i]]) else terms[i]
+      })
+    )
+  }
+  if (anyDuplicated(names(terms))) {
+    stop(
+      "duplicate term names: ",
+      paste(unique(names(terms)[duplicated(names(terms))]), collapse = ", ")
+    )
   }
 
   nm <- names(terms)
   if (!length(terms) || is.null(nm) || any(!nzchar(nm))) {
     stop("supply at least one *named* term vector (e.g. Dg = ..., A = ...)")
+  }
+  clash <- intersect(nm, c("index", "rank"))
+  if (length(clash)) {
+    stop(
+      "term names clash with output columns: ",
+      paste(clash, collapse = ", "),
+      "; rename them"
+    )
+  }
+  if (!is.null(weights) && (is.null(names(weights)) ||
+    any(!nzchar(names(weights))))) {
+    stop("weights must be named by term, e.g. weights = c(A = 2)")
   }
   if (length(unique(lengths(terms))) != 1L) {
     stop(
@@ -90,6 +147,7 @@ rank_index <- function(..., weights = NULL, rescale = TRUE) {
   den <- rowSums(W, na.rm = TRUE)
   index <- rowSums(W * M, na.rm = TRUE) / den
   index[den == 0] <- NA_real_
+
 
   out <- data.frame(
     M,

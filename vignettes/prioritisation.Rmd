@@ -110,6 +110,48 @@ sf::st_drop_geometry(ranked)
 
 <!-- TODO: a map of `patches` coloured by `index`, highest-priority on top. -->
 
+### Penalising uncertain predictions in P
+
+By default **P** is the unit's mean predicted suitability.
+That treats two units with the same prediction as equal, even when the model is confident about one and unsure about the other.
+If your model also gives a standard error (SE) for each cell (e.g. `ranger`'s `predict(type = "se")`, the SD across bootstrap or ensemble members, or a GLM/GAM `se.fit`), `suitability_lower()` turns the prediction and SE into a one-sided lower confidence bound, cell by cell.
+Pass that to `rank_calculate()` as `lower` and **P** becomes the unit mean of the bound, so the less certain unit scores lower.
+
+```{r lower-bound}
+# a toy SE: uncertainty grows from west to east
+se <- terra::init(suitability, "x") / 1000 * 0.15
+
+lo <- suitability_lower(suitability, se, level = 0.8)  # 20th percentile
+lo
+
+# unit means of the prediction and of its lower bound
+p <- terra::extract(lo, terra::vect(patches), fun = mean, ID = FALSE)
+p$rank_estimate <- rank(-p$estimate)
+p$rank_lower    <- rank(-p$lower)
+round(p, 3)
+```
+
+Units 2 and 4 swap places.
+Unit 4's prediction is slightly higher, but it sits in the uncertain east, so its bound falls below unit 2's.
+To rank on the bound, pass it to `rank_calculate()` as `lower`:
+
+```{r lower-rank}
+ranked_lo <- rank_calculate(
+  patches, occ = occ, suitability = suitability,
+  network = network, origin = origin, lower = lo,
+  agg = 1, area_col = "acres")
+
+sf::st_drop_geometry(ranked_lo)
+```
+
+Some practical points:
+
+- **Only P changes.** **Dg** and **Dr** still use `suitability`, so the uncertainty penalty counts once, not three times. **P** keeps its weight.
+- **Bound per cell, then average.** Errors in neighbouring cells are strongly correlated. Averaging the cell bounds keeps the penalty from shrinking as units get larger.
+- **Match the prediction and the SE.** If the surface you rank on is calibrated (Platt, isotonic, a prevalence shift), give `suitability_lower()` the *uncalibrated* prediction and SE, and pass the calibration as `transform`. `rank_calculate()` checks that the bound's `estimate` layer reproduces `suitability` and stops if it doesn't. A mismatch usually means a calibrated surface was paired with an uncalibrated SE, or the two came from different models.
+- **Link-scale models.** For a GLM or GAM, pass the linear predictor and its link-scale SE with `scale = "link"`. The bound is taken on the link scale and then mapped back with `plogis` (or your own `transform`).
+- **`level` is nominal.** An SE usually captures only part of the uncertainty (e.g. a forest's resampling variability, not model-structure error). Compare levels within one surface, not across models.
+
 ## The terms one at a time
 
 When you want to inspect or re-weight a single term, build it directly. 
@@ -142,6 +184,30 @@ rank_index(
   weights = c(A = 2)        # accessibility counts double
 )
 ```
+
+### Adding your own term
+
+`rank_index()` isn't limited to the six built-in terms.
+Any named numeric vector, one value per unit in the same order, is rescaled, weighted and combined the same way.
+That makes it easy to add local knowledge the package can't compute, such as a habitat-condition score from a site assessment, land-tenure priority, or an expert's ranking.
+
+The one rule is orientation: **higher must mean higher priority**.
+If your score runs the other way, negate it before you pass it in (rescaling flips nothing for you).
+
+Here we take the terms `rank_calculate()` already computed and add a habitat-condition score, where 1 is pristine and 5 is degraded:
+
+```{r custom-term}
+terms <- sf::st_drop_geometry(ranked)[, c("Dg", "Dr", "A", "C", "P")]
+condition <- c(1, 4, 2, 5)   # 1 = pristine, 5 = degraded
+
+rank_index(
+  terms,                                  # the built-in terms, as a data.frame
+  Hab = -condition,                       # negated: pristine is high priority
+  weights = c(Hab = 1.5)
+)
+```
+
+Avoid naming a term `index` or `rank` (they're output columns), or `weights` or `rescale` (R will take them as those arguments).
 
 ## Acquiring the inputs (GBIF + OSM)
 

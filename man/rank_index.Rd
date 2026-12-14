@@ -9,7 +9,14 @@ rank_index(..., weights = NULL, rescale = TRUE)
 \arguments{
 \item{...}{Named per-unit term vectors, e.g.
 \code{P = p, Dg = dg, Dr = dr, S = s, A = a, C = c}, all of equal length. A
-single named list or data.frame may be passed instead.}
+named list or data.frame may be passed unnamed instead, alone or alongside
+further named vectors (e.g. \code{rank_index(terms_df, Hab = h)}); its
+columns become terms. Terms are not
+limited to the six above: any named numeric vector is scored and weighted
+the same way, so a hand-made term (e.g. \code{Hab = habitat_score}) can be
+added. Orient it so higher means higher priority (negate it if not).
+\code{index}, \code{rank}, \code{weights} and \code{rescale} cannot be used
+as term names.}
 
 \item{weights}{Optional named numeric of per-term multipliers. Names must
 match the supplied terms. Partial is fine, and unlisted terms get \code{1}.}
@@ -29,8 +36,27 @@ from whichever terms you supply. The terms \eqn{T_k} can be \code{P},
 \eqn{w_k} default to 1. Each term is a per-unit vector, with units in the
 same order. The result is a data.frame of the rescaled components plus the
 combined \code{index} and its \code{rank}.
+\code{\link{rank_calculate}} builds all of them and calls this function, so
+most users never call it directly.
 }
 \details{
+\describe{
+\item{\strong{P}}{Predicted suitability, the unit mean from
+  \code{\link{survey_units}}, or its lower confidence bound from
+  \code{\link{suitability_lower}}.}
+\item{\strong{Dg}}{Geographic distance to the nearest known population,
+  \code{\link{geo_distance}}.}
+\item{\strong{Dr}}{Resistance distance to the nearest known population,
+  \code{\link{cost_distance}} over \code{\link{build_resistance}}.}
+\item{\strong{S}}{Survey effort, inverted so less-surveyed units score
+  higher, \code{\link{survey_surface}}.}
+\item{\strong{A}}{Accessibility from the road and trail network,
+  \code{\link{accessibility}}.}
+\item{\strong{C}}{Complementarity, the travel cost of gathering a day's
+  worth of neighbouring unit area, inverted so well-connected units score
+  higher, \code{\link{complementarity}}.}
+}
+
 \itemize{
 \item \strong{Rescaled.} Every input is min-max rescaled to \eqn{[0,1]} so
   terms on different native scales are comparable before combining. The term
@@ -58,4 +84,9 @@ rank_index(P = P, Dg = Dg, A = A) # equal-weight combined priority
 # up-weight accessibility; a unit missing a term is scored on the rest
 Dg[2] <- NA
 rank_index(P = P, Dg = Dg, A = A, weights = c(A = 2))
+
+# add a hand-made term: here a habitat-condition score, where 1 is pristine
+# and 5 is degraded. Low is better, so negate it before passing it in.
+cond <- c(1, 4, 2, 5, 3, 1)
+rank_index(P = P, Dg = Dg, A = A, Hab = -cond, weights = c(Hab = 1.5))
 }
