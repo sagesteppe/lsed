@@ -10,12 +10,16 @@ from whichever terms you supply. The terms \(T_k\) can be P,
 Dg, Dr, S, A and C, and the weights
 \(w_k\) default to 1. Each term is a per-unit vector, with units in the
 same order. The result is a data.frame of the rescaled components plus the
-combined index and its rank."><meta property="og:description" content="Assembles the ranking \(\text{Rank}(x) = \sum_k w_k T_k(x) / \sum_k w_k\)
+combined index and its rank.
+rank_calculate builds all of them and calls this function, so
+most users never call it directly."><meta property="og:description" content="Assembles the ranking \(\text{Rank}(x) = \sum_k w_k T_k(x) / \sum_k w_k\)
 from whichever terms you supply. The terms \(T_k\) can be P,
 Dg, Dr, S, A and C, and the weights
 \(w_k\) default to 1. Each term is a per-unit vector, with units in the
 same order. The result is a data.frame of the rescaled components plus the
-combined index and its rank."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+combined index and its rank.
+rank_calculate builds all of them and calls this function, so
+most users never call it directly."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -58,7 +62,9 @@ from whichever terms you supply. The terms \(T_k\) can be <code>P</code>,
 <code>Dg</code>, <code>Dr</code>, <code>S</code>, <code>A</code> and <code>C</code>, and the weights
 \(w_k\) default to 1. Each term is a per-unit vector, with units in the
 same order. The result is a data.frame of the rescaled components plus the
-combined <code>index</code> and its <code>rank</code>.</p>
+combined <code>index</code> and its <code>rank</code>.
+<code><a href="rank_calculate.html">rank_calculate</a></code> builds all of them and calls this function, so
+most users never call it directly.</p>
     </div>
 
     <div class="section level2">
@@ -73,7 +79,14 @@ combined <code>index</code> and its <code>rank</code>.</p>
 <dl><dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Named per-unit term vectors, e.g.
 <code>P = p, Dg = dg, Dr = dr, S = s, A = a, C = c</code>, all of equal length. A
-single named list or data.frame may be passed instead.</p></dd>
+named list or data.frame may be passed unnamed instead, alone or alongside
+further named vectors (e.g. <code>rank_index(terms_df, Hab = h)</code>); its
+columns become terms. Terms are not
+limited to the six above: any named numeric vector is scored and weighted
+the same way, so a hand-made term (e.g. <code>Hab = habitat_score</code>) can be
+added. Orient it so higher means higher priority (negate it if not).
+<code>index</code>, <code>rank</code>, <code>weights</code> and <code>rescale</code> cannot be used
+as term names.</p></dd>
 
 
 <dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
@@ -95,7 +108,34 @@ match the supplied terms. Partial is fine, and unlisted terms get <code>1</code>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
 
-<ul><li><p><strong>Rescaled.</strong> Every input is min-max rescaled to \([0,1]\) so
+<dl><dt><strong>P</strong></dt>
+<dd><p>Predicted suitability, the unit mean from
+  <code><a href="survey_units.html">survey_units</a></code>, or its lower confidence bound from
+  <code><a href="suitability_lower.html">suitability_lower</a></code>.</p></dd>
+
+<dt><strong>Dg</strong></dt>
+<dd><p>Geographic distance to the nearest known population,
+  <code><a href="geo_distance.html">geo_distance</a></code>.</p></dd>
+
+<dt><strong>Dr</strong></dt>
+<dd><p>Resistance distance to the nearest known population,
+  <code><a href="cost_distance.html">cost_distance</a></code> over <code><a href="build_resistance.html">build_resistance</a></code>.</p></dd>
+
+<dt><strong>S</strong></dt>
+<dd><p>Survey effort, inverted so less-surveyed units score
+  higher, <code><a href="survey_surface.html">survey_surface</a></code>.</p></dd>
+
+<dt><strong>A</strong></dt>
+<dd><p>Accessibility from the road and trail network,
+  <code><a href="accessibility.html">accessibility</a></code>.</p></dd>
+
+<dt><strong>C</strong></dt>
+<dd><p>Complementarity, the travel cost of gathering a day's
+  worth of neighbouring unit area, inverted so well-connected units score
+  higher, <code><a href="complementarity.html">complementarity</a></code>.</p></dd>
+
+
+</dl><ul><li><p><strong>Rescaled.</strong> Every input is min-max rescaled to \([0,1]\) so
   terms on different native scales are comparable before combining. The term
   functions already emit \([0,1]\) and are oriented high = higher priority,
   and this step only guarantees it. Set <code>rescale = FALSE</code> to trust the
@@ -136,6 +176,18 @@ match the supplied terms. Partial is fine, and unlisted terms get <code>1</code>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 4 1.00000000 0.0000000 0.1868955 0.34344775    4</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5 0.00000000 0.1633142 0.5487224 0.31518976    5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6 0.98610369 0.1299942 1.0000000 0.77902448    1</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># add a hand-made term: here a habitat-condition score, where 1 is pristine</span></span></span>
+<span class="r-in"><span><span class="co"># and 5 is degraded. Low is better, so negate it before passing it in.</span></span></span>
+<span class="r-in"><span><span class="va">cond</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">4</span>, <span class="fl">2</span>, <span class="fl">5</span>, <span class="fl">3</span>, <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">rank_index</span><span class="op">(</span>P <span class="op">=</span> <span class="va">P</span>, Dg <span class="op">=</span> <span class="va">Dg</span>, A <span class="op">=</span> <span class="va">A</span>, Hab <span class="op">=</span> <span class="op">-</span><span class="va">cond</span>, weights <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>Hab <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            P        Dg         A  Hab     index rank</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.09033885 1.0000000 0.4983842 1.00 0.6863829    2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 0.24123953        NA 0.0000000 0.25 0.1760684    6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 0.52534727 0.6425811 0.6346433 0.75 0.6505715    3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 1.00000000 0.0000000 0.1868955 0.00 0.2637546    5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 0.00000000 0.1633142 0.5487224 0.50 0.3248970    4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 0.98610369 0.1299942 1.0000000 1.00 0.8035773    1</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

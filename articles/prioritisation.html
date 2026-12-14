@@ -211,6 +211,98 @@ road/trail <code>network</code> and an <code>origin</code> for
 <span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="dv">3</span>    <span class="dv">4</span></span>
 <span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="dv">4</span>    <span class="dv">3</span></span></code></pre></div>
 <!-- TODO: a map of `patches` coloured by `index`, highest-priority on top. -->
+<div class="section level3">
+<h3 id="penalising-uncertain-predictions-in-p">Penalising uncertain predictions in P<a class="anchor" aria-label="anchor" href="#penalising-uncertain-predictions-in-p"></a>
+</h3>
+<p>By default <strong>P</strong> is the unit’s mean predicted
+suitability. That treats two units with the same prediction as equal,
+even when the model is confident about one and unsure about the other.
+If your model also gives a standard error (SE) for each cell
+(e.g. <code>ranger</code>’s <code>predict(type = "se")</code>, the SD
+across bootstrap or ensemble members, or a GLM/GAM <code>se.fit</code>),
+<code><a href="../reference/suitability_lower.html">suitability_lower()</a></code> turns the prediction and SE into a
+one-sided lower confidence bound, cell by cell. Pass that to
+<code><a href="../reference/rank_calculate.html">rank_calculate()</a></code> as <code>lower</code> and
+<strong>P</strong> becomes the unit mean of the bound, so the less
+certain unit scores lower.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># a toy SE: uncertainty grows from west to east</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>se <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">init</span>(suitability, <span class="st">"x"</span>) <span class="sc">/</span> <span class="dv">1000</span> <span class="sc">*</span> <span class="fl">0.15</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>lo <span class="ot">&lt;-</span> <span class="fu">suitability_lower</span>(suitability, se, <span class="at">level =</span> <span class="fl">0.8</span>)  <span class="co"># 20th percentile</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>lo</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>class       <span class="sc">:</span> SpatRaster</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>size        <span class="sc">:</span> <span class="dv">20</span>, <span class="dv">20</span>, <span class="dv">2</span>  (nrow, ncol, nlyr)</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>resolution  <span class="sc">:</span> <span class="dv">50</span>, <span class="dv">50</span>  (x, y)</span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>extent      <span class="sc">:</span> <span class="dv">0</span>, <span class="dv">1000</span>, <span class="dv">0</span>, <span class="dv">1000</span>  (xmin, xmax, ymin, ymax)</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>coord. ref. <span class="sc">:</span> WGS <span class="dv">84</span> <span class="sc">/</span> Pseudo<span class="sc">-</span><span class="fu">Mercator</span> (EPSG<span class="sc">:</span><span class="dv">3857</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="fu">source</span>(s)   <span class="sc">:</span> memory</span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>names       <span class="sc">:</span> estimate, lower</span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>min values  <span class="sc">:</span> <span class="fl">0.013078</span>,     <span class="dv">0</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a>max values  <span class="sc">:</span> <span class="fl">0.996077</span>,     <span class="dv">1</span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co"># unit means of the prediction and of its lower bound</span></span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a>p <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">extract</span>(lo, terra<span class="sc">::</span><span class="fu">vect</span>(patches), <span class="at">fun =</span> mean, <span class="at">ID =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a>p<span class="sc">$</span>rank_estimate <span class="ot">&lt;-</span> <span class="fu">rank</span>(<span class="sc">-</span>p<span class="sc">$</span>estimate)</span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a>p<span class="sc">$</span>rank_lower    <span class="ot">&lt;-</span> <span class="fu">rank</span>(<span class="sc">-</span>p<span class="sc">$</span>lower)</span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="fu">round</span>(p, <span class="dv">3</span>)</span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a>  estimate lower rank_estimate rank_lower</span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="dv">1</span>    <span class="fl">0.542</span> <span class="fl">0.526</span>             <span class="dv">1</span>          <span class="dv">1</span></span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a><span class="dv">2</span>    <span class="fl">0.064</span> <span class="fl">0.023</span>             <span class="dv">4</span>          <span class="dv">3</span></span>
+<span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a><span class="dv">3</span>    <span class="fl">0.329</span> <span class="fl">0.247</span>             <span class="dv">2</span>          <span class="dv">2</span></span>
+<span id="cb5-25"><a href="#cb5-25" tabindex="-1"></a><span class="dv">4</span>    <span class="fl">0.083</span> <span class="fl">0.002</span>             <span class="dv">3</span>          <span class="dv">4</span></span></code></pre></div>
+<p>Units 2 and 4 swap places. Unit 4’s prediction is slightly higher,
+but it sits in the uncertain east, so its bound falls below unit 2’s. To
+rank on the bound, pass it to <code><a href="../reference/rank_calculate.html">rank_calculate()</a></code> as
+<code>lower</code>:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>ranked_lo <span class="ot">&lt;-</span> <span class="fu">rank_calculate</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  patches, <span class="at">occ =</span> occ, <span class="at">suitability =</span> suitability,</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="at">network =</span> network, <span class="at">origin =</span> origin, <span class="at">lower =</span> lo,</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  <span class="at">agg =</span> <span class="dv">1</span>, <span class="at">area_col =</span> <span class="st">"acres"</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>(ranked_lo)</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>  acres prob_mean  prob_lower        Dg        Dr         A         C</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="dv">1</span>    <span class="dv">10</span>       <span class="fl">0.2</span> <span class="fl">0.526348919</span> <span class="fl">1.0000000</span> <span class="fl">1.0000000</span> <span class="fl">1.0000000</span> <span class="fl">1.0000000</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="dv">2</span>    <span class="dv">20</span>       <span class="fl">0.4</span> <span class="fl">0.023387468</span> <span class="fl">0.6405422</span> <span class="fl">0.6375938</span> <span class="fl">0.6000000</span> <span class="fl">0.4789095</span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="dv">3</span>    <span class="dv">30</span>       <span class="fl">0.6</span> <span class="fl">0.247046623</span> <span class="fl">0.5207229</span> <span class="fl">0.5931203</span> <span class="fl">0.0000000</span> <span class="fl">0.0000000</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="dv">4</span>    <span class="dv">40</span>       <span class="fl">0.8</span> <span class="fl">0.001647191</span> <span class="fl">0.0000000</span> <span class="fl">0.0000000</span> <span class="fl">0.6724953</span> <span class="fl">1.0000000</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>           P     index rank</span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="dv">1</span> <span class="fl">1.00000000</span> <span class="fl">1.0000000</span>    <span class="dv">1</span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="dv">2</span> <span class="fl">0.04143359</span> <span class="fl">0.4796958</span>    <span class="dv">2</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="dv">3</span> <span class="fl">0.46769320</span> <span class="fl">0.3163073</span>    <span class="dv">4</span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="dv">4</span> <span class="fl">0.00000000</span> <span class="fl">0.3344991</span>    <span class="dv">3</span></span></code></pre></div>
+<p>Some practical points:</p>
+<ul>
+<li>
+<strong>Only P changes.</strong> <strong>Dg</strong> and
+<strong>Dr</strong> still use <code>suitability</code>, so the
+uncertainty penalty counts once, not three times. <strong>P</strong>
+keeps its weight.</li>
+<li>
+<strong>Bound per cell, then average.</strong> Errors in
+neighbouring cells are strongly correlated. Averaging the cell bounds
+keeps the penalty from shrinking as units get larger.</li>
+<li>
+<strong>Match the prediction and the SE.</strong> If the surface you
+rank on is calibrated (Platt, isotonic, a prevalence shift), give
+<code><a href="../reference/suitability_lower.html">suitability_lower()</a></code> the <em>uncalibrated</em> prediction
+and SE, and pass the calibration as <code>transform</code>.
+<code><a href="../reference/rank_calculate.html">rank_calculate()</a></code> checks that the bound’s
+<code>estimate</code> layer reproduces <code>suitability</code> and
+stops if it doesn’t. A mismatch usually means a calibrated surface was
+paired with an uncalibrated SE, or the two came from different
+models.</li>
+<li>
+<strong>Link-scale models.</strong> For a GLM or GAM, pass the
+linear predictor and its link-scale SE with <code>scale = "link"</code>.
+The bound is taken on the link scale and then mapped back with
+<code>plogis</code> (or your own <code>transform</code>).</li>
+<li>
+<strong><code>level</code> is nominal.</strong> An SE usually
+captures only part of the uncertainty (e.g. a forest’s resampling
+variability, not model-structure error). Compare levels within one
+surface, not across models.</li>
+</ul>
+</div>
 </div>
 <div class="section level2">
 <h2 id="the-terms-one-at-a-time">The terms one at a time<a class="anchor" aria-label="anchor" href="#the-terms-one-at-a-time"></a>
@@ -218,7 +310,7 @@ road/trail <code>network</code> and an <code>origin</code> for
 <p>When you want to inspect or re-weight a single term, build it
 directly. Each returns a surface (sample it at the patch centroids) or a
 per-patch vector.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Dg: geographic distance (near = high)</span></span>
 <span><span class="va">dg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/geo_distance.html">geo_distance</a></span><span class="op">(</span><span class="va">occ</span>, <span class="va">suitability</span>, invert <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
@@ -238,16 +330,48 @@ per-patch vector.</p>
 length, same order) and returns the rescaled columns plus
 <code>index</code> and <code>rank</code>. Pass <code>weights</code> to
 emphasise a term.</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">rank_index</span>(</span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  <span class="at">Dg =</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.4</span>, <span class="fl">0.8</span>, <span class="fl">0.5</span>),</span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="at">A  =</span> <span class="fu">c</span>(<span class="fl">0.9</span>, <span class="fl">0.6</span>, <span class="fl">0.2</span>, <span class="fl">0.7</span>),</span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  <span class="at">weights =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">2</span>)        <span class="co"># accessibility counts double</span></span>
-<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>)</span>
-<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>         Dg         A     index rank</span>
-<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="dv">1</span> <span class="fl">0.0000000</span> <span class="fl">1.0000000</span> <span class="fl">0.6666667</span>    <span class="dv">1</span></span>
-<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="dv">2</span> <span class="fl">0.4285714</span> <span class="fl">0.5714286</span> <span class="fl">0.5238095</span>    <span class="dv">3</span></span>
-<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="dv">3</span> <span class="fl">1.0000000</span> <span class="fl">0.0000000</span> <span class="fl">0.3333333</span>    <span class="dv">4</span></span>
-<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="dv">4</span> <span class="fl">0.5714286</span> <span class="fl">0.7142857</span> <span class="fl">0.6666667</span>    <span class="dv">1</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">rank_index</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="at">Dg =</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.4</span>, <span class="fl">0.8</span>, <span class="fl">0.5</span>),</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="at">A  =</span> <span class="fu">c</span>(<span class="fl">0.9</span>, <span class="fl">0.6</span>, <span class="fl">0.2</span>, <span class="fl">0.7</span>),</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>  <span class="at">weights =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">2</span>)        <span class="co"># accessibility counts double</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>)</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>         Dg         A     index rank</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="dv">1</span> <span class="fl">0.0000000</span> <span class="fl">1.0000000</span> <span class="fl">0.6666667</span>    <span class="dv">1</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="dv">2</span> <span class="fl">0.4285714</span> <span class="fl">0.5714286</span> <span class="fl">0.5238095</span>    <span class="dv">3</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="dv">3</span> <span class="fl">1.0000000</span> <span class="fl">0.0000000</span> <span class="fl">0.3333333</span>    <span class="dv">4</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="dv">4</span> <span class="fl">0.5714286</span> <span class="fl">0.7142857</span> <span class="fl">0.6666667</span>    <span class="dv">1</span></span></code></pre></div>
+<div class="section level3">
+<h3 id="adding-your-own-term">Adding your own term<a class="anchor" aria-label="anchor" href="#adding-your-own-term"></a>
+</h3>
+<p><code><a href="../reference/rank_index.html">rank_index()</a></code> isn’t limited to the six built-in terms.
+Any named numeric vector, one value per unit in the same order, is
+rescaled, weighted and combined the same way. That makes it easy to add
+local knowledge the package can’t compute, such as a habitat-condition
+score from a site assessment, land-tenure priority, or an expert’s
+ranking.</p>
+<p>The one rule is orientation: <strong>higher must mean higher
+priority</strong>. If your score runs the other way, negate it before
+you pass it in (rescaling flips nothing for you).</p>
+<p>Here we take the terms <code><a href="../reference/rank_calculate.html">rank_calculate()</a></code> already computed
+and add a habitat-condition score, where 1 is pristine and 5 is
+degraded:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>terms <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>(ranked)[, <span class="fu">c</span>(<span class="st">"Dg"</span>, <span class="st">"Dr"</span>, <span class="st">"A"</span>, <span class="st">"C"</span>, <span class="st">"P"</span>)]</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>condition <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">5</span>)   <span class="co"># 1 = pristine, 5 = degraded</span></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="fu">rank_index</span>(</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>  terms,                                  <span class="co"># the built-in terms, as a data.frame</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>  <span class="at">Hab =</span> <span class="sc">-</span>condition,                       <span class="co"># negated: pristine is high priority</span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>  <span class="at">weights =</span> <span class="fu">c</span>(<span class="at">Hab =</span> <span class="fl">1.5</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>)</span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>         Dg        Dr         A         C         P  Hab     index rank</span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="dv">1</span> <span class="fl">1.0000000</span> <span class="fl">1.0000000</span> <span class="fl">1.0000000</span> <span class="fl">1.0000000</span> <span class="fl">0.0000000</span> <span class="fl">1.00</span> <span class="fl">0.8461538</span>    <span class="dv">1</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="dv">2</span> <span class="fl">0.6405422</span> <span class="fl">0.6375938</span> <span class="fl">0.6000000</span> <span class="fl">0.4789095</span> <span class="fl">0.3333333</span> <span class="fl">0.25</span> <span class="fl">0.4715968</span>    <span class="dv">2</span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="dv">3</span> <span class="fl">0.5207229</span> <span class="fl">0.5931203</span> <span class="fl">0.0000000</span> <span class="fl">0.0000000</span> <span class="fl">0.6666667</span> <span class="fl">0.75</span> <span class="fl">0.4470015</span>    <span class="dv">3</span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="dv">4</span> <span class="fl">0.0000000</span> <span class="fl">0.0000000</span> <span class="fl">0.6724953</span> <span class="fl">1.0000000</span> <span class="fl">1.0000000</span> <span class="fl">0.00</span> <span class="fl">0.4111531</span>    <span class="dv">4</span></span></code></pre></div>
+<p>Avoid naming a term <code>index</code> or <code>rank</code> (they’re
+output columns), or <code>weights</code> or <code>rescale</code> (R will
+take them as those arguments).</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="acquiring-the-inputs-gbif-osm">Acquiring the inputs (GBIF + OSM)<a class="anchor" aria-label="anchor" href="#acquiring-the-inputs-gbif-osm"></a>
@@ -257,7 +381,7 @@ APIs. <code><a href="../reference/rank_download.html">rank_download()</a></code>
 fetches the OSM network while GBIF prepares it, then collects the
 finished GBIF archive. These need a GBIF account and a network
 connection, so they are shown but not run here.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">inputs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rank_download.html">rank_download</a></span><span class="op">(</span></span>
 <span>  <span class="va">patches</span>, origin <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">105.3</span>, <span class="fl">40.0</span><span class="op">)</span>,   <span class="co"># lon/lat field office</span></span>
 <span>  taxon_key <span class="op">=</span> <span class="fl">7707728</span>,                 <span class="co"># Tracheophyta</span></span>

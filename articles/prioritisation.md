@@ -110,6 +110,100 @@ sf::st_drop_geometry(ranked)
 4    3
 ```
 
+### Penalising uncertain predictions in P
+
+By default **P** is the unit’s mean predicted suitability. That treats
+two units with the same prediction as equal, even when the model is
+confident about one and unsure about the other. If your model also gives
+a standard error (SE) for each cell (e.g. `ranger`’s
+`predict(type = "se")`, the SD across bootstrap or ensemble members, or
+a GLM/GAM `se.fit`),
+[`suitability_lower()`](https://sagesteppe.github.io/lsed/reference/suitability_lower.md)
+turns the prediction and SE into a one-sided lower confidence bound,
+cell by cell. Pass that to
+[`rank_calculate()`](https://sagesteppe.github.io/lsed/reference/rank_calculate.md)
+as `lower` and **P** becomes the unit mean of the bound, so the less
+certain unit scores lower.
+
+``` r
+# a toy SE: uncertainty grows from west to east
+se <- terra::init(suitability, "x") / 1000 * 0.15
+
+lo <- suitability_lower(suitability, se, level = 0.8)  # 20th percentile
+lo
+class       : SpatRaster
+size        : 20, 20, 2  (nrow, ncol, nlyr)
+resolution  : 50, 50  (x, y)
+extent      : 0, 1000, 0, 1000  (xmin, xmax, ymin, ymax)
+coord. ref. : WGS 84 / Pseudo-Mercator (EPSG:3857)
+source(s)   : memory
+names       : estimate, lower
+min values  : 0.013078,     0
+max values  : 0.996077,     1
+
+# unit means of the prediction and of its lower bound
+p <- terra::extract(lo, terra::vect(patches), fun = mean, ID = FALSE)
+p$rank_estimate <- rank(-p$estimate)
+p$rank_lower    <- rank(-p$lower)
+round(p, 3)
+  estimate lower rank_estimate rank_lower
+1    0.542 0.526             1          1
+2    0.064 0.023             4          3
+3    0.329 0.247             2          2
+4    0.083 0.002             3          4
+```
+
+Units 2 and 4 swap places. Unit 4’s prediction is slightly higher, but
+it sits in the uncertain east, so its bound falls below unit 2’s. To
+rank on the bound, pass it to
+[`rank_calculate()`](https://sagesteppe.github.io/lsed/reference/rank_calculate.md)
+as `lower`:
+
+``` r
+ranked_lo <- rank_calculate(
+  patches, occ = occ, suitability = suitability,
+  network = network, origin = origin, lower = lo,
+  agg = 1, area_col = "acres")
+
+sf::st_drop_geometry(ranked_lo)
+  acres prob_mean  prob_lower        Dg        Dr         A         C
+1    10       0.2 0.526348919 1.0000000 1.0000000 1.0000000 1.0000000
+2    20       0.4 0.023387468 0.6405422 0.6375938 0.6000000 0.4789095
+3    30       0.6 0.247046623 0.5207229 0.5931203 0.0000000 0.0000000
+4    40       0.8 0.001647191 0.0000000 0.0000000 0.6724953 1.0000000
+           P     index rank
+1 1.00000000 1.0000000    1
+2 0.04143359 0.4796958    2
+3 0.46769320 0.3163073    4
+4 0.00000000 0.3344991    3
+```
+
+Some practical points:
+
+- **Only P changes.** **Dg** and **Dr** still use `suitability`, so the
+  uncertainty penalty counts once, not three times. **P** keeps its
+  weight.
+- **Bound per cell, then average.** Errors in neighbouring cells are
+  strongly correlated. Averaging the cell bounds keeps the penalty from
+  shrinking as units get larger.
+- **Match the prediction and the SE.** If the surface you rank on is
+  calibrated (Platt, isotonic, a prevalence shift), give
+  [`suitability_lower()`](https://sagesteppe.github.io/lsed/reference/suitability_lower.md)
+  the *uncalibrated* prediction and SE, and pass the calibration as
+  `transform`.
+  [`rank_calculate()`](https://sagesteppe.github.io/lsed/reference/rank_calculate.md)
+  checks that the bound’s `estimate` layer reproduces `suitability` and
+  stops if it doesn’t. A mismatch usually means a calibrated surface was
+  paired with an uncalibrated SE, or the two came from different models.
+- **Link-scale models.** For a GLM or GAM, pass the linear predictor and
+  its link-scale SE with `scale = "link"`. The bound is taken on the
+  link scale and then mapped back with `plogis` (or your own
+  `transform`).
+- **`level` is nominal.** An SE usually captures only part of the
+  uncertainty (e.g. a forest’s resampling variability, not
+  model-structure error). Compare levels within one surface, not across
+  models.
+
 ## The terms one at a time
 
 When you want to inspect or re-weight a single term, build it directly.
@@ -149,6 +243,43 @@ rank_index(
 3 1.0000000 0.0000000 0.3333333    4
 4 0.5714286 0.7142857 0.6666667    1
 ```
+
+### Adding your own term
+
+[`rank_index()`](https://sagesteppe.github.io/lsed/reference/rank_index.md)
+isn’t limited to the six built-in terms. Any named numeric vector, one
+value per unit in the same order, is rescaled, weighted and combined the
+same way. That makes it easy to add local knowledge the package can’t
+compute, such as a habitat-condition score from a site assessment,
+land-tenure priority, or an expert’s ranking.
+
+The one rule is orientation: **higher must mean higher priority**. If
+your score runs the other way, negate it before you pass it in
+(rescaling flips nothing for you).
+
+Here we take the terms
+[`rank_calculate()`](https://sagesteppe.github.io/lsed/reference/rank_calculate.md)
+already computed and add a habitat-condition score, where 1 is pristine
+and 5 is degraded:
+
+``` r
+terms <- sf::st_drop_geometry(ranked)[, c("Dg", "Dr", "A", "C", "P")]
+condition <- c(1, 4, 2, 5)   # 1 = pristine, 5 = degraded
+
+rank_index(
+  terms,                                  # the built-in terms, as a data.frame
+  Hab = -condition,                       # negated: pristine is high priority
+  weights = c(Hab = 1.5)
+)
+         Dg        Dr         A         C         P  Hab     index rank
+1 1.0000000 1.0000000 1.0000000 1.0000000 0.0000000 1.00 0.8461538    1
+2 0.6405422 0.6375938 0.6000000 0.4789095 0.3333333 0.25 0.4715968    2
+3 0.5207229 0.5931203 0.0000000 0.0000000 0.6666667 0.75 0.4470015    3
+4 0.0000000 0.0000000 0.6724953 1.0000000 1.0000000 0.00 0.4111531    4
+```
+
+Avoid naming a term `index` or `rank` (they’re output columns), or
+`weights` or `rescale` (R will take them as those arguments).
 
 ## Acquiring the inputs (GBIF + OSM)
 
