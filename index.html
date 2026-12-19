@@ -21,8 +21,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Prevalence-Corrected Evaluation of Species-Distribution Predictions">
-<meta name="description" content="Helper functions for evaluating species-distribution model predictions at a target landscape prevalence. Provides case weights that re-price an evaluation sample to a target prevalence, the prevalence-invariant ROC-AUC, average-precision and decision-curve net-benefit summaries computed both exactly from point-level predictions and from an equal-variance binormal ROC, and Cox calibration of held-out predictions.">
-<meta property="og:description" content="Helper functions for evaluating species-distribution model predictions at a target landscape prevalence. Provides case weights that re-price an evaluation sample to a target prevalence, the prevalence-invariant ROC-AUC, average-precision and decision-curve net-benefit summaries computed both exactly from point-level predictions and from an equal-variance binormal ROC, and Cox calibration of held-out predictions.">
+<meta name="description" content="Helper functions for evaluating species-distribution model predictions at a target landscape prevalence. Provides case weights that re-price an evaluation sample to a target prevalence, the prevalence-invariant ROC-AUC, average-precision (raw and prevalence-normalised) and decision-curve net-benefit summaries computed both exactly from point-level predictions and from an equal-variance binormal ROC, and Cox calibration of held-out predictions, optionally case-weighted, with standard errors.">
+<meta property="og:description" content="Helper functions for evaluating species-distribution model predictions at a target landscape prevalence. Provides case weights that re-price an evaluation sample to a target prevalence, the prevalence-invariant ROC-AUC, average-precision (raw and prevalence-normalised) and decision-curve net-benefit summaries computed both exactly from point-level predictions and from an equal-variance binormal ROC, and Cox calibration of held-out predictions, optionally case-weighted, with standard errors.">
 <meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png">
 </head>
 <body>
@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="index.html">lsed</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -122,6 +122,10 @@
 <a href="https://sagesteppe.github.io/lsed/reference/ap_binormal.html"><code>ap_binormal()</code></a>, <a href="https://sagesteppe.github.io/lsed/reference/pr_curve_binormal.html"><code>pr_curve_binormal()</code></a>, <a href="https://sagesteppe.github.io/lsed/reference/ap_scalar_to_prev.html"><code>ap_scalar_to_prev()</code></a>
 </td>
 <td>Equal-variance binormal (summary-metric) route</td>
+</tr>
+<tr>
+<td><a href="https://sagesteppe.github.io/lsed/reference/nap.html"><code>nap()</code></a></td>
+<td>Normalised average precision: PR-AUC rescaled so no skill is 0 and perfect is 1 at any prevalence</td>
 </tr>
 <tr>
 <td>

@@ -13,13 +13,13 @@ Source:
 Benkendorf R (2026). *lsed: Prevalence-Corrected Evaluation of
 Species-Distribution Predictions*.
 [doi:10.5281/zenodo.24487760](https://doi.org/10.5281/zenodo.24487760).
-R package version 0.0.1, <https://github.com/sagesteppe/lsed>.
+R package version 0.0.2, <https://github.com/sagesteppe/lsed>.
 
     @Manual{,
       title = {{lsed}: Prevalence-Corrected Evaluation of Species-Distribution Predictions},
       author = {Reed Benkendorf},
       year = {2026},
-      note = {R package version 0.0.1},
+      note = {R package version 0.0.2},
       url = {https://github.com/sagesteppe/lsed},
       doi = {10.5281/zenodo.24487760},
     }

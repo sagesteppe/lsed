@@ -6,14 +6,22 @@
     }
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Cox calibration intercept and slope on evaluation set predictions — cox_calibration"><meta name="description" content="Cox (logistic) calibration of predicted probabilities against observed
-outcomes. The slope comes from glm(truth ~ logit(prob)). The intercept
-(&quot;calibration-in-the-large&quot;) comes from
-glm(truth ~ 1, offset = logit(prob)). Separated or non-converging fits
-(|coef| &amp;gt;= 15) are dropped to NA."><meta property="og:description" content="Cox (logistic) calibration of predicted probabilities against observed
-outcomes. The slope comes from glm(truth ~ logit(prob)). The intercept
-(&quot;calibration-in-the-large&quot;) comes from
-glm(truth ~ 1, offset = logit(prob)). Separated or non-converging fits
-(|coef| &amp;gt;= 15) are dropped to NA."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
+outcomes (Cox 1958). The slope comes from
+glm(truth ~ logit(prob)): 1 for well-spread predictions, &amp;lt; 1 if the
+model is over-confident (probabilities too close to 0 / 1 for how well it
+discriminates), &amp;gt; 1 if under-confident. The intercept
+(&quot;calibration-in-the-large&quot;) comes from the same model with the logit held
+fixed as an offset (slope forced to 1): 0 when predictions are right on
+average, negative when the model over-predicts presence, positive when it
+under-predicts."><meta property="og:description" content="Cox (logistic) calibration of predicted probabilities against observed
+outcomes (Cox 1958). The slope comes from
+glm(truth ~ logit(prob)): 1 for well-spread predictions, &amp;lt; 1 if the
+model is over-confident (probabilities too close to 0 / 1 for how well it
+discriminates), &amp;gt; 1 if under-confident. The intercept
+(&quot;calibration-in-the-large&quot;) comes from the same model with the logit held
+fixed as an offset (slope forced to 1): 0 when predictions are right on
+average, negative when the model over-predicts presence, positive when it
+under-predicts."><meta property="og:image" content="https://sagesteppe.github.io/lsed/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -21,7 +29,7 @@ glm(truth ~ 1, offset = logit(prob)). Separated or non-converging fits
 
     <a class="navbar-brand me-2" href="../index.html">lsed</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,15 +60,19 @@ glm(truth ~ 1, offset = logit(prob)). Separated or non-converging fits
 
     <div class="ref-description section level2">
     <p>Cox (logistic) calibration of predicted probabilities against observed
-outcomes. The slope comes from <code>glm(truth ~ logit(prob))</code>. The intercept
-("calibration-in-the-large") comes from
-<code>glm(truth ~ 1, offset = logit(prob))</code>. Separated or non-converging fits
-(|coef| &gt;= 15) are dropped to <code>NA</code>.</p>
+outcomes (Cox 1958). The <strong>slope</strong> comes from
+<code>glm(truth ~ logit(prob))</code>: 1 for well-spread predictions, &lt; 1 if the
+model is over-confident (probabilities too close to 0 / 1 for how well it
+discriminates), &gt; 1 if under-confident. The <strong>intercept</strong>
+("calibration-in-the-large") comes from the same model with the logit held
+fixed as an offset (slope forced to 1): 0 when predictions are right on
+average, negative when the model over-predicts presence, positive when it
+under-predicts.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">cox_calibration</span><span class="op">(</span><span class="va">truth</span>, <span class="va">prob</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">cox_calibration</span><span class="op">(</span><span class="va">truth</span>, <span class="va">prob</span>, weights <span class="op">=</span> <span class="cn">NULL</span>, se <span class="op">=</span> <span class="cn">FALSE</span>, max_coef <span class="op">=</span> <span class="fl">15</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -68,17 +80,51 @@ outcomes. The slope comes from <code>glm(truth ~ logit(prob))</code>. The interc
 
 
 <dl><dt id="arg-truth">truth<a class="anchor" aria-label="anchor" href="#arg-truth"></a></dt>
-<dd><p>Outcomes coded 1 / 0.</p></dd>
+<dd><p>Outcomes coded 1 / 0 (numeric, or a factor with levels
+<code>"0"</code> and <code>"1"</code>).</p></dd>
 
 
 <dt id="arg-prob">prob<a class="anchor" aria-label="anchor" href="#arg-prob"></a></dt>
-<dd><p>Predicted probabilities.</p></dd>
+<dd><p>Predicted probabilities. Clamped with <code><a href="clamp.html">clamp</a></code> so the
+logits stay finite.</p></dd>
+
+
+<dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
+<dd><p>Optional case weights, e.g. from <code><a href="reweight.html">reweight</a></code> to
+score the predictions at a target prevalence. <code>NULL</code> (default) gives
+every point weight 1. With weights both fits are weighted and the standard
+errors are sandwich (HC0) errors, because model-based errors would treat
+the weights as replicate counts.</p></dd>
+
+
+<dt id="arg-se">se<a class="anchor" aria-label="anchor" href="#arg-se"></a></dt>
+<dd><p>Logical. If <code>TRUE</code>, also return the standard errors.</p></dd>
+
+
+<dt id="arg-max-coef">max_coef<a class="anchor" aria-label="anchor" href="#arg-max-coef"></a></dt>
+<dd><p>Separation guard. A slope fit that did not converge or has
+any |coefficient| &gt;= <code>max_coef</code>, or an intercept with |value| &gt;=
+<code>max_coef</code>, is returned as <code>NA</code>. <code>Inf</code> turns the guard off
+and always returns the estimate.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>Named numeric vector <code>c(cox_intercept, cox_slope)</code>. Either entry
-  may be <code>NA_real_</code>.</p>
+    <p>Named numeric vector <code>c(cox_intercept, cox_slope)</code>; with
+  <code>se = TRUE</code>, also <code>cox_intercept_se</code> and <code>cox_slope_se</code>.
+  Any entry may be <code>NA_real_</code>.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>The intercept is solved directly from its score equation,
+<code>sum(w * (truth - plogis(a + logit(prob)))) = 0</code>, which is monotone in
+<code>a</code> with a single root. <code>glm(truth ~ 1, offset = logit(prob))</code> can
+diverge under near-separation while still reporting convergence.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
+    <p>Cox, D. R. (1958). Two further applications of a model for
+  binary regression. <em>Biometrika</em> 45, 562–565.</p>
     </div>
 
     <div class="section level2">
@@ -89,6 +135,10 @@ outcomes. The slope comes from <code>glm(truth ~ logit(prob))</code>. The interc
 <span class="r-in"><span><span class="fu">cox_calibration</span><span class="op">(</span><span class="va">truth</span>, <span class="va">prob</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> cox_intercept     cox_slope </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    -0.2262676     3.0866973 </span>
+<span class="r-in"><span><span class="co"># with standard errors, scored as if presences were 5% of the landscape</span></span></span>
+<span class="r-in"><span><span class="fu">cox_calibration</span><span class="op">(</span><span class="va">truth</span>, <span class="va">prob</span>, weights <span class="op">=</span> <span class="fu"><a href="reweight.html">reweight</a></span><span class="op">(</span><span class="va">truth</span>, <span class="fl">0.05</span><span class="op">)</span>, se <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    cox_intercept        cox_slope cox_intercept_se     cox_slope_se </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       -2.4711602        4.2405732        0.4941346        1.8538524 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

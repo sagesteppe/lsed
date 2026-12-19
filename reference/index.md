@@ -31,6 +31,8 @@ and the equal-variance binormal (summary-metric) route.
 - [`ap_scalar_to_prev()`](https://sagesteppe.github.io/lsed/reference/ap_scalar_to_prev.md)
   : Correct a scalar PR-AUC from its design prevalence to a target
   prevalence
+- [`nap()`](https://sagesteppe.github.io/lsed/reference/nap.md) :
+  Normalised average precision (nAP)
 - [`pr_curve_exact()`](https://sagesteppe.github.io/lsed/reference/pr_curve_exact.md)
   : Exact precision-recall curve at a target prevalence
 - [`pr_curve_binormal()`](https://sagesteppe.github.io/lsed/reference/pr_curve_binormal.md)
