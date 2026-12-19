@@ -1,6 +1,6 @@
 Package: lsed
 Title: Prevalence-Corrected Evaluation of Species-Distribution Predictions
-Version: 0.0.1
+Version: 0.0.2
 Authors@R:
     person("Reed", "Benkendorf",
            email = "reedbenkendorf2021@u.northwestern.edu",
@@ -9,10 +9,11 @@ Authors@R:
 Description: Helper functions for evaluating species-distribution model
     predictions at a target landscape prevalence. Provides case weights that
     re-price an evaluation sample to a target prevalence, the
-    prevalence-invariant ROC-AUC, average-precision and decision-curve
+    prevalence-invariant ROC-AUC, average-precision (raw and
+    prevalence-normalised) and decision-curve
     net-benefit summaries computed both exactly from point-level predictions
     and from an equal-variance binormal ROC, and Cox calibration of held-out
-    predictions.
+    predictions, optionally case-weighted, with standard errors.
 URL: https://sagesteppe.github.io/lsed/, https://github.com/sagesteppe/lsed
 BugReports: https://github.com/sagesteppe/lsed/issues
 License: MIT + file LICENSE

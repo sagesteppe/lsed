@@ -4,27 +4,59 @@
 \alias{cox_calibration}
 \title{Cox calibration intercept and slope on evaluation set predictions}
 \usage{
-cox_calibration(truth, prob)
+cox_calibration(truth, prob, weights = NULL, se = FALSE, max_coef = 15)
 }
 \arguments{
-\item{truth}{Outcomes coded 1 / 0.}
+\item{truth}{Outcomes coded 1 / 0 (numeric, or a factor with levels
+\code{"0"} and \code{"1"}).}
 
-\item{prob}{Predicted probabilities.}
+\item{prob}{Predicted probabilities. Clamped with \code{\link{clamp}} so the
+logits stay finite.}
+
+\item{weights}{Optional case weights, e.g. from \code{\link{reweight}} to
+score the predictions at a target prevalence. \code{NULL} (default) gives
+every point weight 1. With weights both fits are weighted and the standard
+errors are sandwich (HC0) errors, because model-based errors would treat
+the weights as replicate counts.}
+
+\item{se}{Logical. If \code{TRUE}, also return the standard errors.}
+
+\item{max_coef}{Separation guard. A slope fit that did not converge or has
+any |coefficient| >= \code{max_coef}, or an intercept with |value| >=
+\code{max_coef}, is returned as \code{NA}. \code{Inf} turns the guard off
+and always returns the estimate.}
 }
 \value{
-Named numeric vector \code{c(cox_intercept, cox_slope)}. Either entry
-  may be \code{NA_real_}.
+Named numeric vector \code{c(cox_intercept, cox_slope)}; with
+  \code{se = TRUE}, also \code{cox_intercept_se} and \code{cox_slope_se}.
+  Any entry may be \code{NA_real_}.
 }
 \description{
 Cox (logistic) calibration of predicted probabilities against observed
-outcomes. The slope comes from \code{glm(truth ~ logit(prob))}. The intercept
-("calibration-in-the-large") comes from
-\code{glm(truth ~ 1, offset = logit(prob))}. Separated or non-converging fits
-(|coef| >= 15) are dropped to \code{NA}.
+outcomes (Cox 1958). The \strong{slope} comes from
+\code{glm(truth ~ logit(prob))}: 1 for well-spread predictions, < 1 if the
+model is over-confident (probabilities too close to 0 / 1 for how well it
+discriminates), > 1 if under-confident. The \strong{intercept}
+("calibration-in-the-large") comes from the same model with the logit held
+fixed as an offset (slope forced to 1): 0 when predictions are right on
+average, negative when the model over-predicts presence, positive when it
+under-predicts.
+}
+\details{
+The intercept is solved directly from its score equation,
+\code{sum(w * (truth - plogis(a + logit(prob)))) = 0}, which is monotone in
+\code{a} with a single root. \code{glm(truth ~ 1, offset = logit(prob))} can
+diverge under near-separation while still reporting convergence.
 }
 \examples{
 truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
 prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
 0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
 cox_calibration(truth, prob)
+# with standard errors, scored as if presences were 5\% of the landscape
+cox_calibration(truth, prob, weights = reweight(truth, 0.05), se = TRUE)
+}
+\references{
+Cox, D. R. (1958). Two further applications of a model for
+  binary regression. \emph{Biometrika} 45, 562--565.
 }

@@ -111,3 +111,13 @@ test_that("pr_auc is bounded in [0, 1] and at least the prevalence baseline", {
   # a useful ranker beats the no-skill baseline (= sample prevalence)
   expect_true(ap >= mean(truth == 1))
 })
+
+test_that("nap puts no skill at 0 and a perfect ranking at 1", {
+  expect_equal(nap(0.2, 0.2), 0)
+  expect_equal(nap(1, 0.2), 1)
+  expect_equal(nap(c(0.5, 0.5), 1 / (1 + c(1, 3))), c(0, (0.5 - 0.25) / 0.75))
+  truth <- c(1, 1, 0, 0, 0)
+  expect_equal(nap(pr_auc(truth, c(0.9, 0.8, 0.3, 0.2, 0.1)), mean(truth)), 1)
+  expect_error(nap(0.5, 0))
+  expect_error(nap(0.5, 1))
+})

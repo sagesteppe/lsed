@@ -27,6 +27,7 @@ reference:
   - ap_pointwise
   - ap_binormal
   - ap_scalar_to_prev
+  - nap
   - pr_curve_exact
   - pr_curve_binormal
 

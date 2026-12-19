@@ -186,3 +186,36 @@ pr_curve_binormal <- function(mu, pi, grid = 400) {
   o <- pi / (1 - pi)
   data.frame(recall = r, precision = (o * r) / (o * r + fpr))
 }
+
+#' Normalised average precision (nAP)
+#'
+#' Rescales average precision (PR-AUC) so that it can be compared across
+#' evaluation sets with different prevalences. A no-skill classifier has
+#' average precision equal to the prevalence \code{pi}, so the raw value moves
+#' with prevalence. \code{nAP = (ap - pi) / (1 - pi)} puts the no-skill
+#' baseline at 0 and a perfect ranking at 1. Values below 0 are worse than
+#' random.
+#'
+#' \code{pi} must be the prevalence \code{ap} was measured at: the evaluation
+#' set's observed prevalence for field data, or \code{1 / (1 + ratio)} for a
+#' hold-out built with \code{ratio} pseudo-absences per presence.
+#'
+#' @param ap Average precision (PR-AUC), e.g. from \code{\link{pr_auc}}.
+#'   Vectorised.
+#' @param pi Prevalence \code{ap} was measured at, in (0, 1). Recycled against
+#'   \code{ap}.
+#'
+#' @return Numeric vector of nAP values, the length of the longer input.
+#' @seealso \code{\link{pr_auc}}, \code{\link{ap_pointwise}}.
+#' @examples
+#' truth <- c(1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)
+#' prob  <- c(0.62, 0.30, 0.55, 0.52, 0.22, 0.78, 0.45, 0.48, 0.18, 0.58,
+#' 0.71, 0.35, 0.40, 0.12, 0.49, 0.66, 0.28, 0.15)
+#' nap(pr_auc(truth, prob), pi = mean(truth))
+#' # hold-outs built at 1:1, 1:5 and 1:10 presence:pseudo-absence ratios
+#' nap(c(0.80, 0.55, 0.40), pi = 1 / (1 + c(1, 5, 10)))
+#' @export
+nap <- function(ap, pi) {
+  stopifnot(is.numeric(pi), all(pi > 0 & pi < 1, na.rm = TRUE))
+  (ap - pi) / (1 - pi)
+}
